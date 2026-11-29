@@ -41,6 +41,125 @@ export type Project = {
 
 export const featuredProjects: Project[] = [
   {
+    slug: "montblanc-dental-center",
+    name: "Montblanc Dental Center",
+    featured: true,
+    projectType: {
+      en: "Dental Clinic Website",
+      fr: "Site Web de Clinique Dentaire",
+    },
+    role: {
+      en: "Web Design, UX Structure & Development",
+      fr: "Design Web, Architecture UX & Développement",
+    },
+    industry: {
+      en: "Healthcare & Dentistry",
+      fr: "Santé & Dentisterie",
+    },
+    metaTitle: "Montblanc Dental Center — Website Case Study | Yassine Benazzou",
+    seoDescription:
+      "Explore the Montblanc Dental Center website project: a multilingual dental clinic website in Marrakech with clear service pages and appointment contact paths.",
+    image: "/projects/montblanc-dental-center.jpg",
+    url: "https://mbdental.ma/",
+    summary: {
+      en: "Website for Montblanc Dental Center in Marrakech, presenting its dental and orthodontic services with clear routes to appointment and clinic contact information.",
+      fr: "Site web du Montblanc Dental Center à Marrakech, présentant ses soins dentaires et orthodontiques avec un accès direct aux rendez-vous et aux coordonnées du cabinet.",
+    },
+    context: {
+      en: "Patients comparing dental care need to understand available treatments, find the right specialist information, and reach the clinic without friction. The website brings a broad range of services together with clinic details and appointment access.",
+      fr: "Les patients qui recherchent des soins dentaires ont besoin de comparer les traitements, de trouver les informations utiles et de contacter facilement le cabinet. Le site réunit les services, les coordonnées de la clinique et l'accès aux rendez-vous.",
+    },
+    needs: {
+      en: [
+        "Present the clinic and its dental services clearly",
+        "Help visitors explore treatments such as Invisalign, implants, and cosmetic dentistry",
+        "Make appointment, phone, and location information easy to find",
+      ],
+      fr: [
+        "Présenter clairement la clinique et ses soins dentaires",
+        "Faciliter la découverte des traitements comme Invisalign, les implants et l'esthétique dentaire",
+        "Rendre visibles les informations de rendez-vous, de téléphone et d'adresse",
+      ],
+    },
+    solution: {
+      en: "A multilingual clinic website with dedicated treatment pages, prominent appointment and contact paths, and practical clinic information for patients in Marrakech.",
+      fr: "Un site de clinique multilingue avec des pages dédiées aux traitements, des accès visibles aux rendez-vous et au contact, ainsi que les informations pratiques pour les patients à Marrakech.",
+    },
+    technicalHighlights: {
+      en: [
+        {
+          title: "Service-led navigation",
+          detail: "Organized navigation makes key treatments such as Invisalign, dental implants, Hollywood Smile, and other services easy to discover.",
+        },
+        {
+          title: "Clear appointment and contact paths",
+          detail: "Appointment links, phone numbers, clinic address, and opening hours are surfaced across the site.",
+        },
+        {
+          title: "Multilingual access",
+          detail: "A language switcher gives visitors an English-language route alongside the French site.",
+        },
+        {
+          title: "Local clinic information",
+          detail: "Marrakech location details and clinic-focused content help patients understand where to go and what care is offered.",
+        },
+      ],
+      fr: [
+        {
+          title: "Navigation organisée par soins",
+          detail: "Le menu facilite l'accès aux traitements clés comme Invisalign, les implants dentaires, le Hollywood Smile et les autres soins.",
+        },
+        {
+          title: "Parcours rendez-vous et contact",
+          detail: "Les liens de rendez-vous, numéros de téléphone, adresse et horaires sont accessibles sur le site.",
+        },
+        {
+          title: "Accès multilingue",
+          detail: "Un sélecteur de langue propose un parcours en anglais en complément du site en français.",
+        },
+        {
+          title: "Informations locales de la clinique",
+          detail: "Les informations de localisation à Marrakech et les contenus du cabinet aident les patients à s'orienter et à comprendre les soins proposés.",
+        },
+      ],
+    },
+    features: {
+      en: [
+        "Dental treatment and specialist service pages",
+        "French and English language options",
+        "Appointment and phone contact access",
+        "Clinic address and opening hours",
+      ],
+      fr: [
+        "Pages de soins dentaires et services spécialisés",
+        "Options de langue française et anglaise",
+        "Accès aux rendez-vous et au contact téléphonique",
+        "Adresse et horaires de la clinique",
+      ],
+    },
+    deliverables: {
+      en: [
+        "Live dental clinic website at mbdental.ma",
+        "Structured pages for dental, orthodontic, and cosmetic treatments",
+        "Multilingual navigation with clear appointment and clinic contact information",
+      ],
+      fr: [
+        "Site web de clinique dentaire en ligne sur mbdental.ma",
+        "Pages structurées pour les soins dentaires, orthodontiques et esthétiques",
+        "Navigation multilingue avec accès aux rendez-vous et aux coordonnées de la clinique",
+      ],
+    },
+    technologies: [],
+    highlights: {
+      en: ["Healthcare Website", "Multilingual UX", "Local Clinic"],
+      fr: ["Site Santé", "UX Multilingue", "Clinique Locale"],
+    },
+    gallery: ["/projects/montblanc-dental-center.jpg"],
+    relatedServiceSlug: "business-website-development",
+    relatedSlugs: ["nutritionniste-agadir", "dentalclinick", "eleva-design"],
+    isPlaceholderImage: false,
+  },
+  {
     slug: "nutritionniste-agadir",
     name: "Nutritionniste Agadir",
     featured: true,
