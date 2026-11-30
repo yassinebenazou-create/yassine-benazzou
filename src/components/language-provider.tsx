@@ -18,11 +18,12 @@ export const languageOptions: {
 
 const enTranslations = {
     nav: {
-      projects: "Work",
+      about: "About",
+      projects: "Portfolio",
       services: "Services",
       process: "Process",
-      faq: "FAQ",
-      letsTalk: "Book a Project Call",
+      blog: "Blog",
+      letsTalk: "Request a Quote",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       languageAria: "Switch language",

@@ -183,7 +183,7 @@ export function DevisEstimator() {
       <div className="space-y-8">
         {/* 1. Market & Currency */}
         <section aria-labelledby="devis-market-label" className="studio-card rounded-[24px] p-6 sm:p-7">
-          <h2 id="devis-market-label" className="font-display text-lg font-bold text-white">
+          <h2 id="devis-market-label" className="font-display text-lg font-bold text-slate-900">
             {t.marketLabel}
           </h2>
           <div role="radiogroup" aria-labelledby="devis-market-label" className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -197,17 +197,17 @@ export function DevisEstimator() {
                   aria-checked={active}
                   onClick={() => handleMarketChange(item.id)}
                   className={cn(
-                    "flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
+                    "flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                     active
-                      ? "border-emerald-400/70 bg-emerald-400/12 text-white"
-                      : "border-white/10 bg-[#080b11] text-slate-300 hover:border-white/25 hover:text-white",
+                      ? "border-sky-400/70 bg-sky-600/12 text-slate-900"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900",
                   )}
                 >
                   <span className="flex w-full items-center justify-between gap-2 text-sm font-semibold">
                     <span>{item.title}</span>
-                    {active ? <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> : null}
+                    {active ? <Check className="h-4 w-4 text-sky-600" aria-hidden="true" /> : null}
                   </span>
-                  <span className="mt-1 text-xs text-slate-400">{item.hint}</span>
+                  <span className="mt-1 text-xs text-slate-500">{item.hint}</span>
                 </button>
               );
             })}
@@ -216,7 +216,7 @@ export function DevisEstimator() {
 
         {/* 2. Project Type */}
         <section aria-labelledby="devis-type-label" className="studio-card rounded-[24px] p-6 sm:p-7">
-          <h2 id="devis-type-label" className="font-display text-lg font-bold text-white">
+          <h2 id="devis-type-label" className="font-display text-lg font-bold text-slate-900">
             {t.typeLabel}
           </h2>
           <div role="radiogroup" aria-labelledby="devis-type-label" className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -230,17 +230,17 @@ export function DevisEstimator() {
                   aria-checked={active}
                   onClick={() => handleProjectTypeChange(item.id)}
                   className={cn(
-                    "flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
+                    "flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                     active
-                      ? "border-emerald-400/70 bg-emerald-400/12 text-white"
-                      : "border-white/10 bg-[#080b11] text-slate-300 hover:border-white/25 hover:text-white",
+                      ? "border-sky-400/70 bg-sky-600/12 text-slate-900"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900",
                   )}
                 >
                   <span className="flex w-full items-center justify-between gap-2 text-sm font-semibold">
                     <span>{item.label[language]}</span>
-                    {active ? <Check className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> : null}
+                    {active ? <Check className="h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" /> : null}
                   </span>
-                  <span className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  <span className="mt-1.5 text-xs leading-relaxed text-slate-500">
                     {item.subtitle[language]}
                   </span>
                 </button>
@@ -251,7 +251,7 @@ export function DevisEstimator() {
 
         {/* 3. Scope / Size */}
         <section aria-labelledby="devis-scope-label" className="studio-card rounded-[24px] p-6 sm:p-7">
-          <h2 id="devis-scope-label" className="font-display text-lg font-bold text-white">
+          <h2 id="devis-scope-label" className="font-display text-lg font-bold text-slate-900">
             {t.scopeLabel}
           </h2>
           <div role="radiogroup" aria-labelledby="devis-scope-label" className="mt-4 grid gap-3">
@@ -265,17 +265,17 @@ export function DevisEstimator() {
                   aria-checked={active}
                   onClick={() => handleScopeChange(item.id)}
                   className={cn(
-                    "flex items-start justify-between gap-4 rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
+                    "flex items-start justify-between gap-4 rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                     active
-                      ? "border-emerald-400/70 bg-emerald-400/12 text-white"
-                      : "border-white/10 bg-[#080b11] text-slate-300 hover:border-white/25 hover:text-white",
+                      ? "border-sky-400/70 bg-sky-600/12 text-slate-900"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900",
                   )}
                 >
                   <div>
                     <span className="block text-sm font-semibold">{item.label[language]}</span>
-                    <span className="mt-1 block text-xs text-slate-400">{item.detail[language]}</span>
+                    <span className="mt-1 block text-xs text-slate-500">{item.detail[language]}</span>
                   </div>
-                  <span className="shrink-0 text-xs font-medium text-emerald-300">
+                  <span className="shrink-0 text-xs font-medium text-sky-700">
                     {item.pricing[market][0] === 0
                       ? language === "fr"
                         ? "Inclus"
@@ -290,7 +290,7 @@ export function DevisEstimator() {
 
         {/* 4. Options */}
         <section aria-labelledby="devis-options-label" className="studio-card rounded-[24px] p-6 sm:p-7">
-          <h2 id="devis-options-label" className="font-display text-lg font-bold text-white">
+          <h2 id="devis-options-label" className="font-display text-lg font-bold text-slate-900">
             {t.optionsLabel}
           </h2>
           <div className="mt-4 grid gap-3">
@@ -300,10 +300,10 @@ export function DevisEstimator() {
                 <label
                   key={opt.id}
                   className={cn(
-                    "flex cursor-pointer items-start justify-between gap-4 rounded-2xl border p-4 transition focus-within:ring-2 focus-within:ring-emerald-400",
+                    "flex cursor-pointer items-start justify-between gap-4 rounded-2xl border p-4 transition focus-within:ring-2 focus-within:ring-sky-400",
                     checked
-                      ? "border-emerald-400/70 bg-emerald-400/12 text-white"
-                      : "border-white/10 bg-[#080b11] text-slate-300 hover:border-white/25 hover:text-white",
+                      ? "border-sky-400/70 bg-sky-600/12 text-slate-900"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900",
                   )}
                 >
                   <div className="flex items-start gap-3">
@@ -311,14 +311,14 @@ export function DevisEstimator() {
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleOption(opt.id)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-400"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-sky-400"
                     />
                     <div>
                       <span className="block text-sm font-semibold">{opt.label[language]}</span>
-                      <span className="mt-1 block text-xs text-slate-400">{opt.hint[language]}</span>
+                      <span className="mt-1 block text-xs text-slate-500">{opt.hint[language]}</span>
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs font-medium text-emerald-300">
+                  <span className="shrink-0 text-xs font-medium text-sky-700">
                     +{formatMoneyRange(opt.pricing[market][0], opt.pricing[market][1], market)}
                   </span>
                 </label>
@@ -329,7 +329,7 @@ export function DevisEstimator() {
 
         {/* 5. Timeline */}
         <section aria-labelledby="devis-timeline-label" className="studio-card rounded-[24px] p-6 sm:p-7">
-          <h2 id="devis-timeline-label" className="font-display text-lg font-bold text-white">
+          <h2 id="devis-timeline-label" className="font-display text-lg font-bold text-slate-900">
             {t.timelineLabel}
           </h2>
           <div role="radiogroup" aria-labelledby="devis-timeline-label" className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -343,17 +343,17 @@ export function DevisEstimator() {
                   aria-checked={active}
                   onClick={() => handleTimelineChange(item.id)}
                   className={cn(
-                    "flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
+                    "flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                     active
-                      ? "border-emerald-400/70 bg-emerald-400/12 text-white"
-                      : "border-white/10 bg-[#080b11] text-slate-300 hover:border-white/25 hover:text-white",
+                      ? "border-sky-400/70 bg-sky-600/12 text-slate-900"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900",
                   )}
                 >
                   <span className="flex w-full items-center justify-between gap-2 text-sm font-semibold">
                     <span>{item.label[language]}</span>
-                    {active ? <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> : null}
+                    {active ? <Check className="h-4 w-4 text-sky-600" aria-hidden="true" /> : null}
                   </span>
-                  <span className="mt-1 text-xs text-slate-400">{item.detail[language]}</span>
+                  <span className="mt-1 text-xs text-slate-500">{item.detail[language]}</span>
                 </button>
               );
             })}
@@ -365,43 +365,43 @@ export function DevisEstimator() {
       <aside className="lg:sticky lg:top-28">
         <div
           aria-live="polite"
-          className="rounded-[26px] border border-emerald-400/35 bg-[#0e1118] p-6 shadow-[0_24px_70px_-28px_rgba(0,0,0,0.95)] sm:p-8"
+          className="rounded-[26px] border border-sky-400/35 bg-white p-6 shadow-[0_24px_70px_-28px_rgba(0,0,0,0.95)] sm:p-8"
         >
-          <div className="flex items-center gap-2 text-xs font-medium text-emerald-400">
+          <div className="flex items-center gap-2 text-xs font-medium text-sky-600">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>{t.resultEyebrow}</span>
           </div>
 
-          <p className="mt-5 text-xs font-medium text-slate-400">{t.budgetHeading}</p>
+          <p className="mt-5 text-xs font-medium text-slate-500">{t.budgetHeading}</p>
           <p
             data-testid="devis-budget-result"
-            className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
           >
             {formattedBudget}
           </p>
 
-          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#070a0f] px-4 py-3 text-sm">
-            <Clock className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <Clock className="h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
             <div>
-              <span className="block text-xs text-slate-400">{t.timelineHeading}</span>
-              <span data-testid="devis-timeline-result" className="font-semibold text-white">
+              <span className="block text-xs text-slate-500">{t.timelineHeading}</span>
+              <span data-testid="devis-timeline-result" className="font-semibold text-slate-900">
                 {deliveryWindow}
               </span>
             </div>
           </div>
 
-          <div className="mt-6 border-t border-white/10 pt-5">
-            <p className="text-xs font-semibold text-slate-200">{t.summaryHeading}</p>
-            <ul className="mt-3 space-y-2 text-xs text-slate-300">
+          <div className="mt-6 border-t border-slate-200 pt-5">
+            <p className="text-xs font-semibold text-slate-700">{t.summaryHeading}</p>
+            <ul className="mt-3 space-y-2 text-xs text-slate-600">
               <li className="flex items-center justify-between gap-2">
                 <span>{result.typeCfg.label[language]}</span>
-                <span className="text-slate-400">
+                <span className="text-slate-500">
                   {formatMoneyRange(result.typeCfg.pricing[market][0], result.typeCfg.pricing[market][1], market)}
                 </span>
               </li>
               <li className="flex items-center justify-between gap-2">
                 <span>{result.scopeCfg.label[language]}</span>
-                <span className="text-slate-400">
+                <span className="text-slate-500">
                   {result.scopeCfg.pricing[market][0] === 0
                     ? language === "fr"
                       ? "Inclus"
@@ -413,16 +413,16 @@ export function DevisEstimator() {
                 result.selectedOptions.map((opt) => (
                   <li key={opt.id} className="flex items-center justify-between gap-2">
                     <span>+ {opt.label[language]}</span>
-                    <span className="text-slate-400">
+                    <span className="text-slate-500">
                       +{formatMoneyRange(opt.pricing[market][0], opt.pricing[market][1], market)}
                     </span>
                   </li>
                 ))
               ) : (
-                <li className="text-slate-400">{t.noOptions}</li>
+                <li className="text-slate-500">{t.noOptions}</li>
               )}
               {timeline === "priority" ? (
-                <li className="flex items-center justify-between gap-2 text-emerald-300">
+                <li className="flex items-center justify-between gap-2 text-sky-700">
                   <span>{result.timelineCfg.label[language]}</span>
                   <span>+25%</span>
                 </li>
@@ -438,16 +438,16 @@ export function DevisEstimator() {
                 projectType,
               })
             }
-            className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 text-center text-sm font-semibold text-slate-950 shadow-[0_12px_30px_-10px_rgba(52,211,153,0.55)] transition hover:-translate-y-0.5 hover:bg-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-sky-600 px-6 text-center text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(14,165,233,0.55)] transition hover:-translate-y-0.5 hover:bg-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             <span>{t.cta}</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
 
-          <p className="mt-4 text-xs leading-relaxed text-slate-400">{t.disclaimer}</p>
+          <p className="mt-4 text-xs leading-relaxed text-slate-500">{t.disclaimer}</p>
 
-          <div className="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-400">
-            <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+          <div className="mt-5 flex items-start gap-2.5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
+            <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
             <span>{t.baseNote}</span>
           </div>
         </div>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Layers } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { useLanguage } from "@/components/language-provider";
-import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero, SectionHeader } from "@/components/ui";
@@ -13,62 +12,76 @@ import { additionalProjects, featuredProjects, getProject, type Project } from "
 import { getService } from "@/data/services";
 
 export function ProjectsArchiveView() {
-  const { language, content } = useLanguage();
-  const p = content.projects;
+  const { language } = useLanguage();
+  const archiveProjects = [...featuredProjects, ...additionalProjects];
 
   return (
     <>
-      <PageHero
-        eyebrow={p.eyebrow}
-        title={p.title}
-        text={p.subtitle}
-      >
-        <ButtonLink href="/devis">
-          {language === "fr" ? "Estimer un projet similaire" : "Estimate a Similar Project"}
-        </ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">
-          {content.subpages.wantSimilar}
-        </ButtonLink>
-      </PageHero>
+      <section className="min-h-screen bg-[#f4f7fb] pb-20 pt-28 sm:pt-32">
+        <div className="mx-auto w-full max-w-[1900px] px-5 sm:px-8 lg:px-12">
+          <header className="mx-auto mb-11 flex max-w-3xl flex-col items-center text-center sm:mb-12">
+            <h1 className="font-display text-4xl font-bold tracking-tight text-[#79e58b] sm:text-5xl lg:text-[3.25rem]">
+              {language === "fr" ? "Portfolio — Réalisations" : "Portfolio — Selected Projects"}
+            </h1>
+            <svg aria-hidden="true" viewBox="0 0 100 150" fill="none" className="mt-4 h-28 w-20 text-[#79e58b] sm:mt-2 sm:h-32 sm:w-24">
+              <path d="M32 7c28 24 43 51 39 75-3 19-18 25-31 17-12-8-8-27 8-31 22-5 40 16 39 51" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <path d="m76 112 11 10 11-11" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </header>
 
-      <section className="bg-[#0b0d12] py-24 sm:py-28">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-2">
-            {featuredProjects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.06}>
-                <ProjectCard project={project} headingLevel="h2" />
+          <div className="grid gap-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-11">
+            {archiveProjects.map((project, index) => (
+              <Reveal key={project.slug} delay={(index % 3) * 0.07}>
+                <Link
+                  href={`/realisations/${project.slug}`}
+                  aria-label={`${language === "fr" ? "Voir le projet" : "View project"}: ${project.name}`}
+                  className="group relative block aspect-[1.5] overflow-hidden rounded-[18px] bg-[#18a4b7] p-5 shadow-[0_12px_30px_-18px_rgba(23,54,82,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(23,54,82,0.45)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0050fe]/40 sm:p-7"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-[#064c63]/10" />
+                  <div className="absolute inset-x-[14%] top-[12%] z-10">
+                    <div className="relative aspect-[1.53] overflow-hidden rounded-t-[8px] border-[5px] border-[#17212b] bg-white shadow-[0_9px_20px_rgba(5,35,50,0.35)] sm:border-[6px]">
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        sizes="(max-width: 640px) 70vw, (max-width: 1024px) 38vw, 25vw"
+                        unoptimized={project.image.endsWith(".svg")}
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
+                      />
+                    </div>
+                    <div className="relative left-1/2 h-3 w-[116%] -translate-x-1/2 rounded-b-[5px] bg-gradient-to-b from-[#d9e0e5] to-[#88939c] shadow-md after:absolute after:left-[42%] after:top-0 after:h-1 after:w-[16%] after:rounded-b-md after:bg-[#65727b]" />
+                    <div className="mx-auto h-1 w-[22%] rounded-b-full bg-[#62737b]/70" />
+                  </div>
+
+                  <div className="absolute bottom-[9%] right-[14%] z-20 h-[46%] w-[15%] min-w-[42px] overflow-hidden rounded-[12px] border-[4px] border-[#17212b] bg-white shadow-[0_8px_18px_rgba(5,35,50,0.4)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-2 sm:rounded-[15px]">
+                    <div className="absolute left-1/2 top-0 z-10 h-[5px] w-[38%] -translate-x-1/2 rounded-b-md bg-[#17212b]" />
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes="80px"
+                      unoptimized={project.image.endsWith(".svg")}
+                      className="object-cover object-top"
+                    />
+                  </div>
+
+                  <span className="absolute inset-0 z-30 flex items-center justify-center bg-[#102943]/0 opacity-0 transition-all duration-300 group-hover:bg-[#102943]/20 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="rounded-full bg-[#0050fe] px-5 py-2.5 text-sm font-semibold text-white shadow-lg">
+                      {language === "fr" ? "Voir le projet" : "View project"}
+                      <span className="sr-only">: {project.name}</span>
+                    </span>
+                  </span>
+                </Link>
               </Reveal>
             ))}
           </div>
-
-          {additionalProjects.length > 0 ? (
-            <div className="mt-20 border-t border-white/10 pt-16">
-              <SectionHeader
-                eyebrow={language === "fr" ? "Archives Concepts Studio" : "Additional Studio Concepts"}
-                title={language === "fr" ? "Maquettes & Prototypes Sectoriels" : "Sector Concept Showcases"}
-                text={
-                  language === "fr"
-                    ? "Concepts architecturés en interne pour illustrer d'autres secteurs."
-                    : "Additional architectural concepts kept available for sector reference."
-                }
-              />
-              <div className="mt-10 grid gap-8 md:grid-cols-2">
-                {additionalProjects.map((project, index) => (
-                  <Reveal key={project.slug} delay={index * 0.06}>
-                    <ProjectCard project={project} headingLevel="h3" />
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </Container>
+        </div>
       </section>
 
       <FinalCta />
     </>
   );
 }
-
 const caseCopy = {
   en: {
     contextEyebrow: "Context & Challenge",
@@ -159,13 +172,13 @@ export function ProjectDetailView({ project }: { project: Project }) {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-white/10 bg-[#090c12] py-16 sm:py-20">
+      <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Breadcrumbs items={breadcrumbs} />
             <Link
               href="/realisations"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-emerald-400"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-sky-600"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>{labels.backToProjects}</span>
@@ -174,7 +187,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
           {/* 1. Visual Showcase */}
           <figure>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-white/12 bg-[#0d1118]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-slate-200 bg-white">
               <Image
                 src={project.image}
                 alt={imageAlt}
@@ -185,7 +198,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
                 className="object-cover object-top"
               />
             </div>
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <span>
                 {copy.visualLabel} — {project.name} ({project.projectType[language]})
               </span>
@@ -194,7 +207,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-emerald-400 hover:text-emerald-300"
+                  className="inline-flex items-center gap-1 font-medium text-sky-600 hover:text-sky-700"
                 >
                   <span>{project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -207,42 +220,42 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
           {/* 2. Context, Challenge, Technical Solution & Deliverables */}
           <div className="mt-14 grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
-            <aside className="h-fit rounded-[24px] border border-white/10 bg-[#0d1118] p-6 sm:p-7 lg:sticky lg:top-28">
-              <h2 className="font-display text-lg font-bold text-white">{sub.projectInfo}</h2>
+            <aside className="h-fit rounded-[24px] border border-slate-200 bg-white p-6 sm:p-7 lg:sticky lg:top-28">
+              <h2 className="font-display text-lg font-bold text-slate-900">{sub.projectInfo}</h2>
               <dl className="mt-5 space-y-5 text-sm">
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-500">
                     {copy.typeLabel}
                   </dt>
-                  <dd className="mt-1.5 font-medium text-white">
+                  <dd className="mt-1.5 font-medium text-slate-900">
                     {project.projectType[language]}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-500">
                     {copy.roleLabel}
                   </dt>
-                  <dd className="mt-1.5 font-medium text-white">
+                  <dd className="mt-1.5 font-medium text-slate-900">
                     {project.role[language]}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-500">
                     {sub.sector}
                   </dt>
-                  <dd className="mt-1.5 font-medium text-white">
+                  <dd className="mt-1.5 font-medium text-slate-900">
                     {project.industry[language]}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-slate-500">
                     {project.technologies.length > 0 ? sub.technologies : sub.deliverables}
                   </dt>
                   <dd className="mt-2.5 flex flex-wrap gap-2">
                     {tags.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200"
+                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700"
                       >
                         {item}
                       </span>
@@ -250,14 +263,14 @@ export function ProjectDetailView({ project }: { project: Project }) {
                   </dd>
                 </div>
                 {relatedService ? (
-                  <div className="border-t border-white/10 pt-4">
-                    <dt className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  <div className="border-t border-slate-200 pt-4">
+                    <dt className="font-mono text-xs uppercase tracking-wider text-slate-500">
                       {copy.relatedServiceLabel}
                     </dt>
                     <dd className="mt-1.5">
                       <Link
                         href={`/services/${relatedService.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 transition hover:text-emerald-300"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 transition hover:text-sky-700"
                       >
                         <span>{relatedService.title[language]}</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -272,13 +285,13 @@ export function ProjectDetailView({ project }: { project: Project }) {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+                  className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-sky-600 px-5 text-sm font-semibold text-white transition hover:bg-sky-700"
                 >
                   <span>{labels.viewLive}</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (
-                <p className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-slate-400">
+                <p className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-500">
                   {labels.studioShowcase}
                 </p>
               )}
@@ -286,26 +299,26 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
             <div className="space-y-12">
               {/* Context & Challenge */}
-              <div className="rounded-[24px] border border-white/10 bg-[#0d1118] p-6 sm:p-8">
-                <p className="text-xs font-medium text-emerald-400">{copy.contextEyebrow}</p>
-                <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-white">
+              <div className="rounded-[24px] border border-slate-200 bg-white p-6 sm:p-8">
+                <p className="text-xs font-medium text-sky-600">{copy.contextEyebrow}</p>
+                <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-slate-900">
                   {copy.contextTitle}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-300">
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
                   {project.context[language]}
                 </p>
 
-                <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   {copy.objectivesLabel}
                 </h3>
                 <ul className="mt-3 space-y-2.5">
                   {project.needs[language].map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200 sm:text-base"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 sm:text-base"
                     >
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -327,13 +340,13 @@ export function ProjectDetailView({ project }: { project: Project }) {
                       key={item.title}
                       className="studio-card rounded-2xl p-5 sm:p-6"
                     >
-                      <div className="flex items-center gap-2 text-emerald-400">
+                      <div className="flex items-center gap-2 text-sky-600">
                         <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <h3 className="font-display text-base font-bold text-white">
+                        <h3 className="font-display text-base font-bold text-slate-900">
                           {item.title}
                         </h3>
                       </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                         {item.detail}
                       </p>
                     </div>
@@ -343,28 +356,28 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
               {/* Key Features & Delivered Scope */}
               <div className="grid gap-6 sm:grid-cols-2">
-                <div className="rounded-[24px] border border-white/10 bg-[#0d1118] p-6">
-                  <h2 className="font-display text-xl font-bold text-white">
+                <div className="rounded-[24px] border border-slate-200 bg-white p-6">
+                  <h2 className="font-display text-xl font-bold text-slate-900">
                     {sub.keyFeatures}
                   </h2>
-                  <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+                  <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
                     {project.features[language].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-[24px] border border-white/10 bg-[#0d1118] p-6">
-                  <h2 className="font-display text-xl font-bold text-white">
+                <div className="rounded-[24px] border border-slate-200 bg-white p-6">
+                  <h2 className="font-display text-xl font-bold text-slate-900">
                     {copy.deliverablesTitle}
                   </h2>
-                  <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+                  <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
                     {project.deliverables[language].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -375,14 +388,14 @@ export function ProjectDetailView({ project }: { project: Project }) {
           </div>
 
           {/* 3. Conversion Block -> /devis & /contact */}
-          <div className="mt-16 rounded-[26px] border border-emerald-400/25 bg-emerald-400/[0.05] p-7 sm:p-10">
+          <div className="mt-16 rounded-[26px] border border-sky-400/25 bg-sky-600/[0.05] p-7 sm:p-10">
             <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
-                <p className="text-xs font-medium text-emerald-400">{copy.similarEyebrow}</p>
-                <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <p className="text-xs font-medium text-sky-600">{copy.similarEyebrow}</p>
+                <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                   {copy.similarTitle}
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
                   {copy.similarText}
                 </p>
               </div>
@@ -399,7 +412,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
           {/* 4. Related Case Studies */}
           {relatedProjects.length > 0 ? (
-            <div className="mt-16 border-t border-white/10 pt-14">
+            <div className="mt-16 border-t border-slate-200 pt-14">
               <SectionHeader
                 eyebrow={copy.relatedEyebrow}
                 title={copy.relatedTitle}
@@ -412,17 +425,17 @@ export function ProjectDetailView({ project }: { project: Project }) {
                     className="studio-card group flex flex-col justify-between rounded-2xl p-6"
                   >
                     <div>
-                      <p className="text-xs font-medium text-emerald-400">
+                      <p className="text-xs font-medium text-sky-600">
                         {related.projectType[language]}
                       </p>
-                      <h3 className="font-display mt-2 text-xl font-bold text-white transition group-hover:text-emerald-300">
+                      <h3 className="font-display mt-2 text-xl font-bold text-slate-900 transition group-hover:text-sky-700">
                         {related.name}
                       </h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                         {related.summary[language]}
                       </p>
                     </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600">
                       <span>{copy.viewCase}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>

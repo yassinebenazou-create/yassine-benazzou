@@ -78,7 +78,7 @@ export default function RootLayout({
       lang="en"
       className={`${bricolageDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#07080b] text-slate-100">
+      <body className="min-h-full bg-[#ffffff] text-slate-900">
         <LanguageProvider>
           <JsonLd data={organizationJsonLd()} />
           <Navbar />

@@ -17,12 +17,12 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#07090d",
+          backgroundColor: "#ffffff",
           padding: "64px 72px",
-          color: "#f8fafc",
+          color: "#0f172a",
           fontFamily: "sans-serif",
           backgroundImage:
-            "radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22), transparent 45%), radial-gradient(circle at 15% 85%, rgba(34, 211, 238, 0.14), transparent 40%)",
+            "radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.12), transparent 45%), radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.12), transparent 40%)",
         }}
       >
         <div
@@ -38,11 +38,11 @@ export default function OpenGraphImage() {
                 width: "40px",
                 height: "40px",
                 borderRadius: "10px",
-                backgroundColor: "#10b981",
+                backgroundColor: "#0284c7",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#052e16",
+                color: "#ffffff",
                 fontWeight: 800,
                 fontSize: "20px",
               }}
@@ -56,8 +56,8 @@ export default function OpenGraphImage() {
           <span
             style={{
               fontSize: "16px",
-              color: "#6ee7b7",
-              border: "1px solid rgba(52, 211, 153, 0.35)",
+              color: "#0369a1",
+              border: "1px solid rgba(14, 165, 233, 0.3)",
               borderRadius: "999px",
               padding: "8px 18px",
             }}
@@ -80,14 +80,14 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid #e2e8f0",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#cbd5e1",
+            color: "#475569",
           }}
         >
           <span>Yassine Benazzou</span>
-          <span style={{ color: "#34d399" }}>Morocco · France · Belgium · Canada · UAE</span>
+          <span style={{ color: "#0284c7" }}>Morocco · France · Belgium · Canada · UAE</span>
         </div>
       </div>
     ),

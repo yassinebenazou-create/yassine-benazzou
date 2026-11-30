@@ -44,10 +44,11 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { key: "projects", href: "/#projects" },
-  { key: "services", href: "/#services" },
-  { key: "process", href: "/#process" },
-  { key: "faq", href: "/#faq" },
+  { key: "about", href: "/a-propos" },
+  { key: "services", href: "/services" },
+  { key: "projects", href: "/realisations" },
+  { key: "process", href: "/process" },
+  { key: "blog", href: "/blog" },
 ] as const;
 
 export function whatsappUrl(message = "Hello Yassine, I would like to discuss a website project.") {

@@ -1,209 +1,151 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Heart, Mail, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { useLanguage } from "@/components/language-provider";
 import { Container } from "@/components/ui";
 import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
 import { services } from "@/data/services";
-
-const locations = [
-  { label: "Morocco", href: "/creation-site-web-maroc" },
-  { label: "France", href: "/creation-site-web-france" },
-  { label: "Casablanca", href: "/creation-site-web-casablanca" },
-  { label: "Agadir", href: "/creation-site-web-agadir" },
-  { label: "El Jadida", href: "/creation-site-web-el-jadida" },
-];
+import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 
 export function Footer() {
   const { language, content } = useLanguage();
-  const f = content.footer;
+  const isFrench = language === "fr";
 
   const navLabels: Record<(typeof navLinks)[number]["key"], string> = {
+    about: content.nav.about,
     projects: content.nav.projects,
     services: content.nav.services,
     process: content.nav.process,
-    faq: content.nav.faq,
+    blog: content.nav.blog,
   };
 
+  const socialLinks = [
+    {
+      label: "LinkedIn",
+      href: siteConfig.socials.linkedin,
+      icon: LinkedinIcon,
+    },
+    {
+      label: "Instagram",
+      href: siteConfig.socials.instagram,
+      icon: InstagramIcon,
+    },
+    {
+      label: "WhatsApp",
+      href: whatsappUrl(),
+      icon: MessageCircle,
+    },
+    ...(!siteConfig.isEmailPlaceholder
+      ? [{ label: "Email", href: `mailto:${siteConfig.email}`, icon: Mail }]
+      : []),
+  ];
+
   return (
-    <footer className="cv-auto border-t border-white/10 bg-[#050608] text-slate-300">
-      <Container className="py-16 sm:py-20">
-        {/* Top Tier: Studio Identity & Direct Contact vs. Grouped Index */}
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div className="flex flex-col justify-between gap-8">
-            <div>
-              <Link
-                href="/"
-                className="inline-flex rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-              >
-                <BrandLogo />
-              </Link>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
-                {f.tagline}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm text-slate-300">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-emerald-400" />
-                  <span>{siteConfig.city}, {siteConfig.country}</span>
-                </span>
-                <a
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 transition hover:text-white"
-                >
-                  <Phone className="h-4 w-4 text-emerald-400" />
-                  <span>{siteConfig.phone}</span>
-                </a>
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition hover:text-white"
-                >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" />
-                  <span>WhatsApp</span>
-                </a>
-                {!siteConfig.isEmailPlaceholder ? (
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-2 transition hover:text-white"
-                  >
-                    <Mail className="h-4 w-4 text-emerald-400" />
-                    <span className="truncate">{siteConfig.email}</span>
-                  </a>
-                ) : null}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={siteConfig.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center rounded-full border border-white/12 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 transition hover:border-emerald-400/45 hover:text-white"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={siteConfig.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center rounded-full border border-white/12 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 transition hover:border-emerald-400/45 hover:text-white"
-              >
-                Instagram
-              </a>
-              <a
-                href={siteConfig.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center rounded-full border border-white/12 bg-white/[0.03] px-4 text-xs font-medium text-slate-200 transition hover:border-emerald-400/45 hover:text-white"
-              >
-                Facebook
-              </a>
-              <a
-                href={siteConfig.socials.googleReview}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 text-xs font-medium text-emerald-300 transition hover:bg-emerald-400 hover:text-slate-950"
-              >
-                Google Reviews
-              </a>
-            </div>
+    <footer className="site-footer relative border-t-4 border-[#173652] bg-[#0050fe] text-white">
+      <Container className="py-14 sm:py-16 lg:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.8fr_1.2fr_0.8fr] lg:gap-12">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <BrandLogo inverse />
+            </Link>
+            <p className="mt-8 max-w-lg text-base font-semibold leading-8 text-white/95 sm:text-lg">
+              {isFrench
+                ? "Développeur web freelance au Maroc, spécialisé dans la création de sites web, le design, le référencement SEO, la performance et le responsive design."
+                : "Freelance web developer in Morocco, focused on website creation, web design, SEO, performance, and responsive experiences."}
+            </p>
+            <Link
+              href="/devis"
+              className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0050fe] shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0050fe]"
+            >
+              <span>{isFrench ? "Demander un devis" : "Request a Quote"}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
-          {/* Right: Structured Two-Column Directory + Regional Strip */}
-          <div className="flex flex-col justify-between gap-8 rounded-[24px] border border-white/10 bg-[#090b10] p-6 sm:p-8">
-            <div className="grid gap-8 sm:grid-cols-2">
-              <div>
-                <p className="text-xs font-semibold text-white">{f.navigationTitle}</p>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  {navLinks.map((link) => (
-                    <li key={link.key}>
-                      <Link
-                        href={link.href}
-                        className="text-slate-300 transition hover:text-emerald-400"
-                      >
-                        {navLabels[link.key]}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href="/realisations" className="text-slate-300 transition hover:text-emerald-400">
-                      {content.subpages.projectsCrumb}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/a-propos" className="text-slate-300 transition hover:text-emerald-400">
-                      {content.subpages.aboutCrumb}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/tarifs" className="text-slate-300 transition hover:text-emerald-400">
-                      {language === "fr" ? "Tarifs & Devis" : "Pricing & Scope"}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/devis" className="text-slate-300 transition hover:text-emerald-400">
-                      {language === "fr" ? "Simulateur de Devis" : "Quote Estimator"}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog" className="text-slate-300 transition hover:text-emerald-400">
-                      {language === "fr" ? "Guides & Blog" : "Guides & Blog"}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/contact" className="text-slate-300 transition hover:text-emerald-400">
-                      {content.subpages.contactCrumb}
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold text-white">{f.servicesTitle}</p>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  {services.map((service) => (
-                    <li key={service.slug}>
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="text-slate-300 transition hover:text-emerald-400"
-                      >
-                        {service.title[language]}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="border-t border-white/10 pt-5">
-              <p className="text-xs font-medium text-slate-400">{f.locationsTitle}</p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {locations.map((loc) => (
-                  <Link
-                    key={loc.href}
-                    href={loc.href}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-300 transition hover:border-emerald-400/40 hover:text-emerald-300"
-                  >
-                    {loc.label}
+          <nav aria-label={isFrench ? "Informations" : "Information"}>
+            <h2 className="mb-5 text-xl font-bold">
+              {isFrench ? "Informations" : "Information"}
+            </h2>
+            <ul className="space-y-2.5 text-base sm:text-lg">
+              <li>
+                <Link className="footer-link" href="/">
+                  {isFrench ? "Accueil" : "Home"}
+                </Link>
+              </li>
+              {navLinks.map((link) => (
+                <li key={link.key}>
+                  <Link className="footer-link" href={link.href}>
+                    {navLabels[link.key]}
                   </Link>
-                ))}
-              </div>
-            </div>
-          </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={isFrench ? "Services" : "Services"}>
+            <h2 className="mb-5 text-xl font-bold">
+              {isFrench ? "Services" : "Services"}
+            </h2>
+            <ul className="space-y-2.5 text-base sm:text-lg">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link className="footer-link" href={`/services/${service.slug}`}>
+                    {service.title[language]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={isFrench ? "Réseaux sociaux" : "Social links"}>
+            <h2 className="mb-5 text-xl font-bold">
+              {isFrench ? "Réseaux" : "Connect"}
+            </h2>
+            <ul className="space-y-4">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    className="footer-link inline-flex items-center gap-3 text-base font-semibold sm:text-lg"
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  >
+                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        {/* Bottom Tier */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.fullBrand}. {f.rights}
+        <div className="mt-14 border-t border-white/80 pt-6 text-center">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-semibold tracking-wide sm:text-base">
+            <span>© {new Date().getFullYear()}</span>
+            <span aria-hidden="true">·</span>
+            <span>{isFrench ? "Créé avec" : "Made with"}</span>
+            <Heart className="h-4 w-4 fill-red-500 text-red-500" aria-label="love" />
+            <span>{isFrench ? "par" : "by"}</span>
+            <span className="text-[#173652]">{siteConfig.fullBrand}</span>
+            <span aria-hidden="true">·</span>
+            <span>{isFrench ? "Tous droits réservés." : "All rights reserved."}</span>
           </p>
-          <p>{f.builtBy}</p>
         </div>
       </Container>
+
+      <button
+        type="button"
+        aria-label={isFrench ? "Retour en haut" : "Back to top"}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-white/25 text-white shadow-sm backdrop-blur-sm transition hover:bg-white/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 sm:right-6"
+      >
+        <ArrowUp className="h-7 w-7" aria-hidden="true" />
+      </button>
     </footer>
   );
 }

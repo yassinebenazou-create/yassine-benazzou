@@ -24,7 +24,7 @@ export function ServicesArchiveView() {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-white/10 bg-[#0b0d12] py-24 sm:py-28">
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28">
         <Container>
           {/* Asymmetrical Bento spans breaking 3-column repetition */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
@@ -42,17 +42,17 @@ export function ServicesArchiveView() {
             })}
           </div>
 
-          <div className="mt-16 grid gap-6 border-t border-white/10 pt-14 lg:grid-cols-2">
+          <div className="mt-16 grid gap-6 border-t border-slate-200 pt-14 lg:grid-cols-2">
             <div className="studio-card rounded-[24px] p-7">
-              <p className="text-xs font-medium text-emerald-400">
+              <p className="text-xs font-medium text-sky-600">
                 {language === "fr" ? "Marchés accompagnés" : "Regional Focus"}
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-white">
+              <h2 className="font-display mt-2 text-2xl font-bold text-slate-900">
                 {language === "fr"
                   ? "Développement web pour le Maroc et la France"
                   : "Web development for Morocco & France"}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                 {language === "fr"
                   ? "Découvrez les prestations adaptées aux entreprises basées au Maroc ou à la collaboration à distance avec les PME en France."
                   : "Explore dedicated pages tailored for businesses in Morocco and remote B2B teams in France."}
@@ -71,10 +71,10 @@ export function ServicesArchiveView() {
             </div>
 
             <div className="studio-card rounded-[24px] p-7">
-              <p className="text-xs font-medium text-emerald-400">
+              <p className="text-xs font-medium text-sky-600">
                 {language === "fr" ? "Exemples réalisés" : "Selected Case Studies"}
               </p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-white">
+              <h2 className="font-display mt-2 text-2xl font-bold text-slate-900">
                 {language === "fr"
                   ? "Projets vitrines, e-commerce et refontes en ligne"
                   : "Live showcase, e-commerce & redesign builds"}
@@ -84,10 +84,10 @@ export function ServicesArchiveView() {
                   <Link
                     key={project.slug}
                     href={`/realisations/${project.slug}`}
-                    className="rounded-xl border border-white/10 bg-[#080a0f] px-4 py-3 text-sm text-slate-200 transition hover:border-emerald-400/40 hover:text-white"
+                    className="rounded-xl border border-slate-200 bg-[#f8fafc] px-4 py-3 text-sm text-slate-700 transition hover:border-sky-400/40 hover:text-slate-900"
                   >
-                    <span className="block font-semibold text-white">{project.name}</span>
-                    <span className="block text-xs text-slate-400">
+                    <span className="block font-semibold text-slate-900">{project.name}</span>
+                    <span className="block text-xs text-slate-500">
                       {project.industry[language]}
                     </span>
                   </Link>
@@ -134,7 +134,7 @@ export function ServiceDetailView({ service }: { service: Service }) {
         </ButtonLink>
       </PageHero>
 
-      <section className="bg-[#0b0d12] py-20 sm:py-24">
+      <section className="bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
@@ -152,15 +152,15 @@ export function ServiceDetailView({ service }: { service: Service }) {
                     idx === 0 && "sm:col-span-2",
                   )}
                 >
-                  <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-                  <p className="mt-4 text-base font-semibold text-white">{feature}</p>
+                  <CheckCircle2 className="h-5 w-5 text-sky-600" />
+                  <p className="mt-4 text-base font-semibold text-slate-900">{feature}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-16 border-t border-white/10 pt-14">
-            <p className="text-xs font-medium text-emerald-400">
+          <div className="mt-16 border-t border-slate-200 pt-14">
+            <p className="text-xs font-medium text-sky-600">
               {language === "fr" ? "Études de cas associées" : "Related Case Studies"}
             </p>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -170,13 +170,13 @@ export function ServiceDetailView({ service }: { service: Service }) {
                   href={`/realisations/${project.slug}`}
                   className="studio-card group rounded-2xl p-5"
                 >
-                  <span className="block text-xs font-medium text-emerald-400">
+                  <span className="block text-xs font-medium text-sky-600">
                     {project.projectType[language]}
                   </span>
-                  <span className="font-display mt-1.5 block text-lg font-bold text-white transition group-hover:text-emerald-300">
+                  <span className="font-display mt-1.5 block text-lg font-bold text-slate-900 transition group-hover:text-sky-700">
                     {project.name}
                   </span>
-                  <span className="mt-2 block text-xs leading-relaxed text-slate-300">
+                  <span className="mt-2 block text-xs leading-relaxed text-slate-600">
                     {project.summary[language]}
                   </span>
                 </Link>

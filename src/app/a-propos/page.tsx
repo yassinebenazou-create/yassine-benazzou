@@ -41,9 +41,9 @@ export default function AboutPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-white/10 bg-[#0b0d12] py-24 sm:py-28">
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="overflow-hidden rounded-[26px] border border-white/12 bg-[#07080b] p-3">
+          <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-[#ffffff] p-3">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
               <Image
                 src="/profile/coveragence.png"
@@ -64,11 +64,11 @@ export default function AboutPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {whyWorkWithMeItems.slice(0, 4).map((item) => (
                 <article key={item.key} className="studio-card rounded-2xl p-6">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-                  <h2 className="font-display mt-3 text-lg font-bold text-white">
+                  <CheckCircle2 className="h-5 w-5 text-sky-600" />
+                  <h2 className="font-display mt-3 text-lg font-bold text-slate-900">
                     {item.title.en}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {item.description.en}
                   </p>
                 </article>
@@ -78,7 +78,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-b border-white/10 bg-[#07080b] py-24 sm:py-28">
+      <section className="border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr]">
             <div>
@@ -91,7 +91,7 @@ export default function AboutPage() {
                 {verifiedTechnologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-slate-200"
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 font-mono text-xs text-slate-700"
                   >
                     {tech}
                   </span>
@@ -99,16 +99,16 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <ol className="divide-y divide-white/10 rounded-[26px] border border-white/12 bg-[#0e1117]">
+            <ol className="divide-y divide-white/10 rounded-[26px] border border-slate-200 bg-[#ffffff]">
               {workProcessSteps.map((step, index) => (
                 <li key={step.step} className="p-6 sm:p-8">
-                  <p className="text-xs font-medium text-emerald-400">
+                  <p className="text-xs font-medium text-sky-600">
                     Step {index + 1}
                   </p>
-                  <h3 className="font-display mt-1.5 text-xl font-bold text-white">
+                  <h3 className="font-display mt-1.5 text-xl font-bold text-slate-900">
                     {step.title.en}
                   </h3>
-                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
                     {step.description.en}
                   </p>
                 </li>

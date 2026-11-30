@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, MessageCircle, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/components/language-provider";
 import { NAV_UNDERLINE_COLORS } from "@/components/shared/constants";
-import { navLinks } from "@/config/site";
+import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
+import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -25,39 +26,44 @@ export function Navbar() {
   }, []);
 
   const labels: Record<(typeof navLinks)[number]["key"], string> = {
+    about: content.nav.about,
     projects: content.nav.projects,
     services: content.nav.services,
     process: content.nav.process,
-    faq: content.nav.faq,
+    blog: content.nav.blog,
   };
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
-        scrolled || open
-          ? "border-white/10 bg-[#07080b]/96 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.85)] md:bg-[#07080b]/92 md:backdrop-blur-xl"
-          : "border-transparent bg-[#07080b]/90 md:bg-[#07080b]/70 md:backdrop-blur-md",
+        open
+          ? "border-transparent bg-transparent shadow-none"
+          : scrolled
+          ? "border-slate-200 bg-[#ffffff]/96 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.85)] md:bg-[#ffffff]/92 md:backdrop-blur-xl"
+          : "border-transparent bg-[#ffffff]/90 md:bg-[#ffffff]/70 md:backdrop-blur-md",
       )}
     >
       <nav
-        className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8"
+        className="relative z-50 mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8"
         aria-label="Primary navigation"
       >
         <Link
           href="/"
-          className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className={cn("rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400", open && "invisible")}
           onClick={() => setOpen(false)}
         >
           <BrandLogo />
         </Link>
 
-        {/* Simplified 4-link navigation with expanding neon hover underlines */}
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {navLinks.map((link, index) => {
             const isSubActive =
+              (link.key === "about" && pathname.startsWith("/a-propos")) ||
               (link.key === "services" && pathname.startsWith("/services")) ||
-              (link.key === "projects" && pathname.startsWith("/realisations"));
+              (link.key === "projects" && pathname.startsWith("/realisations")) ||
+              (link.key === "process" && pathname.startsWith("/process")) ||
+              (link.key === "blog" && pathname.startsWith("/blog"));
             const underlineColor = NAV_UNDERLINE_COLORS[index % NAV_UNDERLINE_COLORS.length];
 
             return (
@@ -65,10 +71,10 @@ export function Navbar() {
                 key={link.key}
                 href={link.href}
                 className={cn(
-                  "group relative rounded-full px-4 py-2 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
+                  "group relative rounded-full px-4 py-2 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                   isSubActive
-                    ? "bg-white/10 text-white"
-                    : "text-slate-300 hover:bg-white/[0.05] hover:text-white",
+                    ? "bg-slate-100 text-slate-900"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                 )}
               >
                 <span>{labels[link.key]}</span>
@@ -86,57 +92,47 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
           <Link
-            href="/#contact"
-            className="inline-flex min-h-11 items-center rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_10px_28px_-10px_rgba(52,211,153,0.6)] transition duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-emerald-300 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            href="/devis"
+            className="inline-flex min-h-11 items-center rounded-full bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(14,165,233,0.6)] transition duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-sky-700 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             {content.nav.letsTalk}
           </Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <LanguageSwitcher />
+          {!open ? <LanguageSwitcher /> : null}
           <button
             type="button"
             aria-label={open ? content.nav.closeMenu : content.nav.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:border-emerald-400/50"
+            className={cn("grid h-12 w-12 place-items-center rounded-full border transition", open ? "border-white/30 bg-white/10 text-white hover:bg-white/20" : "border-slate-200 bg-slate-50 text-slate-900 hover:border-sky-400/50")}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Navigation Drawer */}
-      <div
-        className={cn(
-          "grid overflow-hidden border-t border-white/10 bg-[#090b10]/98 transition-all duration-300 lg:hidden",
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-        )}
-      >
-        <div className="min-h-0">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-5 py-5">
-            {navLinks.map((link) => (
-              <Link
-                key={link.key}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center rounded-2xl border border-transparent px-4 text-base font-medium text-slate-200 transition hover:border-white/10 hover:bg-white/[0.05] hover:text-white"
-              >
-                {labels[link.key]}
-              </Link>
-            ))}
-            <div className="mt-3 border-t border-white/10 pt-3">
-              <Link
-                href="/#contact"
-                onClick={() => setOpen(false)}
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-emerald-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
-              >
-                {content.nav.letsTalk}
-              </Link>
-            </div>
-          </div>
+      <div className={cn("fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#0050fe] px-8 pb-8 pt-24 text-white transition duration-300 lg:hidden", open ? "visible opacity-100" : "invisible opacity-0")} aria-hidden={!open}>
+        <Link href="/" onClick={() => setOpen(false)} className="mb-7" tabIndex={open ? 0 : -1}>
+          <BrandLogo inverse />
+        </Link>
+        <div className="flex w-full max-w-sm flex-col items-center gap-1">
+          {navLinks.map((link) => (
+            <Link key={link.key} href={link.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="flex min-h-14 w-full items-center justify-center rounded-xl text-lg font-semibold text-white transition hover:bg-white/10">
+              {labels[link.key]}
+            </Link>
+          ))}
         </div>
+        <div className="mt-5 flex items-center gap-4">
+          <a href={siteConfig.socials.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="rounded-md text-white transition hover:text-white/70"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7v1.9H6.8v3.2h2.8V21h3.9Z" /></svg></a>
+          <a href={siteConfig.socials.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="rounded-md text-white transition hover:text-white/70"><LinkedinIcon className="h-5 w-5" /></a>
+          <a href={siteConfig.socials.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="rounded-md text-white transition hover:text-white/70"><InstagramIcon className="h-5 w-5" /></a>
+          <a href={whatsappUrl()} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="rounded-md text-white transition hover:text-white/70"><MessageCircle className="h-5 w-5" /></a>
+        </div>
+        <Link href="/devis" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#173652] px-5 text-sm font-bold text-white shadow-lg transition hover:bg-[#102943]">
+          {content.nav.letsTalk}<ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </header>
   );

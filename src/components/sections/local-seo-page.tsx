@@ -99,12 +99,12 @@ export function LocalSeoPage({
           Demander un devis
         </ButtonLink>
         <ButtonLink href={whatsappUrl()} external variant="secondary">
-          <MessageCircle className="h-4 w-4 text-emerald-400" />
+          <MessageCircle className="h-4 w-4 text-sky-600" />
           <span>WhatsApp · {siteConfig.phone}</span>
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-white/10 bg-[#0b0d12] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr]">
@@ -116,16 +116,16 @@ export function LocalSeoPage({
               />
 
               {relatedProject ? (
-                <div className="mt-8 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] p-5">
-                  <p className="text-xs font-medium text-emerald-300">
+                <div className="mt-8 rounded-2xl border border-sky-400/25 bg-sky-600/[0.06] p-5">
+                  <p className="text-xs font-medium text-sky-700">
                     Réalisation Portfolio
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
                     {relatedProject.note}
                   </p>
                   <Link
                     href={`/realisations/${relatedProject.slug}`}
-                    className="mt-3 inline-flex items-center text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+                    className="mt-3 inline-flex items-center text-sm font-semibold text-sky-600 hover:text-sky-700"
                   >
                     Voir l&apos;étude de cas {relatedProject.name}
                   </Link>
@@ -133,8 +133,8 @@ export function LocalSeoPage({
               ) : null}
 
               {relatedProjects && relatedProjects.length > 0 ? (
-                <div className="mt-8 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.05] p-5">
-                  <p className="text-xs font-medium text-emerald-300">
+                <div className="mt-8 rounded-2xl border border-sky-400/25 bg-sky-600/[0.05] p-5">
+                  <p className="text-xs font-medium text-sky-700">
                     Études de cas livrées au Maroc
                   </p>
                   <ul className="mt-3 space-y-2.5 text-sm">
@@ -142,10 +142,10 @@ export function LocalSeoPage({
                       <li key={proj.slug}>
                         <Link
                           href={`/realisations/${proj.slug}`}
-                          className="flex items-center justify-between gap-2 text-slate-200 transition hover:text-emerald-300"
+                          className="flex items-center justify-between gap-2 text-slate-700 transition hover:text-sky-700"
                         >
-                          <span className="font-semibold text-white">{proj.name}</span>
-                          <span className="text-xs text-slate-400">{proj.industry}</span>
+                          <span className="font-semibold text-slate-900">{proj.name}</span>
+                          <span className="text-xs text-slate-500">{proj.industry}</span>
                         </Link>
                       </li>
                     ))}
@@ -154,33 +154,33 @@ export function LocalSeoPage({
               ) : null}
 
               {/* Consistent Direct Contact & Base Strip */}
-              <div className="mt-8 rounded-2xl border border-white/10 bg-[#07080b] p-5">
-                <p className="text-xs font-medium text-slate-400">
+              <div className="mt-8 rounded-2xl border border-slate-200 bg-[#ffffff] p-5">
+                <p className="text-xs font-medium text-slate-500">
                   Coordonnées directes
                 </p>
-                <ul className="mt-3 space-y-2.5 text-sm text-slate-200">
+                <ul className="mt-3 space-y-2.5 text-sm text-slate-700">
                   <li className="flex items-center gap-2.5">
-                    <MapPin className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <MapPin className="h-4 w-4 shrink-0 text-sky-600" />
                     <span>
                       Studio basé à {siteConfig.city}, Maroc · Projets à distance partout au Maroc
                     </span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <Phone className="h-4 w-4 shrink-0 text-sky-600" />
                     <a
                       href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                      className="font-medium text-white hover:text-emerald-300"
+                      className="font-medium text-slate-900 hover:text-sky-700"
                     >
                       {siteConfig.phone}
                     </a>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Star className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <Star className="h-4 w-4 shrink-0 text-sky-600" />
                     <a
                       href={siteConfig.socials.googleReview}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-200 underline underline-offset-4 hover:text-emerald-300"
+                      className="text-slate-700 underline underline-offset-4 hover:text-sky-700"
                     >
                       Consulter ou laisser un avis Google
                     </a>
@@ -195,27 +195,27 @@ export function LocalSeoPage({
                   <div
                     key={highlight}
                     className={cn(
-                      "studio-card flex items-start gap-3 rounded-[20px] p-6 text-base font-semibold text-white",
+                      "studio-card flex items-start gap-3 rounded-[20px] p-6 text-base font-semibold text-slate-900",
                       idx === 0 && "sm:col-span-2",
                     )}
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-600" />
                     <span>{highlight}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-[24px] border border-white/10 bg-[#07080b] p-6 sm:p-7">
-                <p className="text-xs font-medium text-emerald-400">
+              <div className="rounded-[24px] border border-slate-200 bg-[#ffffff] p-6 sm:p-7">
+                <p className="text-xs font-medium text-sky-600">
                   Besoins fréquents — {location}
                 </p>
                 <div className="mt-4 divide-y divide-white/10">
                   {localUseCases.map((item) => (
                     <div key={item.sector} className="py-3.5 first:pt-0 last:pb-0">
-                      <p className="font-display text-base font-bold text-white">
+                      <p className="font-display text-base font-bold text-slate-900">
                         {item.sector}
                       </p>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">
                         {item.need}
                       </p>
                     </div>
@@ -227,7 +227,7 @@ export function LocalSeoPage({
         </Container>
       </section>
 
-      <section className="border-b border-white/10 bg-[#07080b] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#ffffff] py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
@@ -255,16 +255,16 @@ export function LocalSeoPage({
                 )}
               >
                 <div>
-                  <h2 className="font-display text-xl font-bold text-white">
+                  <h2 className="font-display text-xl font-bold text-slate-900">
                     {service.title.fr}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {service.description.fr}
                   </p>
                 </div>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+                  className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold text-sky-600 hover:text-sky-700"
                 >
                   Découvrir ce service
                 </Link>
@@ -275,7 +275,7 @@ export function LocalSeoPage({
       </section>
 
       {/* Location-Specific FAQ Section */}
-      <section className="border-b border-white/10 bg-[#0b0d12] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
             <div>
@@ -291,7 +291,7 @@ export function LocalSeoPage({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="rounded-full border border-white/12 bg-[#07080b] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-400/45 hover:text-emerald-300"
+                      className="rounded-full border border-slate-200 bg-[#ffffff] px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-sky-400/45 hover:text-sky-700"
                     >
                       Création site web {item.label}
                     </Link>
@@ -299,7 +299,7 @@ export function LocalSeoPage({
                 {relatedGuide ? (
                   <Link
                     href={relatedGuide.href}
-                    className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 transition hover:border-emerald-400/50 hover:text-emerald-200"
+                    className="rounded-full border border-sky-400/25 bg-sky-600/10 px-3.5 py-1.5 text-xs font-medium text-sky-700 transition hover:border-sky-400/50 hover:text-sky-700"
                   >
                     {relatedGuide.title}
                   </Link>

@@ -41,7 +41,7 @@ export default function PricingPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="bg-[#0b0d12] py-20 sm:py-24">
+      <section className="bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           {/* Asymmetrical Bento Pricing Grid */}
@@ -52,7 +52,7 @@ export default function PricingPage() {
                 className={cn(
                   "studio-card relative flex h-full flex-col rounded-[26px] p-7 sm:p-9",
                   index === 1
-                    ? "border-emerald-400/45 lg:col-span-12"
+                    ? "border-sky-400/45 lg:col-span-12"
                     : "lg:col-span-6",
                   index === 1 && "lg:order-first",
                 )}
@@ -60,32 +60,32 @@ export default function PricingPage() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     {plan.recommended ? (
-                      <span className="mb-3 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                      <span className="mb-3 inline-flex rounded-full border border-sky-400/30 bg-sky-600/10 px-3 py-1 text-xs font-medium text-sky-700">
                         Recommended for Growth
                       </span>
                     ) : null}
-                    <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                    <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
                       {plan.name}
                     </h2>
                   </div>
-                  <p className="text-base font-semibold text-emerald-400">
+                  <p className="text-base font-semibold text-sky-600">
                     {plan.price}
                   </p>
                 </div>
 
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
                   {plan.description}
                 </p>
 
                 <ul
                   className={cn(
-                    "mt-7 flex-1 gap-3 border-t border-white/10 pt-6 text-sm text-slate-200",
+                    "mt-7 flex-1 gap-3 border-t border-slate-200 pt-6 text-sm text-slate-700",
                     index === 1 ? "grid sm:grid-cols-2 lg:grid-cols-3" : "space-y-3",
                   )}
                 >
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
                       <span>{feature}</span>
                     </li>
                   ))}

@@ -214,18 +214,18 @@ export function ContactForm() {
     )}&body=${encodeURIComponent(summaryText)}`;
 
     return (
-      <div className="rounded-[28px] border border-emerald-400/25 bg-[#0d131c] p-7 sm:p-9">
-        <CheckCircle2 className="h-8 w-8 text-emerald-400" />
-        <h3 className="mt-5 text-2xl font-semibold tracking-tight text-white">
+      <div className="rounded-[28px] border border-sky-400/25 bg-white p-7 sm:p-9">
+        <CheckCircle2 className="h-8 w-8 text-sky-600" />
+        <h3 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900">
           {formCopy.successTitle}
         </h3>
-        <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
+        <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
           {deliveredVia === "prepared"
             ? formCopy.successNote
             : formCopy.successDeliveredNote}
         </p>
 
-        <div className="mt-6 whitespace-pre-wrap rounded-2xl border border-white/10 bg-[#080b11] p-4 font-mono text-xs leading-6 text-slate-300">
+        <div className="mt-6 whitespace-pre-wrap rounded-2xl border border-slate-200 bg-white p-4 font-mono text-xs leading-6 text-slate-600">
           {summaryText}
         </div>
 
@@ -234,7 +234,7 @@ export function ContactForm() {
             href={whatsappUrl(summaryText)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-emerald-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sky-600 px-5 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
             <MessageCircle className="h-4 w-4" />
             <span>{formCopy.sendViaWhatsapp}</span>
@@ -242,7 +242,7 @@ export function ContactForm() {
           {!siteConfig.isEmailPlaceholder ? (
             <a
               href={mailtoHref}
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition hover:border-emerald-400/50 hover:bg-white/[0.08]"
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-5 text-sm font-semibold text-slate-900 transition hover:border-sky-400/50 hover:bg-slate-100"
             >
               <Mail className="h-4 w-4" />
               <span>{formCopy.sendViaEmail}</span>
@@ -253,7 +253,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={handleReset}
-          className="mt-5 text-sm font-medium text-slate-400 underline underline-offset-4 transition hover:text-white"
+          className="mt-5 text-sm font-medium text-slate-500 underline underline-offset-4 transition hover:text-slate-900"
         >
           {formCopy.sendAnother}
         </button>
@@ -265,9 +265,9 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[26px] border border-white/12 bg-[#0e1117] p-5 shadow-[0_24px_65px_-28px_rgba(0,0,0,0.9)] sm:p-8"
+      className="rounded-[26px] border border-slate-200 bg-white p-5 shadow-[0_24px_65px_-34px_rgba(23,54,82,0.32)] sm:p-8"
     >
-      <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+      <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">
         {formCopy.title}
       </h3>
 
@@ -301,9 +301,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="block text-sm font-medium text-slate-200"
+            className="block text-sm font-medium text-slate-700"
           >
-            {formCopy.fullName} <span className="text-emerald-400">*</span>
+            {formCopy.fullName} <span className="text-sky-600">*</span>
           </label>
           <input
             id="fullName"
@@ -321,10 +321,10 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.fullName)}
             className={cn(
-              "mt-2 w-full rounded-xl border bg-[#070a0f] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:outline-none focus:ring-2",
+              "mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition focus:outline-none focus:ring-2",
               errors.fullName
                 ? "border-rose-500/60 focus:border-rose-400 focus:ring-rose-400/20"
-                : "border-white/12 focus:border-emerald-400/70 focus:ring-emerald-400/20",
+                : "border-slate-200 focus:border-sky-400/70 focus:ring-sky-400/20",
             )}
           />
           {errors.fullName ? (
@@ -335,9 +335,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-slate-200"
+            className="block text-sm font-medium text-slate-700"
           >
-            {formCopy.email} <span className="text-emerald-400">*</span>
+            {formCopy.email} <span className="text-sky-600">*</span>
           </label>
           <input
             id="email"
@@ -354,10 +354,10 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.email)}
             className={cn(
-              "mt-2 w-full rounded-xl border bg-[#070a0f] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:outline-none focus:ring-2",
+              "mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition focus:outline-none focus:ring-2",
               errors.email
                 ? "border-rose-500/60 focus:border-rose-400 focus:ring-rose-400/20"
-                : "border-white/12 focus:border-emerald-400/70 focus:ring-emerald-400/20",
+                : "border-slate-200 focus:border-sky-400/70 focus:ring-sky-400/20",
             )}
           />
           {errors.email ? (
@@ -368,10 +368,10 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="company"
-            className="block text-sm font-medium text-slate-200"
+            className="block text-sm font-medium text-slate-700"
           >
             {formCopy.company}{" "}
-            <span className="text-xs font-normal text-slate-400">
+            <span className="text-xs font-normal text-slate-500">
               {formCopy.companyOptional}
             </span>
           </label>
@@ -385,14 +385,14 @@ export function ContactForm() {
             onChange={(e) =>
               setValues((prev) => ({ ...prev, company: e.target.value }))
             }
-            className="mt-2 w-full rounded-xl border border-white/12 bg-[#070a0f] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-emerald-400/70 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+            className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition focus:border-sky-400/70 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="projectType"
-            className="block text-sm font-medium text-slate-200"
+            className="block text-sm font-medium text-slate-700"
           >
             {formCopy.projectType}
           </label>
@@ -406,13 +406,13 @@ export function ContactForm() {
                 projectTypeIndex: Number(e.target.value),
               }))
             }
-            className="mt-2 w-full rounded-xl border border-white/12 bg-[#070a0f] px-4 py-3 text-sm text-white transition focus:border-emerald-400/70 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+            className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 transition focus:border-sky-400/70 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
           >
             {formCopy.projectTypes.map((option, idx) => (
               <option
                 key={option}
                 value={idx}
-                className="bg-[#0d1118] text-white"
+                className="bg-white text-slate-900"
               >
                 {option}
               </option>
@@ -423,10 +423,10 @@ export function ContactForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="budget"
-            className="block text-sm font-medium text-slate-200"
+            className="block text-sm font-medium text-slate-700"
           >
             {formCopy.budget}{" "}
-            <span className="text-xs font-normal text-slate-400">
+            <span className="text-xs font-normal text-slate-500">
               {formCopy.budgetOptional}
             </span>
           </label>
@@ -440,13 +440,13 @@ export function ContactForm() {
                 budgetIndex: Number(e.target.value),
               }))
             }
-            className="mt-2 w-full rounded-xl border border-white/12 bg-[#070a0f] px-4 py-3 text-sm text-white transition focus:border-emerald-400/70 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+            className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 transition focus:border-sky-400/70 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
           >
             {formCopy.budgetOptions.map((option, idx) => (
               <option
                 key={option}
                 value={idx}
-                className="bg-[#0d1118] text-white"
+                className="bg-white text-slate-900"
               >
                 {option}
               </option>
@@ -457,9 +457,9 @@ export function ContactForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="description"
-            className="block text-sm font-medium text-slate-200"
+            className="block text-sm font-medium text-slate-700"
           >
-            {formCopy.description} <span className="text-emerald-400">*</span>
+            {formCopy.description} <span className="text-sky-600">*</span>
           </label>
           <textarea
             id="description"
@@ -476,10 +476,10 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.description)}
             className={cn(
-              "mt-2 w-full resize-y rounded-xl border bg-[#070a0f] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:outline-none focus:ring-2",
+              "mt-2 w-full resize-y rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition focus:outline-none focus:ring-2",
               errors.description
                 ? "border-rose-500/60 focus:border-rose-400 focus:ring-rose-400/20"
-                : "border-white/12 focus:border-emerald-400/70 focus:ring-emerald-400/20",
+                : "border-slate-200 focus:border-sky-400/70 focus:ring-sky-400/20",
             )}
           />
           {errors.description ? (
@@ -491,7 +491,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 text-sm font-semibold text-slate-950 shadow-[0_10px_30px_-10px_rgba(52,211,153,0.55)] transition hover:-translate-y-0.5 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-65 motion-reduce:hover:translate-y-0"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-sky-600 px-6 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(0,80,254,0.48)] transition hover:-translate-y-0.5 hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-65 motion-reduce:hover:translate-y-0"
       >
         {status === "submitting" ? (
           <>

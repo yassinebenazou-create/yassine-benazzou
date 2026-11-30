@@ -114,12 +114,12 @@ export default function FranceLandingPage() {
           Demander un devis
         </ButtonLink>
         <ButtonLink href={whatsappUrl("Bonjour Yassine, je souhaite discuter d'un projet web pour la France.")} external variant="secondary">
-          <MessageCircle className="h-4 w-4 text-emerald-400" />
+          <MessageCircle className="h-4 w-4 text-sky-600" />
           <span>WhatsApp Direct</span>
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-white/10 bg-[#0b0d12] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr]">
@@ -130,12 +130,12 @@ export default function FranceLandingPage() {
                 text="Que vous lanciez un nouveau produit ou souhaitiez moderniser un site vitrine existant, chaque décision privilégie la clarté éditoriale, la rapidité mobile et l'indexation Google."
               />
 
-              <div className="mt-8 rounded-2xl border border-white/10 bg-[#07080b] p-5 text-sm text-slate-200">
-                <div className="flex items-center gap-2 font-semibold text-white">
-                  <Globe2 className="h-4 w-4 text-emerald-400" />
+              <div className="mt-8 rounded-2xl border border-slate-200 bg-[#ffffff] p-5 text-sm text-slate-700">
+                <div className="flex items-center gap-2 font-semibold text-slate-900">
+                  <Globe2 className="h-4 w-4 text-sky-600" />
                   <span>Transparence géographique & organisation</span>
                 </div>
-                <p className="mt-2 leading-relaxed text-slate-300">
+                <p className="mt-2 leading-relaxed text-slate-600">
                   Studio indépendant basé à {siteConfig.city}, {siteConfig.country}. Accompagnement
                   100 % à distance des entreprises partout en France sur horaires compatibles Europe
                   de l&apos;Ouest, sans bureau physique en France.
@@ -151,12 +151,12 @@ export default function FranceLandingPage() {
                     className={`studio-card rounded-[20px] p-6 ${idx === 0 ? "sm:col-span-2" : ""}`}
                   >
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-600" />
                       <div>
-                        <h2 className="font-display text-lg font-bold text-white">
+                        <h2 className="font-display text-lg font-bold text-slate-900">
                           {pillar.title}
                         </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">
                           {pillar.text}
                         </p>
                       </div>
@@ -165,17 +165,17 @@ export default function FranceLandingPage() {
                 ))}
               </div>
 
-              <div className="rounded-[24px] border border-white/10 bg-[#07080b] p-6 sm:p-7">
-                <p className="text-xs font-medium text-emerald-400">
+              <div className="rounded-[24px] border border-slate-200 bg-[#ffffff] p-6 sm:p-7">
+                <p className="text-xs font-medium text-sky-600">
                   Cas d&apos;usage courants en France
                 </p>
                 <div className="mt-4 divide-y divide-white/10">
                   {franceUseCases.map((item) => (
                     <div key={item.sector} className="py-3.5 first:pt-0 last:pb-0">
-                      <p className="font-display text-base font-bold text-white">
+                      <p className="font-display text-base font-bold text-slate-900">
                         {item.sector}
                       </p>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">
                         {item.need}
                       </p>
                     </div>
@@ -187,7 +187,7 @@ export default function FranceLandingPage() {
         </Container>
       </section>
 
-      <section className="border-b border-white/10 bg-[#07080b] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#ffffff] py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
@@ -218,16 +218,16 @@ export default function FranceLandingPage() {
                 className="studio-card flex flex-col justify-between rounded-[24px] p-7"
               >
                 <div>
-                  <h2 className="font-display text-xl font-bold text-white">
+                  <h2 className="font-display text-xl font-bold text-slate-900">
                     {service.title.fr}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {service.description.fr}
                   </p>
                 </div>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+                  className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold text-sky-600 hover:text-sky-700"
                 >
                   Découvrir ce service
                 </Link>
@@ -237,7 +237,7 @@ export default function FranceLandingPage() {
         </Container>
       </section>
 
-      <section className="border-b border-white/10 bg-[#0b0d12] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
@@ -259,17 +259,17 @@ export default function FranceLandingPage() {
                   className="studio-card group flex flex-col justify-between rounded-[22px] p-6"
                 >
                   <div>
-                    <p className="text-xs font-medium text-emerald-400">
+                    <p className="text-xs font-medium text-sky-600">
                       {project.projectType.fr}
                     </p>
-                    <h3 className="font-display mt-2 text-xl font-bold text-white transition group-hover:text-emerald-300">
+                    <h3 className="font-display mt-2 text-xl font-bold text-slate-900 transition group-hover:text-sky-700">
                       {project.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
                       {project.summary.fr}
                     </p>
                   </div>
-                  <span className="mt-5 inline-flex text-xs font-semibold text-emerald-400">
+                  <span className="mt-5 inline-flex text-xs font-semibold text-sky-600">
                     Voir l&apos;étude de cas
                   </span>
                 </Link>
@@ -278,7 +278,7 @@ export default function FranceLandingPage() {
         </Container>
       </section>
 
-      <section className="border-b border-white/10 bg-[#07080b] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-[#ffffff] py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
             <SectionHeader

@@ -11,7 +11,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       role="group"
       aria-label={content.nav.languageAria}
       className={cn(
-        "inline-flex items-center rounded-full border border-white/12 bg-[#0e1117]/95 p-1 md:bg-white/[0.04] md:backdrop-blur",
+        "inline-flex items-center rounded-full border border-slate-200 bg-[#ffffff]/95 p-1 md:bg-slate-50 md:backdrop-blur",
         compact && "w-full justify-between",
       )}
     >
@@ -24,11 +24,11 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
             onClick={() => setLanguage(option.code)}
             aria-pressed={active}
             className={cn(
-              "rounded-full font-mono text-xs font-semibold tracking-wider transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
+              "rounded-full font-mono text-xs font-semibold tracking-wider transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
               compact ? "flex-1 py-2.5" : "px-3 py-1.5",
               active
-                ? "bg-emerald-400 text-slate-950 shadow-sm"
-                : "text-slate-300 hover:text-white",
+                ? "bg-sky-600 text-white shadow-sm"
+                : "text-slate-600 hover:text-slate-900",
             )}
           >
             {option.label}

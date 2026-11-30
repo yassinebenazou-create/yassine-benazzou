@@ -1,7 +1,9 @@
 export const frTranslations = {
   nav: {
-    projects: "Projets",
+    about: "À propos",
+    projects: "Portfolio",
     services: "Services",
+    blog: "Blog",
     process: "Méthode",
     faq: "FAQ",
     letsTalk: "Demander un Devis",

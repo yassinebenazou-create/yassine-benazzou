@@ -46,16 +46,16 @@ function StatementAndProjectsSection() {
   return (
     <section
       id="projects"
-      className="cv-auto border-b border-white/10 bg-[#0b0d12] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
     >
       <Container>
         {/* Bold Full-Width Statement */}
         <Reveal>
-          <div className="rounded-[28px] border border-white/12 bg-[#07080b] p-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-12 lg:p-16">
-            <p className="text-xs font-medium text-emerald-400">
+          <div className="rounded-[28px] border border-slate-200 bg-[#ffffff] p-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-12 lg:p-16">
+            <p className="text-xs font-medium text-sky-600">
               {st.eyebrow}
             </p>
-            <p className="font-display mt-4 max-w-5xl text-balance text-2xl font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+            <p className="font-display mt-4 max-w-5xl text-balance text-2xl font-bold tracking-[-0.03em] text-slate-900 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
               {st.headline}
             </p>
           </div>
@@ -89,10 +89,10 @@ function StatementAndProjectsSection() {
         {/* Asymmetrical Founder & Stack Block */}
         <div
           id="about"
-          className="mt-20 grid items-center gap-10 border-t border-white/10 pt-16 lg:grid-cols-12 lg:gap-14"
+          className="mt-20 grid items-center gap-10 border-t border-slate-200 pt-16 lg:grid-cols-12 lg:gap-14"
         >
           <Reveal className="lg:col-span-5">
-            <div className="overflow-hidden rounded-[26px] border border-white/12 bg-[#07080b] p-3">
+            <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-[#ffffff] p-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
                 <Image
                   src="/profile/coveragence.png"
@@ -103,33 +103,33 @@ function StatementAndProjectsSection() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex items-center justify-between gap-2 px-3 pb-1.5 pt-3.5 text-xs text-slate-300">
+              <div className="flex items-center justify-between gap-2 px-3 pb-1.5 pt-3.5 text-xs text-slate-600">
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <MapPin className="h-4 w-4 text-emerald-400" />
+                  <MapPin className="h-4 w-4 text-sky-600" />
                   {a.badge}
                 </span>
-                <span className="font-medium text-emerald-400">{siteConfig.city}</span>
+                <span className="font-medium text-sky-600">{siteConfig.city}</span>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.06} className="lg:col-span-7">
             <SectionHeader eyebrow={a.eyebrow} title={a.title} />
-            <div className="mt-5 max-w-xl space-y-3 text-base leading-relaxed text-slate-300">
+            <div className="mt-5 max-w-xl space-y-3 text-base leading-relaxed text-slate-600">
               {a.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
             <div className="mt-7">
-              <p className="text-xs font-medium text-slate-400">
+              <p className="text-xs font-medium text-slate-500">
                 {a.stackTitle}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {verifiedTechnologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-white/10 bg-[#07080b] px-3 py-1 font-mono text-xs text-slate-200"
+                    className="rounded-full border border-slate-200 bg-[#ffffff] px-3 py-1 font-mono text-xs text-slate-700"
                   >
                     {tech}
                   </span>
@@ -159,7 +159,7 @@ function HowItWorksSection() {
   return (
     <section
       id="process"
-      className="cv-auto border-b border-white/10 bg-[#07080b] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28 lg:py-32"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
@@ -178,17 +178,17 @@ function HowItWorksSection() {
             </Reveal>
           </div>
 
-          <ol className="divide-y divide-white/10 rounded-[26px] border border-white/12 bg-[#0e1117] shadow-[0_20px_50px_-28px_rgba(0,0,0,0.9)]">
+          <ol className="divide-y divide-white/10 rounded-[26px] border border-slate-200 bg-[#ffffff] shadow-[0_20px_50px_-28px_rgba(0,0,0,0.9)]">
             {workProcessSteps.map((step, index) => (
-              <li key={step.step} className="border-l-2 border-l-transparent p-6 transition hover:border-l-emerald-400 sm:p-9">
+              <li key={step.step} className="border-l-2 border-l-transparent p-6 transition hover:border-l-sky-400 sm:p-9">
                 <Reveal delay={index * 0.05}>
-                  <p className="text-xs font-medium text-emerald-400">
+                  <p className="text-xs font-medium text-sky-600">
                     {pr.stepLabel} {index + 1}
                   </p>
-                  <h3 className="font-display mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                  <h3 className="font-display mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                     {step.title[language]}
                   </h3>
-                  <p className="mt-2.5 max-w-lg text-base leading-relaxed text-slate-300">
+                  <p className="mt-2.5 max-w-lg text-base leading-relaxed text-slate-600">
                     {step.description[language]}
                   </p>
                 </Reveal>
@@ -208,7 +208,7 @@ function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="cv-auto border-b border-white/10 bg-[#0b0d12] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
@@ -220,16 +220,16 @@ function TestimonialsSection() {
             />
 
             <div className="studio-card mt-8 rounded-[24px] p-6 sm:p-7">
-              <div className="flex items-center gap-2 text-emerald-400">
-                <Star className="h-4 w-4 fill-emerald-400" />
-                <span className="text-xs font-medium text-emerald-300">
+              <div className="flex items-center gap-2 text-sky-600">
+                <Star className="h-4 w-4 fill-sky-400" />
+                <span className="text-xs font-medium text-sky-700">
                   Google Profile
                 </span>
               </div>
-              <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-white">
+              <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-slate-900">
                 {tm.googleTitle}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {tm.googleDescription}
               </p>
               <ButtonLink
@@ -252,14 +252,14 @@ function TestimonialsSection() {
                     key={item.id}
                     className="studio-card flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
                   >
-                    <p className="text-base leading-relaxed text-slate-200">
+                    <p className="text-base leading-relaxed text-slate-700">
                       &ldquo;{item.quote[language]}&rdquo;
                     </p>
-                    <footer className="mt-6 border-t border-white/10 pt-4">
-                      <p className="font-display text-sm font-bold text-white">
+                    <footer className="mt-6 border-t border-slate-200 pt-4">
+                      <p className="font-display text-sm font-bold text-slate-900">
                         {item.author}
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-500">
                         {item.role[language]} · {item.company}
                       </p>
                     </footer>
@@ -274,30 +274,30 @@ function TestimonialsSection() {
                   <article className="studio-card flex h-full flex-col justify-between rounded-[22px] p-6">
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-emerald-400">
+                        <span className="text-xs font-medium text-sky-600">
                           {project.industry[language]}
                         </span>
-                        <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
                           {project.url ? tm.liveBadge : tm.showcaseBadge}
                         </span>
                       </div>
 
-                      <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-white">
+                      <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-slate-900">
                         {project.name}
                       </h3>
 
-                      <p className="mt-2 text-xs font-medium text-slate-400">
+                      <p className="mt-2 text-xs font-medium text-slate-500">
                         {tm.deliverableLabel}
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                         {project.solution[language]}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
                       <Link
                         href={`/realisations/${project.slug}`}
-                        className="text-xs font-semibold text-slate-200 transition hover:text-emerald-300"
+                        className="text-xs font-semibold text-slate-700 transition hover:text-sky-700"
                       >
                         {content.projects.caseDetails}
                       </Link>
@@ -306,7 +306,7 @@ function TestimonialsSection() {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 transition hover:text-emerald-300"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 transition hover:text-sky-700"
                         >
                           <span>{content.projects.viewLive}</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -335,7 +335,7 @@ function FaqSection() {
   return (
     <section
       id="faq"
-      className="cv-auto border-b border-white/10 bg-[#07080b] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28 lg:py-32"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
@@ -345,8 +345,8 @@ function FaqSection() {
               title={f.title}
               text={f.subtitle}
             />
-            <div className="mt-8 rounded-2xl border border-white/10 bg-[#0e1117] p-5">
-              <p className="text-sm leading-relaxed text-slate-300">
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-[#ffffff] p-5">
+              <p className="text-sm leading-relaxed text-slate-600">
                 {f.quickNote}
               </p>
               <ButtonLink
@@ -355,7 +355,7 @@ function FaqSection() {
                 variant="secondary"
                 className="mt-4 w-full sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-400" />
+                <MessageCircle className="h-4 w-4 text-sky-600" />
                 <span>{f.whatsappCta}</span>
               </ButtonLink>
             </div>
@@ -421,7 +421,7 @@ function ContactSection() {
   return (
     <section
       id="contact"
-      className="cv-auto relative overflow-hidden bg-[#0b0d12] py-24 sm:py-28 lg:py-32"
+      className="cv-auto relative overflow-hidden bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
     >
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
@@ -437,7 +437,7 @@ function ContactSection() {
                 {markets.map((market) => (
                   <span
                     key={market}
-                    className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1 text-xs font-medium text-emerald-200"
+                    className="rounded-full border border-sky-400/20 bg-sky-600/[0.06] px-3 py-1 text-xs font-medium text-sky-700"
                   >
                     {market}
                   </span>
@@ -445,10 +445,10 @@ function ContactSection() {
               </div>
 
               <div className="mt-9">
-                <h3 className="text-xs font-semibold text-slate-300">
+                <h3 className="text-xs font-semibold text-slate-600">
                   {c.directTitle}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-400">{c.directSubtitle}</p>
+                <p className="mt-1.5 text-sm text-slate-500">{c.directSubtitle}</p>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {channels.map((channel) => {
@@ -462,15 +462,15 @@ function ContactSection() {
                         className="studio-card group flex min-h-14 flex-col justify-between gap-2 rounded-2xl p-4"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-                            <Icon className="h-4 w-4 text-emerald-400" />
+                          <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900">
+                            <Icon className="h-4 w-4 text-sky-600" />
                             <span>{channel.label}</span>
                           </span>
                           {channel.external ? (
-                            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:text-emerald-300" />
+                            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition group-hover:text-sky-700" />
                           ) : null}
                         </div>
-                        <span className="block truncate text-xs text-slate-300">
+                        <span className="block truncate text-xs text-slate-600">
                           {channel.value}
                         </span>
                         {channel.isPlaceholder ? (
@@ -478,7 +478,7 @@ function ContactSection() {
                             {c.placeholderTag}
                           </span>
                         ) : (
-                          <span className="block text-[11px] text-slate-400">
+                          <span className="block text-[11px] text-slate-500">
                             {channel.hint}
                           </span>
                         )}

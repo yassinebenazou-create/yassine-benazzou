@@ -75,21 +75,21 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         title={article.title}
         text={article.intro}
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs text-slate-300">
-          <Clock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-600">
+          <Clock className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
           <span>
             Lecture {article.readingTime} · Mis à jour le {article.updatedAt} · Par Yassine Benazzou
           </span>
         </div>
       </PageHero>
 
-      <article className="bg-[#0b0d12] py-16 sm:py-20">
+      <article className="bg-[#f8fafc] py-16 sm:py-20">
         <Container className="max-w-4xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Breadcrumbs items={breadcrumbs} />
             <Link
               href="/blog"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-emerald-400"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-sky-600"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Tous les guides</span>
@@ -100,25 +100,25 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
             {article.sections.map((section) => (
               <section
                 key={section.heading}
-                className="rounded-[24px] border border-white/10 bg-[#0e1117] p-6 sm:p-8"
+                className="rounded-[24px] border border-slate-200 bg-[#ffffff] p-6 sm:p-8"
               >
-                <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
                   {section.heading}
                 </h2>
-                <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-300">
+                <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-600">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
 
                 {section.subheadings && section.subheadings.length > 0 ? (
-                  <div className="mt-6 space-y-5 border-t border-white/10 pt-5">
+                  <div className="mt-6 space-y-5 border-t border-slate-200 pt-5">
                     {section.subheadings.map((sub) => (
                       <div key={sub.title}>
-                        <h3 className="font-display text-lg font-semibold text-white">
+                        <h3 className="font-display text-lg font-semibold text-slate-900">
                           {sub.title}
                         </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
                           {sub.text}
                         </p>
                       </div>
@@ -127,13 +127,13 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                 ) : null}
 
                 {section.table ? (
-                  <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-[#080a0f]">
+                  <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-[#f8fafc]">
                     <table className="w-full border-collapse text-left text-sm">
                       {section.table.caption ? (
                         <caption className="sr-only">{section.table.caption}</caption>
                       ) : null}
                       <thead>
-                        <tr className="border-b border-white/10 bg-white/[0.03] text-xs font-semibold text-emerald-300">
+                        <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-sky-700">
                           {section.table.headers.map((header) => (
                             <th key={header} scope="col" className="px-4 py-3">
                               {header}
@@ -141,7 +141,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/10 text-slate-200">
+                      <tbody className="divide-y divide-white/10 text-slate-700">
                         {section.table.rows.map((row) => (
                           <tr key={row[0]}>
                             {row.map((cell, idx) => (
@@ -149,8 +149,8 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                                 key={`${row[0]}-${idx}`}
                                 className={
                                   idx === 0
-                                    ? "px-4 py-3.5 font-semibold text-white"
-                                    : "px-4 py-3.5 text-slate-300"
+                                    ? "px-4 py-3.5 font-semibold text-slate-900"
+                                    : "px-4 py-3.5 text-slate-600"
                                 }
                               >
                                 {cell}
@@ -164,11 +164,11 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                 ) : null}
 
                 {section.bullets && section.bullets.length > 0 ? (
-                  <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm leading-relaxed text-slate-200 sm:text-base">
+                  <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-700 sm:text-base">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
                         <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600"
                           aria-hidden="true"
                         />
                         <span>{bullet}</span>
@@ -181,9 +181,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           </div>
 
           {article.faqs && article.faqs.length > 0 ? (
-            <section className="mt-12 rounded-[24px] border border-white/10 bg-[#0e1117] p-6 sm:p-8">
-              <p className="text-xs font-medium text-emerald-400">Questions fréquentes</p>
-              <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-white">
+            <section className="mt-12 rounded-[24px] border border-slate-200 bg-[#ffffff] p-6 sm:p-8">
+              <p className="text-xs font-medium text-sky-600">Questions fréquentes</p>
+              <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-slate-900">
                 Points clés à retenir avant de démarrer
               </h2>
               <div className="mt-6">
@@ -192,12 +192,12 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
             </section>
           ) : null}
 
-          <aside className="mt-12 grid gap-6 rounded-[24px] border border-emerald-400/20 bg-emerald-400/[0.04] p-6 sm:grid-cols-2 sm:p-8">
+          <aside className="mt-12 grid gap-6 rounded-[24px] border border-sky-400/20 bg-sky-600/[0.04] p-6 sm:grid-cols-2 sm:p-8">
             <div>
-              <p className="text-xs font-medium text-emerald-400">Service associé</p>
+              <p className="text-xs font-medium text-sky-600">Service associé</p>
               <Link
                 href={`/services/${article.relatedServiceSlug}`}
-                className="mt-2 inline-flex items-center gap-2 text-base font-semibold text-white transition hover:text-emerald-300"
+                className="mt-2 inline-flex items-center gap-2 text-base font-semibold text-slate-900 transition hover:text-sky-700"
               >
                 <span>{article.relatedServiceLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -205,20 +205,20 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 <Link
                   href={article.relatedLandingHref}
-                  className="font-medium text-emerald-300 underline underline-offset-4 transition hover:text-emerald-200"
+                  className="font-medium text-sky-700 underline underline-offset-4 transition hover:text-sky-700"
                 >
                   {article.relatedLandingLabel}
                 </Link>
                 <Link
                   href="/creation-site-web-france"
-                  className="font-medium text-slate-300 underline underline-offset-4 transition hover:text-emerald-300"
+                  className="font-medium text-slate-600 underline underline-offset-4 transition hover:text-sky-700"
                 >
                   Freelance France
                 </Link>
               </div>
             </div>
             <div>
-              <p className="text-xs font-medium text-emerald-400">Passer à l&apos;action</p>
+              <p className="text-xs font-medium text-sky-600">Passer à l&apos;action</p>
               <div className="mt-2 flex flex-wrap gap-3">
                 <ButtonLink href={article.secondaryLandingHref} variant="secondary" className="min-h-10 px-4 text-xs">
                   {article.secondaryLandingLabel}
@@ -231,9 +231,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           </aside>
 
           {relatedArticles.length > 0 ? (
-            <section className="mt-12 border-t border-white/10 pt-10">
-              <p className="text-xs font-medium text-emerald-400">À lire aussi</p>
-              <h2 className="font-display mt-2 text-2xl font-bold text-white">
+            <section className="mt-12 border-t border-slate-200 pt-10">
+              <p className="text-xs font-medium text-sky-600">À lire aussi</p>
+              <h2 className="font-display mt-2 text-2xl font-bold text-slate-900">
                 Guides complémentaires
               </h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -244,12 +244,12 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                     className="studio-card group flex flex-col justify-between rounded-2xl p-5"
                   >
                     <div>
-                      <p className="text-xs font-medium text-emerald-400">{related.category}</p>
-                      <p className="font-display mt-2 text-lg font-bold text-white transition group-hover:text-emerald-300">
+                      <p className="text-xs font-medium text-sky-600">{related.category}</p>
+                      <p className="font-display mt-2 text-lg font-bold text-slate-900 transition group-hover:text-sky-700">
                         {related.title}
                       </p>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600">
                       <span>Lire le guide</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
