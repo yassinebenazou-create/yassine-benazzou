@@ -20,13 +20,17 @@ export function ProjectsArchiveView() {
       <section className="min-h-screen bg-[#f4f7fb] pb-20 pt-28 sm:pt-32">
         <div className="mx-auto w-full max-w-[1900px] px-5 sm:px-8 lg:px-12">
           <header className="mx-auto mb-11 flex max-w-3xl flex-col items-center text-center sm:mb-12">
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#79e58b] sm:text-5xl lg:text-[3.25rem]">
-              {language === "fr" ? "Portfolio — Réalisations" : "Portfolio — Selected Projects"}
+            <p className="mb-3 rounded-full border border-sky-200 bg-white px-3.5 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-sky-700 shadow-sm">
+              {language === "fr" ? "Projets sélectionnés" : "Selected work"}
+            </p>
+            <h1 className="font-display text-4xl font-bold leading-tight tracking-[-0.045em] text-[#173652] sm:text-5xl lg:text-[3.5rem]">
+              <span>Portfolio</span>
+              <span className="mx-2 text-slate-300 sm:mx-3" aria-hidden="true">—</span>
+              <span className="text-[#0050fe]">
+                {language === "fr" ? "Réalisations" : "Selected Projects"}
+              </span>
             </h1>
-            <svg aria-hidden="true" viewBox="0 0 100 150" fill="none" className="mt-4 h-28 w-20 text-[#79e58b] sm:mt-2 sm:h-32 sm:w-24">
-              <path d="M32 7c28 24 43 51 39 75-3 19-18 25-31 17-12-8-8-27 8-31 22-5 40 16 39 51" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              <path d="m76 112 11 10 11-11" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-sky-400 to-[#0050fe]" />
           </header>
 
           <div className="grid gap-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-11">
@@ -35,9 +39,9 @@ export function ProjectsArchiveView() {
                 <Link
                   href={`/realisations/${project.slug}`}
                   aria-label={`${language === "fr" ? "Voir le projet" : "View project"}: ${project.name}`}
-                  className="group relative block aspect-[1.5] overflow-hidden rounded-[18px] bg-[#18a4b7] p-5 shadow-[0_12px_30px_-18px_rgba(23,54,82,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(23,54,82,0.45)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0050fe]/40 sm:p-7"
+                  className="group relative block aspect-[1.5] overflow-hidden rounded-[18px] bg-gradient-to-br from-[#173652] via-[#174d85] to-[#0050fe] p-5 shadow-[0_12px_30px_-18px_rgba(23,54,82,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(23,54,82,0.55)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0050fe]/40 sm:p-7"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-[#064c63]/10" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/[0.12] via-transparent to-[#071a36]/25" />
                   <div className="absolute inset-x-[14%] top-[12%] z-10">
                     <div className="relative aspect-[1.53] overflow-hidden rounded-t-[8px] border-[5px] border-[#17212b] bg-white shadow-[0_9px_20px_rgba(5,35,50,0.35)] sm:border-[6px]">
                       <Image

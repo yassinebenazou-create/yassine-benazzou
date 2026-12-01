@@ -1,3 +1,5 @@
+import featuredBlogContent from "@/data/featured-blog-content.json";
+
 export type BlogSubheading = {
   title: string;
   text: string;
@@ -41,9 +43,18 @@ export type BlogArticle = {
   secondaryLandingHref: string;
   secondaryLandingLabel: string;
   relatedSlugs?: string[];
+  cardDescription?: string;
+  coverConcept?: string;
+  coverImage?: string;
+  coverAlt?: string;
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  searchIntent?: string;
+  imagePrompt?: string;
+  bodyMarkdown?: string;
 };
 
-export const blogArticles: BlogArticle[] = [
+const baseBlogArticles: BlogArticle[] = [
   {
     slug: "combien-coute-creation-site-web-maroc",
     title: "Combien coûte la création d'un site web au Maroc ?",
@@ -480,6 +491,53 @@ export const blogArticles: BlogArticle[] = [
   },
 ];
 
+const updatedBlogSlugs: Record<string, string> = {
+  "site-vitrine-ou-ecommerce-lequel-choisir": "site-vitrine-ou-site-ecommerce-maroc",
+  "pourquoi-choisir-nextjs-pour-site-web": "pourquoi-choisir-nextjs-site-web-entreprise-rapide-seo",
+};
+
+const relatedBlogArticles: Record<string, string[]> = {
+  "combien-coute-creation-site-web-maroc": [
+    "site-vitrine-ou-site-ecommerce-maroc",
+    "comment-choisir-developpeur-web-freelance",
+  ],
+  "site-vitrine-ou-site-ecommerce-maroc": [
+    "combien-coute-creation-site-web-maroc",
+    "creation-site-web-hotel",
+  ],
+  "pourquoi-choisir-nextjs-site-web-entreprise-rapide-seo": [
+    "site-vitrine-ou-site-ecommerce-maroc",
+    "freelance-ou-agence-web-maroc",
+  ],
+};
+
+export const blogArticles = baseBlogArticles.map((article) => {
+  const contentSlug = updatedBlogSlugs[article.slug] ?? article.slug;
+  const update = featuredBlogContent[contentSlug as keyof typeof featuredBlogContent];
+
+  if (!update) return article;
+
+  const updatedArticle = update as Partial<BlogArticle>;
+  return {
+    ...article,
+    ...updatedArticle,
+    slug: contentSlug,
+    intro: updatedArticle.cardDescription ?? article.intro,
+    updatedAt: "2026-12-01",
+    readingTime: contentSlug === "combien-coute-creation-site-web-maroc"
+      ? "7 min"
+      : contentSlug === "site-vitrine-ou-site-ecommerce-maroc"
+        ? "6 min"
+        : "6 min",
+    relatedSlugs: relatedBlogArticles[contentSlug] ?? article.relatedSlugs,
+  };
+});
+
+const legacyBlogSlugs: Record<string, string> = Object.fromEntries(
+  Object.entries(updatedBlogSlugs).map(([legacy, current]) => [legacy, current]),
+);
+
 export function getBlogArticle(slug: string) {
-  return blogArticles.find((article) => article.slug === slug);
+  const resolvedSlug = legacyBlogSlugs[slug] ?? slug;
+  return blogArticles.find((article) => article.slug === resolvedSlug);
 }

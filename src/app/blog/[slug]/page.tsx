@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { BlogMarkdown } from "@/components/blog-markdown";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
@@ -28,6 +29,10 @@ export async function generateMetadata({ params }: { params: Params }) {
     absoluteTitle: article.metaTitle,
     description: article.seoDescription,
     path: `/blog/${article.slug}`,
+    image: article.coverImage,
+    keywords: article.primaryKeyword
+      ? [article.primaryKeyword, ...(article.secondaryKeywords ?? [])]
+      : undefined,
     locale: "fr_FR",
     type: "article",
     publishedTime: article.publishedAt,
@@ -41,6 +46,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
 
   if (!article) {
     notFound();
+  }
+  if (article.slug !== slug) {
+    permanentRedirect(`/blog/${article.slug}`);
   }
 
   const breadcrumbs = [
@@ -96,8 +104,11 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
             </Link>
           </div>
 
-          <div className="space-y-10">
-            {article.sections.map((section) => (
+          {article.bodyMarkdown ? (
+            <BlogMarkdown content={article.bodyMarkdown} />
+          ) : (
+            <div className="space-y-10">
+              {article.sections.map((section) => (
               <section
                 key={section.heading}
                 className="rounded-[24px] border border-slate-200 bg-[#ffffff] p-6 sm:p-8"
@@ -177,8 +188,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                   </ul>
                 ) : null}
               </section>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           {article.faqs && article.faqs.length > 0 ? (
             <section className="mt-12 rounded-[24px] border border-slate-200 bg-[#ffffff] p-6 sm:p-8">
