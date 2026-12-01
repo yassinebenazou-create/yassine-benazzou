@@ -34,7 +34,7 @@ npx tsc --noEmit # vérification TypeScript
 web-agence/
 ├── public/
 │   ├── brand/                 # logos
-│   ├── profile/               # photo (coveragence.png)
+│   ├── profile/               # photo (coveragence.webp)
 │   ├── projects/              # visuels SVG des projets (remplaçables par de vraies captures)
 │   ├── contact-icons/, icons/ # icônes PNG
 │   └── og.svg

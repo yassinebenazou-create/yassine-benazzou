@@ -95,7 +95,7 @@ function StatementAndProjectsSection() {
             <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-[#ffffff] p-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
                 <Image
-                  src="/profile/coveragence.png"
+                  src="/profile/coveragence.webp"
                   alt="Yassine Benazzou — Independent Web Developer & Designer"
                   fill
                   loading="lazy"

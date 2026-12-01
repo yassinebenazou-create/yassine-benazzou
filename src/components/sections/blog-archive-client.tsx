@@ -17,15 +17,15 @@ export type BlogCardItem = {
 };
 
 const articleImages: Record<string, string> = {
-  "combien-coute-creation-site-web-maroc": "/projects/nutritionniste-agadir.jpg",
-  "site-vitrine-ou-ecommerce-lequel-choisir": "/projects/gostostore.jpg",
-  "site-vitrine-ou-site-ecommerce-maroc": "/projects/gostostore.jpg",
-  "pourquoi-choisir-nextjs-pour-site-web": "/profile/coveragence.png",
-  "pourquoi-choisir-nextjs-site-web-entreprise-rapide-seo": "/projects/eleva-design.jpg",
-  "comment-choisir-developpeur-web-freelance": "/projects/customcar.jpg",
-  "creation-site-web-hotel": "/projects/atlasquad.jpg",
-  "creation-site-web-expert-comptable": "/projects/montblanc-dental-center.jpg",
-  "freelance-ou-agence-web-maroc": "/projects/eleva-design.jpg",
+  "combien-coute-creation-site-web-maroc": "/projects/nutritionniste-agadir.webp",
+  "site-vitrine-ou-ecommerce-lequel-choisir": "/projects/gostostore.webp",
+  "site-vitrine-ou-site-ecommerce-maroc": "/projects/gostostore.webp",
+  "pourquoi-choisir-nextjs-pour-site-web": "/profile/coveragence.webp",
+  "pourquoi-choisir-nextjs-site-web-entreprise-rapide-seo": "/projects/eleva-design.webp",
+  "comment-choisir-developpeur-web-freelance": "/blog/developpeur-web-freelance.webp",
+  "creation-site-web-hotel": "/blog/site-web-hotel-riad.webp",
+  "creation-site-web-expert-comptable": "/blog/site-web-expert-comptable.webp",
+  "freelance-ou-agence-web-maroc": "/blog/freelance-ou-agence-web.webp",
 };
 
 export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
@@ -51,7 +51,7 @@ export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
                 aria-label={article.title}
               >
                 <Image
-                  src={article.coverImage ?? articleImages[article.slug] ?? "/profile/coveragence.png"}
+                  src={article.coverImage ?? articleImages[article.slug] ?? "/profile/coveragence.webp"}
                   alt={article.coverAlt ?? ""}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

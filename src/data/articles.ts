@@ -195,6 +195,8 @@ const baseBlogArticles: BlogArticle[] = [
   },
   {
     slug: "comment-choisir-developpeur-web-freelance",
+    coverImage: "/blog/developpeur-web-freelance.webp",
+    coverAlt: "D\u00e9veloppeur web travaillant sur un site dans un atelier lumineux.",
     title: "Comment choisir un développeur web freelance et combien coûte un site professionnel ?",
     metaTitle: "Tarif & Développeur Freelance | Yassine Benazzou",
     seoDescription:
@@ -242,6 +244,8 @@ const baseBlogArticles: BlogArticle[] = [
   },
   {
     slug: "creation-site-web-hotel",
+    coverImage: "/blog/site-web-hotel-riad.webp",
+    coverAlt: "Ordinateur portable pr\u00e9sentant le site web d\u2019un riad marocain traditionnel.",
     title: "Création de Site Web Hôtel, Riad & Maison d'Hôtes : Stimuler les Réservations Directes",
     metaTitle: "Création Site Web Hôtel & Riads | Yassine Benazzou",
     seoDescription:
@@ -333,6 +337,8 @@ const baseBlogArticles: BlogArticle[] = [
   },
   {
     slug: "creation-site-web-expert-comptable",
+    coverImage: "/blog/site-web-expert-comptable.webp",
+    coverAlt: "\u00c9cran affichant un site de conseil et de performance financi\u00e8re.",
     title: "Création de Site Web Expert-Comptable : Crédibilité, Positionnement & Prise de Contact",
     metaTitle: "Création Site Web Expert Comptable | Yassine Benazzou",
     seoDescription:
@@ -418,6 +424,8 @@ const baseBlogArticles: BlogArticle[] = [
   },
   {
     slug: "freelance-ou-agence-web-maroc",
+    coverImage: "/blog/freelance-ou-agence-web.webp",
+    coverAlt: "Comparaison entre un d\u00e9veloppeur ind\u00e9pendant et une \u00e9quipe en agence web.",
     title: "Freelance ou Agence Web au Maroc : Quel Modèle Choisir Pour Votre Projet ?",
     metaTitle: "Freelance ou Agence Web au Maroc | Yassine Benazzou",
     seoDescription:

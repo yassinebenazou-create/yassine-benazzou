@@ -59,7 +59,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "Montblanc Dental Center — Website Case Study | Yassine Benazzou",
     seoDescription:
       "Explore the Montblanc Dental Center website project: a multilingual dental clinic website in Marrakech with clear service pages and appointment contact paths.",
-    image: "/projects/montblanc-dental-center.jpg",
+    image: "/projects/montblanc-dental-center.webp",
     url: "https://mbdental.ma/",
     summary: {
       en: "Website for Montblanc Dental Center in Marrakech, presenting its dental and orthodontic services with clear routes to appointment and clinic contact information.",
@@ -154,7 +154,7 @@ export const featuredProjects: Project[] = [
       en: ["Healthcare Website", "Multilingual UX", "Local Clinic"],
       fr: ["Site Santé", "UX Multilingue", "Clinique Locale"],
     },
-    gallery: ["/projects/montblanc-dental-center.jpg"],
+    gallery: ["/projects/montblanc-dental-center.webp"],
     relatedServiceSlug: "business-website-development",
     relatedSlugs: ["nutritionniste-agadir", "dentalclinick", "eleva-design"],
     isPlaceholderImage: false,
@@ -178,7 +178,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "Nutritionniste Agadir — Case Study | Yassine Benazzou",
     seoDescription:
       "Case study for Nutritionniste Agadir: mobile-first healthcare website for dietician Imane Oulhint with bilingual UX, patient FAQ, and WhatsApp booking.",
-    image: "/projects/nutritionniste-agadir.jpg",
+    image: "/projects/nutritionniste-agadir.webp",
     url: "https://nutritionniste-agadir.com/",
     summary: {
       en: "Healthcare website for dietician-nutritionist Imane Oulhint in Agadir, presenting personalized nutrition programs, consultations, and direct appointment booking.",
@@ -273,7 +273,7 @@ export const featuredProjects: Project[] = [
       en: ["Healthcare UX", "Appointment Flow", "Local SEO"],
       fr: ["UX Santé", "Prise de Rendez-vous", "SEO Local"],
     },
-    gallery: ["/projects/nutritionniste-agadir.jpg"],
+    gallery: ["/projects/nutritionniste-agadir.webp"],
     relatedServiceSlug: "business-website-development",
     relatedSlugs: ["eleva-design", "atlasquad", "customcar"],
     isPlaceholderImage: false,
@@ -297,7 +297,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "Gosto Store — E-commerce Case Study | Yassine Benazzou",
     seoDescription:
       "Case study for Gosto Store: dark-contrast e-commerce platform in Morocco for electric mobility with category navigation, cart, wishlist, and WhatsApp help.",
-    image: "/projects/gostostore.jpg",
+    image: "/projects/gostostore.webp",
     url: "https://gostostore.online/",
     summary: {
       en: "Online store in Morocco specializing in electric bikes, electric motorcycles, scooters, strollers, and trampolines with catalog navigation and WhatsApp support.",
@@ -392,7 +392,7 @@ export const featuredProjects: Project[] = [
       en: ["E-commerce UI", "Product Catalog", "Mobile Shopping"],
       fr: ["Interface E-commerce", "Catalogue Produits", "Achat Mobile"],
     },
-    gallery: ["/projects/gostostore.jpg"],
+    gallery: ["/projects/gostostore.webp"],
     relatedServiceSlug: "ecommerce",
     relatedSlugs: ["customcar", "eleva-design", "nutritionniste-agadir"],
     isPlaceholderImage: false,
@@ -416,7 +416,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "Customcar — Next.js Automotive Case Study | Yassine B.",
     seoDescription:
       "Case study for Customcar: dark automotive performance showcase built with Next.js and Tailwind CSS featuring an interactive slider and WhatsApp booking.",
-    image: "/projects/customcar.jpg",
+    image: "/projects/customcar.webp",
     url: "https://customcar.ma/",
     summary: {
       en: "Premium automotive studio website showcasing ECU engine remapping and custom performance services with dark-luxury UI and direct WhatsApp contact.",
@@ -511,7 +511,7 @@ export const featuredProjects: Project[] = [
       en: ["Automotive UI", "Quote Focused"],
       fr: ["Interface Auto", "Orienté Devis"],
     },
-    gallery: ["/projects/customcar.jpg"],
+    gallery: ["/projects/customcar.webp"],
     relatedServiceSlug: "business-website-development",
     relatedSlugs: ["eleva-design", "gostostore", "atlasquad"],
     isPlaceholderImage: false,
@@ -535,7 +535,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "AtlasQuad — React Tourism Case Study | Yassine Benazzou",
     seoDescription:
       "Case study for AtlasQuad Palmeraie in Marrakech: fast React and Tailwind CSS excursion site deployed on Vercel with direct phone and WhatsApp booking.",
-    image: "/projects/atlasquad.jpg",
+    image: "/projects/atlasquad.webp",
     url: "https://atlasquad.com/",
     summary: {
       en: "Excursion website for Atlas Quad Palmeraie in Marrakech, presenting quad biking, Can-Am, motocross, and camel rides with mobile booking access.",
@@ -630,7 +630,7 @@ export const featuredProjects: Project[] = [
       en: ["Tourism UX", "Direct Booking"],
       fr: ["UX Tourisme", "Réservation Directe"],
     },
-    gallery: ["/projects/atlasquad.jpg"],
+    gallery: ["/projects/atlasquad.webp"],
     relatedServiceSlug: "responsive-web-design",
     relatedSlugs: ["nutritionniste-agadir", "eleva-design", "customcar"],
     isPlaceholderImage: false,
@@ -654,7 +654,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "Eleva Design — Architecture Case Study | Yassine B.",
     seoDescription:
       "Case study for Eleva Design: Next.js, TypeScript, and Tailwind CSS architectural showcase in Morocco with editorial typography, galleries, and quote flow.",
-    image: "/projects/eleva-design.jpg",
+    image: "/projects/eleva-design.webp",
     url: "https://elevadesign.ma/",
     summary: {
       en: "Editorial showcase website for interior and exterior architecture studio Eleva Design in Casablanca and Morocco, featuring project galleries and quote requests.",
@@ -749,7 +749,7 @@ export const featuredProjects: Project[] = [
       en: ["Editorial Layout", "Interior Design"],
       fr: ["Direction Éditoriale", "Design d'Intérieur"],
     },
-    gallery: ["/projects/eleva-design.jpg"],
+    gallery: ["/projects/eleva-design.webp"],
     relatedServiceSlug: "business-website-development",
     relatedSlugs: ["customcar", "nutritionniste-agadir", "gostostore"],
     isPlaceholderImage: false,
