@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { FloatingContact } from "@/components/floating-contact";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
 import { LanguageProvider } from "@/components/language-provider";
@@ -83,7 +82,6 @@ export default function RootLayout({
           <JsonLd data={organizationJsonLd()} />
           <Navbar />
           <main>{children}</main>
-          <FloatingContact />
           <Footer />
         </LanguageProvider>
       </body>

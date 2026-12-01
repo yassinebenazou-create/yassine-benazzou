@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUp, Heart, Mail, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Heart, Mail, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { useLanguage } from "@/components/language-provider";
 import { Container } from "@/components/ui";
@@ -138,14 +139,22 @@ export function Footer() {
         </div>
       </Container>
 
-      <button
-        type="button"
-        aria-label={isFrench ? "Retour en haut" : "Back to top"}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-white/25 text-white shadow-sm backdrop-blur-sm transition hover:bg-white/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 sm:right-6"
+      <a
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={isFrench ? "Discuter sur WhatsApp" : "Chat on WhatsApp"}
+        title={isFrench ? "Discuter sur WhatsApp" : "Chat on WhatsApp"}
+        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:bottom-6 sm:right-6"
       >
-        <ArrowUp className="h-7 w-7" aria-hidden="true" />
-      </button>
+        <Image
+          src="/contact-icons/whatsapp-logo.png"
+          alt=""
+          width={44}
+          height={44}
+          className="h-11 w-11 rounded-[0.85rem] object-contain"
+        />
+      </a>
     </footer>
   );
 }
