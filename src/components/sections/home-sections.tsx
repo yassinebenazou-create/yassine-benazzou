@@ -129,7 +129,7 @@ function TrustBarSection() {
     { name: "Customcar", href: "/realisations/customcar", logo: "/client-logos/customcar.webp" },
     { name: "Gosto Store", href: "/realisations/gostostore", logo: "/client-logos/gosto-store.webp" },
     { name: french ? "Montblanc Dental" : "Montblanc Dental", href: "/realisations/montblanc-dental-center", logo: "/client-logos/montblanc-dental-center.webp" },
-    { name: "HD", href: undefined, logo: "/client-logos/hd-monogram.jfif" },
+    { name: "HD", href: undefined, logo: "/client-logos/hd-monogram.jpg" },
   ];
 
   return (

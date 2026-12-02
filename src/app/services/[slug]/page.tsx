@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { ServiceDetailView } from "@/components/sections/services-views";
 import { getAllServiceSlugs, getService } from "@/data/services";
@@ -31,6 +31,9 @@ export default async function ServicePage({ params }: { params: Params }) {
 
   if (!service) {
     notFound();
+  }
+  if (service.slug !== slug) {
+    permanentRedirect(`/services/${service.slug}`);
   }
 
   const breadcrumbs = [
