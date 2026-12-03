@@ -129,6 +129,8 @@ function TrustBarSection() {
     { name: "Customcar", href: "/realisations/customcar", logo: "/client-logos/customcar.webp" },
     { name: "Gosto Store", href: "/realisations/gostostore", logo: "/client-logos/gosto-store.webp" },
     { name: french ? "Montblanc Dental" : "Montblanc Dental", href: "/realisations/montblanc-dental-center", logo: "/client-logos/montblanc-dental-center.webp" },
+    { name: "Zayna Pure", href: "/realisations/zayna-pure", logo: "/client-logos/zayna-pure.jpg" },
+    { name: "Lux Time Cars", href: "/realisations/lux-time-cars", logo: "/client-logos/lux-time-cars.jpg" },
     { name: "HD", href: undefined, logo: "/client-logos/hd-monogram.jpg" },
   ];
 
@@ -170,7 +172,7 @@ function TrustBarSection() {
                   const brand = (
                     <>
                       {client.logo ? (
-                        <span className="flex h-[68px] w-24 items-center justify-center">
+                        <span className={`flex h-[68px] w-24 items-center justify-center ${client.name === "Lux Time Cars" ? "rounded-md bg-zinc-900 p-1" : ""}`}>
                           <Image src={client.logo} alt="" width={96} height={68} style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
                         </span>
                       ) : (

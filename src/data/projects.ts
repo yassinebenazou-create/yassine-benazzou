@@ -59,7 +59,7 @@ export const featuredProjects: Project[] = [
     metaTitle: "Montblanc Dental Center — Website Case Study | Yassine Benazzou",
     seoDescription:
       "Explore the Montblanc Dental Center website project: a multilingual dental clinic website in Marrakech with clear service pages and appointment contact paths.",
-    image: "/projects/montblanc-dental-center.webp",
+    image: "/projects/montblanc-dental-center-homepage.webp",
     url: "https://mbdental.ma/",
     summary: {
       en: "Website for Montblanc Dental Center in Marrakech, presenting its dental and orthodontic services with clear routes to appointment and clinic contact information.",
@@ -154,7 +154,7 @@ export const featuredProjects: Project[] = [
       en: ["Healthcare Website", "Multilingual UX", "Local Clinic"],
       fr: ["Site Santé", "UX Multilingue", "Clinique Locale"],
     },
-    gallery: ["/projects/montblanc-dental-center.webp"],
+    gallery: ["/projects/montblanc-dental-center-homepage.webp"],
     relatedServiceSlug: "business-website-development",
     relatedSlugs: ["nutritionniste-agadir", "dentalclinick", "eleva-design"],
     isPlaceholderImage: false,
@@ -939,6 +939,168 @@ export const additionalProjects: Project[] = [
     isPlaceholderImage: true,
   },
 ];
+
+additionalProjects.push(
+  {
+    slug: "zayna-pure",
+    name: "Zayna Pure",
+    featured: false,
+    projectType: { en: "Beauty E-commerce Website", fr: "Boutique en ligne de beauté" },
+    role: { en: "E-commerce Website Design & Development", fr: "Design et développement e-commerce" },
+    industry: { en: "Organic Cosmetics & Beauty", fr: "Cosmétiques naturels et beauté" },
+    metaTitle: "Zayna Pure — Beauty E-commerce Website | Yassine Benazzou",
+    seoDescription: "A beauty e-commerce storefront for Zayna Pure, presenting natural cosmetics, hair and body care, product collections, and online shopping.",
+    image: "/projects/zayna-pure-homepage.webp",
+    url: "https://zaynapure.ma/",
+    summary: {
+      en: "Online store for Zayna Pure, bringing together natural beauty, hair, body, and therapeutic care products in a product-led shopping experience.",
+      fr: "Boutique en ligne Zayna Pure réunissant des produits naturels de beauté, de soins capillaires, corporels et thérapeutiques dans un parcours d'achat centré sur les produits.",
+    },
+    context: {
+      en: "The store needed to make a broad range of cosmetics and care products easy to browse, with clear collections, product listings, and direct purchase paths.",
+      fr: "La boutique devait rendre un large choix de cosmétiques et de soins facile à parcourir, avec des collections claires, des fiches produits et un accès direct à l'achat.",
+    },
+    needs: {
+      en: ["Present beauty and care collections clearly", "Help shoppers browse products and packs", "Provide a direct online purchase path"],
+      fr: ["Présenter clairement les collections beauté et soins", "Faciliter la découverte des produits et des packs", "Proposer un parcours d'achat en ligne direct"],
+    },
+    solution: {
+      en: "A product-focused storefront with collection navigation, featured packs, product listings, and clear shopping actions.",
+      fr: "Une boutique centrée sur les produits, avec navigation par collections, packs mis en avant, listes de produits et actions d'achat visibles.",
+    },
+    technicalHighlights: {
+      en: [
+        { title: "Product and collection browsing", detail: "Dedicated collection and product areas help visitors explore beauty, therapeutic, body, and hair care ranges." },
+        { title: "Featured product packs", detail: "Curated packs and product sections give shoppers quick routes to popular selections." },
+        { title: "Direct shopping actions", detail: "Product listings surface pricing and purchase links to keep the path from discovery to shopping clear." },
+      ],
+      fr: [
+        { title: "Navigation produits et collections", detail: "Des espaces dédiés aident les visiteurs à parcourir les gammes beauté, thérapeutiques, corps et cheveux." },
+        { title: "Packs de produits mis en avant", detail: "Les packs et sélections facilitent l'accès aux assortiments proposés." },
+        { title: "Accès direct aux achats", detail: "Les listes affichent les prix et les liens d'achat pour faciliter le passage de la découverte à la commande." },
+      ],
+    },
+    features: {
+      en: ["Beauty and care collections", "Product and pack listings", "Prices and purchase links", "French and Arabic product content"],
+      fr: ["Collections beauté et soins", "Listes de produits et de packs", "Prix et liens d'achat", "Contenus produits en français et en arabe"],
+    },
+    deliverables: {
+      en: ["Live e-commerce storefront at zaynapure.ma", "Organized product and collection browsing", "Featured packs and direct purchase paths"],
+      fr: ["Boutique e-commerce en ligne sur zaynapure.ma", "Navigation structurée par produits et collections", "Packs mis en avant et accès direct à l'achat"],
+    },
+    technologies: [],
+    highlights: { en: ["Beauty E-commerce", "Product Catalog", "Online Store"], fr: ["E-commerce beauté", "Catalogue produits", "Boutique en ligne"] },
+    gallery: ["/projects/zayna-pure-homepage.webp"],
+    relatedServiceSlug: "ecommerce",
+    relatedSlugs: ["gostostore", "temghid"],
+  },
+  {
+    slug: "temghid",
+    name: "Temghid",
+    featured: false,
+    projectType: { en: "Furniture E-commerce Website", fr: "Boutique en ligne de mobilier" },
+    role: { en: "E-commerce Website Design & Development", fr: "Design et développement e-commerce" },
+    industry: { en: "Furniture & Interior Decoration", fr: "Mobilier et décoration intérieure" },
+    metaTitle: "Temghid — Furniture E-commerce Website | Yassine Benazzou",
+    seoDescription: "An online furniture and home decor storefront for Temghid, with curated collections, product offers, and delivery information for customers across Morocco.",
+    image: "/projects/temghid-homepage.webp",
+    url: "https://temghid.ma/",
+    summary: {
+      en: "Furniture and home decor storefront showcasing curated products, monthly offers, best sellers, and delivery information for customers across Morocco.",
+      fr: "Boutique de mobilier et de décoration présentant des sélections, offres du mois, meilleures ventes et informations de livraison partout au Maroc.",
+    },
+    context: {
+      en: "Temghid needed a storefront that could present a varied furniture catalog while helping shoppers understand ordering, payment, and nationwide delivery.",
+      fr: "Temghid avait besoin d'une boutique pour présenter un catalogue varié de mobilier et expliquer simplement la commande, le paiement et la livraison dans tout le Maroc.",
+    },
+    needs: {
+      en: ["Showcase furniture collections and featured products", "Make offers and best sellers easy to discover", "Explain ordering and delivery across Morocco"],
+      fr: ["Mettre en valeur les collections et produits de mobilier", "Faciliter la découverte des offres et meilleures ventes", "Expliquer la commande et la livraison partout au Maroc"],
+    },
+    solution: {
+      en: "A retail storefront combining curated product sections with clear navigation, shopping actions, and a step-by-step explanation of the order and delivery process.",
+      fr: "Une boutique associant des sélections de produits, une navigation claire, des accès à l'achat et une présentation des étapes de commande et de livraison.",
+    },
+    technicalHighlights: {
+      en: [
+        { title: "Curated furniture catalog", detail: "Collection, monthly offer, and best-selling product sections help visitors browse the assortment." },
+        { title: "Clear order and delivery steps", detail: "The site explains the advance payment, delivery timing, and remaining balance process." },
+        { title: "Local store information", detail: "Casablanca showroom and contact details support shoppers who want to ask questions or visit in person." },
+      ],
+      fr: [
+        { title: "Catalogue mobilier organisé", detail: "Les collections, offres du mois et meilleures ventes structurent la découverte du catalogue." },
+        { title: "Étapes de commande et livraison", detail: "Le site explique l'acompte, les délais de livraison et le règlement du solde." },
+        { title: "Informations du magasin", detail: "Le showroom de Casablanca et les coordonnées facilitent les demandes et les visites." },
+      ],
+    },
+    features: {
+      en: ["Furniture and decor product catalog", "Monthly offers and best sellers", "Order and delivery information", "Casablanca showroom and contact details"],
+      fr: ["Catalogue mobilier et décoration", "Offres du mois et meilleures ventes", "Informations de commande et de livraison", "Coordonnées et showroom à Casablanca"],
+    },
+    deliverables: {
+      en: ["Live furniture storefront at temghid.ma", "Curated product and promotion sections", "Customer-facing ordering, delivery, and showroom information"],
+      fr: ["Boutique de mobilier en ligne sur temghid.ma", "Sections produits et promotions organisées", "Informations de commande, livraison et showroom pour les clients"],
+    },
+    technologies: [],
+    highlights: { en: ["Furniture E-commerce", "Product Catalog", "Morocco-wide Delivery"], fr: ["E-commerce mobilier", "Catalogue produits", "Livraison au Maroc"] },
+    gallery: ["/projects/temghid-homepage.webp"],
+    relatedServiceSlug: "ecommerce",
+    relatedSlugs: ["gostostore", "zayna-pure"],
+  },
+  {
+    slug: "lux-time-cars",
+    name: "Lux Time Cars",
+    featured: false,
+    projectType: { en: "Car Rental Website", fr: "Site de location de voitures" },
+    role: { en: "Website Design & Development", fr: "Design et développement web" },
+    industry: { en: "Car Rental & Mobility", fr: "Location de voitures et mobilité" },
+    metaTitle: "Lux Time Cars — Car Rental Website | Yassine Benazzou",
+    seoDescription: "Car rental website for Lux Time Cars in Casablanca, showcasing its fleet, rental services, booking options, and delivery across Morocco.",
+    image: "/projects/luxtime-cars-homepage.webp",
+    url: "https://luxtimecars.com/en",
+    summary: {
+      en: "Car rental website for Lux Time Cars, presenting its Casablanca fleet, rental services, and booking options with delivery available in several Moroccan cities.",
+      fr: "Site de location de voitures Lux Time Cars, présentant sa flotte à Casablanca, ses services et les options de réservation avec livraison dans plusieurs villes du Maroc.",
+    },
+    context: {
+      en: "Visitors need to compare available vehicles, understand rental terms, and arrange delivery or a booking quickly. The site brings the fleet, services, and contact options together in a clear rental journey.",
+      fr: "Les visiteurs doivent comparer les véhicules, comprendre les conditions de location et organiser rapidement une livraison ou une réservation. Le site rassemble la flotte, les services et les moyens de contact dans un parcours clair.",
+    },
+    needs: {
+      en: ["Present the rental fleet and services", "Make booking and phone contact easy to find", "Explain delivery options and rental information"],
+      fr: ["Présenter la flotte et les services de location", "Faciliter l'accès à la réservation et au contact téléphonique", "Expliquer les options de livraison et les informations de location"],
+    },
+    solution: {
+      en: "A car rental website with prominent booking actions, fleet discovery, service information, and location-focused content for customers in Casablanca and beyond.",
+      fr: "Un site de location avec des accès visibles à la réservation, la découverte de la flotte, les informations de service et des contenus locaux pour Casablanca et d'autres villes.",
+    },
+    technicalHighlights: {
+      en: [
+        { title: "Fleet discovery", detail: "Vehicle listings and category navigation help visitors explore rental options." },
+        { title: "Booking and contact access", detail: "Prominent booking actions and phone contact shorten the path to an inquiry." },
+        { title: "Multi-city delivery information", detail: "The site highlights delivery options for Casablanca, Marrakech, Agadir, Rabat, and Tangier." },
+      ],
+      fr: [
+        { title: "Découverte de la flotte", detail: "Les véhicules et catégories aident les visiteurs à parcourir les options de location." },
+        { title: "Accès à la réservation et au contact", detail: "Les actions de réservation et le numéro de téléphone facilitent la demande." },
+        { title: "Informations de livraison multi-villes", detail: "Le site présente les options de livraison à Casablanca, Marrakech, Agadir, Rabat et Tanger." },
+      ],
+    },
+    features: {
+      en: ["Vehicle fleet and rental services", "Booking and phone contact actions", "Multi-city delivery information", "English and French language options"],
+      fr: ["Flotte de véhicules et services de location", "Accès à la réservation et au téléphone", "Informations de livraison dans plusieurs villes", "Options en anglais et en français"],
+    },
+    deliverables: {
+      en: ["Live car rental website at luxtimecars.com", "Fleet and service discovery pages", "Booking, contact, and delivery information"],
+      fr: ["Site de location en ligne sur luxtimecars.com", "Pages de découverte de la flotte et des services", "Informations de réservation, contact et livraison"],
+    },
+    technologies: [],
+    highlights: { en: ["Car Rental", "Fleet Showcase", "Local Booking"], fr: ["Location de voitures", "Présentation de flotte", "Réservation locale"] },
+    gallery: ["/projects/luxtime-cars-homepage.webp"],
+    relatedServiceSlug: "business-website-development",
+    relatedSlugs: ["atlasquad", "temghid"],
+  },
+);
 
 export const projects: Project[] = [...featuredProjects, ...additionalProjects];
 

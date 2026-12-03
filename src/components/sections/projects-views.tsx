@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Layers } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { useLanguage } from "@/components/language-provider";
@@ -10,6 +11,51 @@ import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero, SectionHeader } from "@/components/ui";
 import { additionalProjects, featuredProjects, getProject, type Project } from "@/data/projects";
 import { getService } from "@/data/services";
+
+function ProjectPreviewImage({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        aria-label={`${project.name} website preview`}
+        className={`absolute inset-0 overflow-hidden bg-gradient-to-br from-slate-50 via-white to-sky-100 ${compact ? "p-1.5" : "p-4 sm:p-6"}`}
+      >
+        <div className="flex h-full flex-col rounded-md border border-slate-200 bg-white/90 shadow-sm">
+          <div className="flex h-5 items-center gap-1 border-b border-slate-100 px-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+          </div>
+          <div className={`flex flex-1 flex-col justify-center ${compact ? "items-center px-1" : "px-4 sm:px-6"}`}>
+            <span className={`font-semibold tracking-tight text-slate-800 ${compact ? "text-[6px]" : "text-base sm:text-xl"}`}>
+              {project.name}
+            </span>
+            {!compact ? (
+              <>
+                <span className="mt-1 text-[10px] text-slate-500 sm:text-xs">{project.industry.en}</span>
+                <span className="mt-3 h-1.5 w-2/3 rounded-full bg-sky-100" />
+                <span className="mt-1.5 h-1.5 w-1/2 rounded-full bg-slate-100" />
+              </>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={project.image}
+      alt={compact ? "" : project.name}
+      fill
+      sizes={compact ? "80px" : "(max-width: 640px) 70vw, (max-width: 1024px) 38vw, 25vw"}
+      unoptimized={project.image.endsWith(".svg")}
+      onError={() => setFailed(true)}
+      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
+    />
+  );
+}
 
 export function ProjectsArchiveView() {
   const { language } = useLanguage();
@@ -44,14 +90,7 @@ export function ProjectsArchiveView() {
                   <div className="absolute inset-0 bg-gradient-to-br from-white/[0.12] via-transparent to-[#071a36]/25" />
                   <div className="absolute inset-x-[14%] top-[12%] z-10">
                     <div className="relative aspect-[1.53] overflow-hidden rounded-t-[8px] border-[5px] border-[#17212b] bg-white shadow-[0_9px_20px_rgba(5,35,50,0.35)] sm:border-[6px]">
-                      <Image
-                        src={project.image}
-                        alt={project.name}
-                        fill
-                        sizes="(max-width: 640px) 70vw, (max-width: 1024px) 38vw, 25vw"
-                        unoptimized={project.image.endsWith(".svg")}
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
-                      />
+                      <ProjectPreviewImage project={project} />
                     </div>
                     <div className="relative left-1/2 h-3 w-[116%] -translate-x-1/2 rounded-b-[5px] bg-gradient-to-b from-[#d9e0e5] to-[#88939c] shadow-md after:absolute after:left-[42%] after:top-0 after:h-1 after:w-[16%] after:rounded-b-md after:bg-[#65727b]" />
                     <div className="mx-auto h-1 w-[22%] rounded-b-full bg-[#62737b]/70" />
@@ -59,14 +98,7 @@ export function ProjectsArchiveView() {
 
                   <div className="absolute bottom-[9%] right-[14%] z-20 h-[46%] w-[15%] min-w-[42px] overflow-hidden rounded-[12px] border-[4px] border-[#17212b] bg-white shadow-[0_8px_18px_rgba(5,35,50,0.4)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-2 sm:rounded-[15px]">
                     <div className="absolute left-1/2 top-0 z-10 h-[5px] w-[38%] -translate-x-1/2 rounded-b-md bg-[#17212b]" />
-                    <Image
-                      src={project.image}
-                      alt=""
-                      fill
-                      sizes="80px"
-                      unoptimized={project.image.endsWith(".svg")}
-                      className="object-cover object-top"
-                    />
+                    <ProjectPreviewImage project={project} compact />
                   </div>
 
                   <span className="absolute inset-0 z-30 flex items-center justify-center bg-[#102943]/0 opacity-0 transition-all duration-300 group-hover:bg-[#102943]/20 group-hover:opacity-100 group-focus-visible:opacity-100">
