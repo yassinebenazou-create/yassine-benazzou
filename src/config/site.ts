@@ -7,9 +7,7 @@ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
 const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || DEFAULT_PHONE;
 const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP;
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://yassine-benazzou.vercel.app"
-).replace(/\/$/, "");
+const siteUrl = "https://yassinebenazzou.com";
 
 export const siteConfig = {
   name: "Yassine Benazzou",

@@ -82,6 +82,8 @@ export function organizationJsonLd() {
         name: siteConfig.author.name,
         jobTitle: siteConfig.author.jobTitle,
         url: siteConfig.url,
+        image: absoluteUrl("/profile/yassine-benazzou.webp"),
+        mainEntityOfPage: siteConfig.url,
         email: siteConfig.isEmailPlaceholder ? undefined : siteConfig.email,
         telephone: siteConfig.phone,
         address: {
@@ -101,6 +103,8 @@ export function organizationJsonLd() {
         name: siteConfig.fullBrand,
         description: siteConfig.description,
         url: siteConfig.url,
+        image: absoluteUrl("/profile/coveragence.webp"),
+        logo: absoluteUrl("/brand/logo-yassine-benazzou.png"),
         email: siteConfig.isEmailPlaceholder ? undefined : siteConfig.email,
         telephone: siteConfig.phone,
         address: {
@@ -117,6 +121,8 @@ export function organizationJsonLd() {
         "@id": `${siteConfig.url}/#website`,
         name: siteConfig.fullBrand,
         url: siteConfig.url,
+        image: absoluteUrl("/opengraph-image"),
+        logo: absoluteUrl("/brand/logo-yassine-benazzou.png"),
         publisher: { "@id": `${siteConfig.url}/#person` },
         inLanguage: ["en", "fr"],
       },

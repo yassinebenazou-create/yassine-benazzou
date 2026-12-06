@@ -1,6 +1,6 @@
 # Design System — Yassine Benazzou Portfolio
 
-This document is the single source of truth for the visual design, typography, spacing, components, and motion behavior across all pages of `yassine-benazzou.vercel.app`.
+This document is the single source of truth for the visual design, typography, spacing, components, and motion behavior across all pages of `yassinebenazzou.com`.
 
 ---
 

@@ -33,6 +33,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: siteConfig.url,
+  },
   title: {
     default: "Freelance Web Developer Morocco | Yassine Benazzou",
     template: "%s | Yassine Benazzou",
@@ -52,15 +55,26 @@ export const metadata: Metadata = {
   creator: siteConfig.author.name,
   openGraph: {
     type: "website",
+    title: "Freelance Web Developer Morocco | Yassine Benazzou",
+    description: siteConfig.description,
     locale: siteConfig.locale,
     alternateLocale: siteConfig.alternateLocales,
     siteName: siteConfig.fullBrand,
     url: siteConfig.url,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.fullBrand,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Yassine Benazzou | Custom Websites for Growing Businesses",
     description: siteConfig.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
