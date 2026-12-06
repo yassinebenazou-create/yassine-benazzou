@@ -6,7 +6,7 @@ export const metadata = createMetadata({
   absoluteTitle: "Création Site Web Agadir | Yassine Benazzou",
   description:
     "Création site web Agadir pour tourisme, santé et services : sites bilingues FR/EN rapides sur mobile et structurés pour capter vos demandes.",
-  path: "/creation-site-web-agadir",
+  path: "/fr/creation-site-web-agadir",
   locale: "fr_MA",
   keywords: [
     "Création site web Agadir",
@@ -21,7 +21,7 @@ export default function Page() {
     <LocalSeoPage
       location="Agadir"
       areaServed="Agadir, Morocco"
-      path="/creation-site-web-agadir"
+      path="/fr/creation-site-web-agadir"
       title="Création de site web à Agadir"
       text="Création de sites internet professionnels pour les activités d'Agadir : cabinets de santé, opérateurs touristiques, hôtellerie et commerces accueillant une clientèle internationale."
       collaborationNote="Accompagnement à Distance · Agadir & Souss-Massa"

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { CheckCircle2, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -73,7 +73,7 @@ export function LocalSeoPage({
   faqs: LocalFaqItem[];
 }) {
   const breadcrumbs = [
-    { name: "Accueil", href: "/" },
+    { name: "Accueil", href: "/fr/" },
     { name: `Création site web ${location}`, href: path },
   ];
 

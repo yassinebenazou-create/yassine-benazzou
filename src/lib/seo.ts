@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { getLanguageAlternates } from "@/lib/i18n-routes";
+import type { Language } from "@/components/language-provider";
 
 type SeoInput = {
   title: string;
@@ -12,6 +14,7 @@ type SeoInput = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  language?: Language;
 };
 
 export function absoluteUrl(path = "") {
@@ -30,8 +33,11 @@ export function createMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  language,
 }: SeoInput): Metadata {
   const url = absoluteUrl(path);
+  const resolvedLanguage = language ?? (locale?.startsWith("fr") ? "fr" : "en");
+  const languageAlternates = getLanguageAlternates(path);
   // Social scrapers do not reliably render SVG OpenGraph images; fall back to /opengraph-image PNG.
   const ogImagePath = !image || image.endsWith(".svg") ? "/opengraph-image" : image;
   const resolvedImages = [
@@ -50,14 +56,24 @@ export function createMetadata({
     keywords,
     alternates: {
       canonical: url,
+      ...(languageAlternates
+        ? {
+            languages: Object.fromEntries(
+              Object.entries(languageAlternates).map(([code, alternatePath]) => [
+                code,
+                absoluteUrl(alternatePath),
+              ]),
+            ),
+          }
+        : {}),
     },
     openGraph: {
       title: socialTitle,
       description,
       url,
       siteName: `${siteConfig.fullBrand} — ${siteConfig.tagline}`,
-      locale: locale ?? siteConfig.locale,
-      alternateLocale: siteConfig.alternateLocales,
+      locale: locale ?? (resolvedLanguage === "fr" ? "fr_FR" : siteConfig.locale),
+      alternateLocale: resolvedLanguage === "fr" ? ["en_US"] : ["fr_FR"],
       type,
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && modifiedTime ? { modifiedTime } : {}),

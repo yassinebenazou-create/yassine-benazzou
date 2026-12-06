@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { CheckCircle2, Globe2, MessageCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -15,7 +15,7 @@ export const metadata = createMetadata({
   absoluteTitle: "Développeur Web Freelance France | Yassine Benazzou",
   description:
     "Développeur web freelance Next.js travaillant à distance pour les PME en France : création site internet France, refonte, performance web et SEO technique.",
-  path: "/creation-site-web-france",
+  path: "/fr/creation-site-web-france",
   locale: "fr_FR",
   keywords: [
     "développeur web freelance France",
@@ -27,8 +27,8 @@ export const metadata = createMetadata({
 });
 
 const breadcrumbs = [
-  { name: "Accueil", href: "/" },
-  { name: "Développeur Web Freelance France", href: "/creation-site-web-france" },
+  { name: "Accueil", href: "/fr/" },
+  { name: "Développeur Web Freelance France", href: "/fr/creation-site-web-france" },
 ];
 
 const francePillars = [
@@ -99,7 +99,7 @@ export default function FranceLandingPage() {
           name: "Développeur Web Freelance France — Création Site Internet",
           description:
             "Création de site vitrine, refonte Next.js et e-commerce à distance pour entreprises et startups en France.",
-          path: "/creation-site-web-france",
+          path: "/fr/creation-site-web-france",
           areaServed: "France",
         })}
       />

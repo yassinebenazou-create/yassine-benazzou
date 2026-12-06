@@ -6,7 +6,7 @@ export const metadata = createMetadata({
   absoluteTitle: "Création Site Web El Jadida | Yassine Benazzou",
   description:
     "Création site web El Jadida par un développeur freelance sur place : site vitrine, boutique e-commerce, design responsive et rendez-vous direct.",
-  path: "/creation-site-web-el-jadida",
+  path: "/fr/creation-site-web-el-jadida",
   locale: "fr_MA",
   keywords: [
     "Création site web El Jadida",
@@ -21,7 +21,7 @@ export default function Page() {
     <LocalSeoPage
       location="El Jadida"
       areaServed="El Jadida, Morocco"
-      path="/creation-site-web-el-jadida"
+      path="/fr/creation-site-web-el-jadida"
       title="Création de site web à El Jadida"
       text="Basé à El Jadida, j'aide les entreprises locales, cabinets et commerçants à lancer un site web rapide qui transforme leur visibilité locale en vrais contacts."
       collaborationNote="Studio Basé à El Jadida · Proximité Directe"

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { memo } from "react";
 import { ExternalLink, Eye } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";

@@ -6,7 +6,7 @@ export const metadata = createMetadata({
   absoluteTitle: "Création Site Web Maroc | Développeur Web Freelance",
   description:
     "Création site web pour entreprise au Maroc avec un développeur web freelance : vitrine Next.js, e-commerce et devis création site web Maroc sur mesure.",
-  path: "/creation-site-web-maroc",
+  path: "/fr/creation-site-web-maroc",
   locale: "fr_MA",
   keywords: [
     "création site web Maroc",
@@ -22,7 +22,7 @@ export default function Page() {
     <LocalSeoPage
       location="Maroc"
       areaServed="Morocco"
-      path="/creation-site-web-maroc"
+      path="/fr/creation-site-web-maroc"
       title="Création de Site Web au Maroc par un Développeur Freelance"
       text="Freelance création site web Maroc basé à El Jadida : création de site web pour entreprise au Maroc sous Next.js ou WordPress, avec devis clair et suivi direct."
       collaborationNote="Accompagnement National · Maroc"

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Check, Clock, Globe2, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";

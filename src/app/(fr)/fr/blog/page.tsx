@@ -7,7 +7,8 @@ export const metadata = createMetadata({
   absoluteTitle: "Guides Web, Prix & SEO Maroc / France | Yassine Benazzou",
   description:
     "Guides pratiques pour PME au Maroc et en France : prix création site web Maroc, taux horaire développeur freelance, Next.js vs WordPress et site vitrine.",
-  path: "/blog",
+  path: "/fr/blog",
+  language: "fr",
   locale: "fr_FR",
   keywords: [
     "prix création site web Maroc",
@@ -24,8 +25,8 @@ export default function BlogPage() {
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Accueil", href: "/" },
-          { name: "Blog", href: "/blog" },
+          { name: "Accueil", href: "/fr/" },
+          { name: "Blog", href: "/fr/blog" },
         ])}
       />
       <BlogArchiveView />

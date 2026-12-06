@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { ArrowUpRight, ExternalLink, Mail, MapPin, MessageCircle, Star } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";

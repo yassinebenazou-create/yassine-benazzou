@@ -1,19 +1,17 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
+import { frTranslations } from "@/components/translations-fr";
 
 export type Language = "en" | "fr";
-
-const STORAGE_KEY = "site-language";
 
 export const languageOptions: {
   code: Language;
   label: string;
   name: string;
-  htmlLang: string;
 }[] = [
-  { code: "en", label: "EN", name: "English", htmlLang: "en" },
-  { code: "fr", label: "FR", name: "Français", htmlLang: "fr" },
+  { code: "en", label: "EN", name: "English" },
+  { code: "fr", label: "FR", name: "Français" },
 ];
 
 const enTranslations = {
@@ -252,61 +250,25 @@ export type SiteContent = Widen<typeof enTranslations>;
 
 type LanguageContextValue = {
   language: Language;
-  setLanguage: (language: Language) => void;
   content: SiteContent;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [frContent, setFrContent] = useState<SiteContent | null>(null);
-
-  const setLanguage = useCallback(
-    (nextLanguage: Language) => {
-      window.localStorage.setItem(STORAGE_KEY, nextLanguage);
-      document.cookie = `site_language=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`;
-
-      if (nextLanguage === "fr") {
-        if (frContent) {
-          setLanguageState("fr");
-          return;
-        }
-        void import("./translations-fr").then((mod) => {
-          setFrContent(mod.frTranslations);
-          setLanguageState("fr");
-        });
-        return;
-      }
-
-      setLanguageState("en");
-    },
-    [frContent],
-  );
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "fr") {
-      void import("./translations-fr").then((mod) => {
-        setFrContent(mod.frTranslations);
-        setLanguageState("fr");
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    const option = languageOptions.find((item) => item.code === language) ?? languageOptions[0];
-    document.documentElement.lang = option.htmlLang;
-    document.documentElement.dir = "ltr";
-  }, [language]);
-
+export function LanguageProvider({
+  children,
+  initialLanguage,
+}: {
+  children: React.ReactNode;
+  initialLanguage: Language;
+}) {
+  const [language] = useState<Language>(initialLanguage);
   const value = useMemo(
     () => ({
       language,
-      setLanguage,
-      content: language === "fr" && frContent ? frContent : enTranslations,
+      content: language === "fr" ? (frTranslations as SiteContent) : enTranslations,
     }),
-    [language, setLanguage, frContent],
+    [language],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

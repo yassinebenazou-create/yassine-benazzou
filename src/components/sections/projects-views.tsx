@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Layers } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";

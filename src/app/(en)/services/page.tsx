@@ -3,18 +3,17 @@ import { ServicesArchiveView } from "@/components/sections/services-views";
 import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Services Site Vitrine, E-commerce & Refonte",
-  absoluteTitle: "Création Site Vitrine & E-commerce | Yassine Benazzou",
+  title: "Web Development Services in Morocco",
+  absoluteTitle: "Web Development Services | Yassine Benazzou",
   description:
-    "Services de création site vitrine, création site e-commerce Maroc & France, refonte site internet et SEO Next.js avec un développeur web freelance.",
+    "Explore business website development, e-commerce builds, website redesigns, and SEO support from a freelance web developer in Morocco.",
   path: "/services",
   keywords: [
-    "création site vitrine",
-    "création site e-commerce",
-    "refonte site internet",
-    "création site vitrine Maroc",
-    "création site e-commerce Maroc",
-    "Website Development Morocco",
+    "web development services",
+    "business website development Morocco",
+    "e-commerce development",
+    "website redesign",
+    "freelance web developer Morocco",
   ],
 });
 

@@ -6,7 +6,7 @@ export const metadata = createMetadata({
   absoluteTitle: "Création Site Internet Casablanca | Yassine Benazzou",
   description:
     "Création site internet Casablanca par un développeur web freelance : sites vitrines Next.js, refontes et boutiques e-commerce pour PME et startups.",
-  path: "/creation-site-web-casablanca",
+  path: "/fr/creation-site-web-casablanca",
   locale: "fr_MA",
   keywords: [
     "création site internet Casablanca",
@@ -21,7 +21,7 @@ export default function Page() {
     <LocalSeoPage
       location="Casablanca"
       areaServed="Casablanca, Morocco"
-      path="/creation-site-web-casablanca"
+      path="/fr/creation-site-web-casablanca"
       title="Création de site internet à Casablanca"
       text="Accompagnement dédié aux PME, startups et équipes B2B de Casablanca souhaitant un site Next.js rapide, une refonte complète ou une landing page orientée conversion."
       collaborationNote="Axe El Jadida – Casablanca · Suivi Réactif"

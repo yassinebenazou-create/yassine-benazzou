@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/locale-link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: { params: Params }) {
     title: article.title,
     absoluteTitle: article.metaTitle,
     description: article.seoDescription,
-    path: `/blog/${article.slug}`,
+    path: `/fr/blog/${article.slug}`,
+    language: "fr",
     image: article.coverImage,
     keywords: article.primaryKeyword
       ? [article.primaryKeyword, ...(article.secondaryKeywords ?? [])]
@@ -48,13 +49,13 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
     notFound();
   }
   if (article.slug !== slug) {
-    permanentRedirect(`/blog/${article.slug}`);
+    permanentRedirect(`/fr/blog/${article.slug}`);
   }
 
   const breadcrumbs = [
-    { name: "Accueil", href: "/" },
-    { name: "Guides & Blog", href: "/blog" },
-    { name: article.title, href: `/blog/${article.slug}` },
+    { name: "Accueil", href: "/fr/" },
+    { name: "Guides & Blog", href: "/fr/blog" },
+    { name: article.title, href: `/fr/blog/${article.slug}` },
   ];
 
   const relatedArticles = (article.relatedSlugs ?? [])
@@ -68,7 +69,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         data={articleJsonLd({
           headline: article.title,
           description: article.seoDescription,
-          path: `/blog/${article.slug}`,
+          path: `/fr/blog/${article.slug}`,
           datePublished: article.publishedAt,
           dateModified: article.updatedAt,
           inLanguage: "fr",

@@ -4,12 +4,12 @@ import { devisFaqs } from "@/data/devis";
 import { breadcrumbJsonLd, createMetadata, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Devis Création Site Web Maroc & France",
-  absoluteTitle: "Devis Création Site Web Maroc & France | Yassine Benazzou",
+  title: "Website Project Budget Estimator",
+  absoluteTitle: "Website Project Budget Estimator | Yassine Benazzou",
   description:
-    "Estimez votre budget en MAD (Maroc) ou EUR (France à distance) : simulateur de devis création site web vitrine, e-commerce ou Next.js avec délais indicatifs.",
+    "Get an indicative budget and timeline for a business website, e-commerce store, redesign, or custom Next.js project for Morocco or remote work.",
   path: "/devis",
-  locale: "fr_FR",
+  language: "en",
   keywords: [
     "devis création site web Maroc",
     "estimer prix site web",
@@ -20,8 +20,8 @@ export const metadata = createMetadata({
 });
 
 const breadcrumbs = [
-  { name: "Accueil", href: "/" },
-  { name: "Simulateur de Devis", href: "/devis" },
+  { name: "Home", href: "/" },
+  { name: "Quote Estimator", href: "/devis" },
 ];
 
 export default function DevisPage() {
@@ -30,13 +30,13 @@ export default function DevisPage() {
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={serviceJsonLd({
-          name: "Simulateur de Devis Création Site Web (Maroc & France)",
+          name: "Website Project Budget Estimator (Morocco & France)",
           description:
-            "Outil d'estimation indicative pour la création de site vitrine, boutique e-commerce, refonte et application Next.js au Maroc (MAD) et en France à distance (EUR).",
+            "An indicative budget estimator for a business website, e-commerce store, redesign, or custom Next.js project in Morocco or for remote work.",
           path: "/devis",
         })}
       />
-      <JsonLd data={faqJsonLd(devisFaqs.fr)} />
+      <JsonLd data={faqJsonLd(devisFaqs.en)} />
       <DevisPageView />
     </>
   );
