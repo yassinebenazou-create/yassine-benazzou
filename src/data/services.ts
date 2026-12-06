@@ -16,6 +16,11 @@ export type Service = {
   eyebrow: LocalizedText;
   description: LocalizedText;
   seoDescription: LocalizedText;
+  pageSpecificContent?: {
+    heading: LocalizedText;
+    body: LocalizedText;
+    checkpoints: { en: string[]; fr: string[] };
+  };
   benefits: { en: string[]; fr: string[] };
   features: { en: string[]; fr: string[] };
   icon: ServiceIconKey;
@@ -130,6 +135,28 @@ export const services: Service[] = [
       en: "Professional landing page design built for ad campaigns and product launches. Fast loading, sharp messaging, and mobile-ready lead capture.",
       fr: "Création de landing page orientée conversion pour vos campagnes et lancements. Message clair, chargement rapide et formulaire mobile.",
     },
+    pageSpecificContent: {
+      heading: {
+        en: "A landing page built around one campaign goal",
+        fr: "Une landing page construite autour d'un objectif de campagne",
+      },
+      body: {
+        en: "A campaign page should continue the promise visitors saw in an advert, email, or product launch. Its structure can answer the questions that matter before someone takes the next step, without sending visitors through an unrelated site menu. The page content is planned around the offer and audience you provide, with any proof or claims kept accurate and verifiable.",
+        fr: "Une page de campagne doit prolonger la promesse présentée dans une publicité, un e-mail ou un lancement produit. Sa structure répond aux questions utiles avant le passage à l'action, sans disperser les visiteurs dans un menu sans rapport. Le contenu est organisé selon l'offre et le public que vous présentez, avec des preuves et des affirmations exactes et vérifiables.",
+      },
+      checkpoints: {
+        en: [
+          "Match the headline and first screen to the campaign message and audience.",
+          "Place benefits, verified proof, and answers to common objections in a clear reading order.",
+          "Make the primary form or contact action easy to use on mobile and ready for analytics events.",
+        ],
+        fr: [
+          "Aligner le titre et le premier écran sur le message de campagne et son public.",
+          "Présenter les bénéfices, les preuves vérifiées et les réponses aux objections dans un ordre clair.",
+          "Faciliter l'utilisation du formulaire ou du contact sur mobile et préparer le suivi des événements analytiques.",
+        ],
+      },
+    },
     benefits: {
       en: ["Sharp above-the-fold pitch", "Distraction-free flow", "Rapid load for paid ads"],
       fr: ["Accroche directe dès l'écran", "Parcours sans distraction", "Chargement rapide"],
@@ -173,6 +200,28 @@ export const services: Service[] = [
     seoDescription: {
       en: "Professional website redesign service in Morocco. Modernize outdated sites for faster speed, cleaner mobile UX, and stronger search positioning.",
       fr: "Refonte de site internet professionnel au Maroc : modernisation du design, amélioration de la vitesse mobile et préservation du SEO.",
+    },
+    pageSpecificContent: {
+      heading: {
+        en: "Redesign the experience while protecting useful pages",
+        fr: "Refondre l'expérience tout en protégeant les pages utiles",
+      },
+      body: {
+        en: "A redesign starts by understanding what the current site already does well and where visitors get stuck. Before changing navigation or page layouts, review the existing URLs and the content people rely on. This gives the new design a clear structure and helps preserve useful search entry points when pages move or are consolidated.",
+        fr: "Une refonte commence par l'analyse de ce que le site actuel fait déjà bien et des endroits où les visiteurs rencontrent des difficultés. Avant de modifier la navigation ou les mises en page, il faut examiner les URL existantes et les contenus utiles. Cette étape donne une structure claire au nouveau design et aide à préserver les entrées de recherche pertinentes lorsque des pages sont déplacées ou regroupées.",
+      },
+      checkpoints: {
+        en: [
+          "Inventory current pages and decide which URLs, content, and search entry points should remain.",
+          "Prioritize navigation, mobile readability, and the key actions visitors need to complete.",
+          "Map changed URLs to their closest replacement and check redirects before launch.",
+        ],
+        fr: [
+          "Inventorier les pages et décider quelles URL, quels contenus et quelles entrées SEO conserver.",
+          "Prioriser la navigation, la lisibilité mobile et les actions principales des visiteurs.",
+          "Associer chaque URL modifiée à son remplacement le plus proche et vérifier les redirections avant la mise en ligne.",
+        ],
+      },
     },
     benefits: {
       en: ["Sharper brand impression", "Cleaner mobile UX", "Faster page speed"],

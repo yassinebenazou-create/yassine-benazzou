@@ -134,6 +134,32 @@ export function ServiceDetailView({ service }: { service: Service }) {
         </ButtonLink>
       </PageHero>
 
+      {service.pageSpecificContent && (
+        <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+          <Container>
+            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+              <SectionHeader
+                eyebrow={service.eyebrow[language]}
+                title={service.pageSpecificContent.heading[language]}
+              />
+              <div>
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                  {service.pageSpecificContent.body[language]}
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {service.pageSpecificContent.checkpoints[language].map((checkpoint) => (
+                    <li key={checkpoint} className="flex gap-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-600" />
+                      <span>{checkpoint}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Container>
+        </section>
+      )}
+
       <section className="bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
