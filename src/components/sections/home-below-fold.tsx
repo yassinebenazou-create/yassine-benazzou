@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Mail, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Mail, MapPin, MessageCircle, Star } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
@@ -375,123 +375,122 @@ function ContactSection() {
   const c = content.contact;
   const markets = targetMarkets[language];
 
-  const channels = [
-    {
-      key: "whatsapp",
-      label: c.channels.whatsapp,
-      hint: c.channels.whatsappHint,
-      value: siteConfig.phone,
-      href: whatsappUrl(),
-      icon: MessageCircle,
-      isPlaceholder: siteConfig.isWhatsappPlaceholder,
-      external: true,
-    },
-    {
-      key: "email",
-      label: c.channels.email,
-      hint: c.channels.emailHint,
-      value: siteConfig.email,
-      href: `mailto:${siteConfig.email}`,
-      icon: Mail,
-      isPlaceholder: siteConfig.isEmailPlaceholder,
-      external: false,
-    },
-    {
-      key: "linkedin",
-      label: c.channels.linkedin,
-      hint: c.channels.linkedinHint,
-      value: "Yassine Benazzou",
-      href: siteConfig.socials.linkedin,
-      icon: LinkedinIcon,
-      isPlaceholder: false,
-      external: true,
-    },
-    {
-      key: "instagram",
-      label: c.channels.instagram,
-      hint: c.channels.instagramHint,
-      value: "@yassine.benazzou",
-      href: siteConfig.socials.instagram,
-      icon: InstagramIcon,
-      isPlaceholder: false,
-      external: true,
-    },
-  ].filter((item) => !item.isPlaceholder);
-
   return (
     <section
       id="contact"
-      className="cv-auto relative overflow-hidden bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
+      aria-labelledby="contact-heading"
+      className="cv-auto relative isolate overflow-hidden bg-[#102a43] py-20 text-white sm:py-24 lg:py-28"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#0050fe]/15 blur-3xl"
+      />
       <Container className="relative">
-        <div className="grid gap-12 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <Reveal>
-            <div>
-              <SectionHeader
-                eyebrow={c.eyebrow}
-                title={c.title}
-                text={c.subtitle}
-              />
+            <div className="max-w-xl">
+              <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true" />
+                {c.eyebrow}
+              </p>
+              <h2
+                id="contact-heading"
+                className="font-display max-w-lg text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.6rem]"
+              >
+                {c.title}
+              </h2>
+              <p className="mt-5 max-w-lg text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                {c.subtitle}
+              </p>
 
-              <div className="mt-7 flex flex-wrap gap-2">
-                {markets.map((market) => (
-                  <span
-                    key={market}
-                    className="rounded-full border border-sky-400/20 bg-sky-600/[0.06] px-3 py-1 text-xs font-medium text-sky-700"
-                  >
+              <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-300 sm:text-sm">
+                {markets.map((market, index) => (
+                  <span key={market} className="inline-flex items-center gap-3">
+                    {index > 0 ? (
+                      <span className="h-1 w-1 rounded-full bg-sky-400/80" aria-hidden="true" />
+                    ) : null}
                     {market}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-9">
-                <h3 className="text-xs font-semibold text-slate-600">
+              <div className="mt-10 border-t border-white/15 pt-7 sm:mt-12 sm:pt-8">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
                   {c.directTitle}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-500">{c.directSubtitle}</p>
+                <p className="mt-2 text-sm text-slate-400">{c.directSubtitle}</p>
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {channels.map((channel) => {
-                    const Icon = channel.icon;
-                    return (
-                      <a
-                        key={channel.key}
-                        href={channel.href}
-                        target={channel.external ? "_blank" : undefined}
-                        rel={channel.external ? "noopener noreferrer" : undefined}
-                        className="studio-card group flex min-h-14 flex-col justify-between gap-2 rounded-2xl p-4"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900">
-                            <Icon className="h-4 w-4 text-sky-600" />
-                            <span>{channel.label}</span>
-                          </span>
-                          {channel.external ? (
-                            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition group-hover:text-sky-700" />
-                          ) : null}
-                        </div>
-                        <span className="block truncate text-xs text-slate-600">
-                          {channel.value}
+                <a
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-5 flex min-h-[5.5rem] items-center justify-between gap-4 rounded-2xl border border-sky-300/25 bg-[#0050fe] px-5 py-4 text-white shadow-[0_18px_46px_-24px_rgba(0,80,254,0.8)] transition duration-300 hover:-translate-y-0.5 hover:border-sky-200/50 hover:bg-[#1460ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102a43] motion-reduce:transform-none motion-reduce:transition-none sm:px-6"
+                >
+                  <span className="flex min-w-0 items-center gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10">
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-medium text-blue-100">
+                        {c.channels.whatsapp} · {c.channels.whatsappHint}
+                      </span>
+                      <span className="mt-1 block truncate text-base font-semibold tracking-wide sm:text-lg">
+                        {siteConfig.phone}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true" />
+                </a>
+
+                {!siteConfig.isEmailPlaceholder ? (
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="group mt-6 flex w-fit max-w-full items-start gap-3 rounded-sm text-slate-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#102a43]"
+                  >
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                        {c.channels.email} · {c.channels.emailHint}
+                      </span>
+                      <span className="mt-1 block break-all text-sm font-medium underline decoration-white/25 underline-offset-4 transition group-hover:decoration-sky-300 sm:text-base">
+                        {siteConfig.email}
+                      </span>
+                    </span>
+                  </a>
+                ) : null}
+
+                <nav aria-label={language === "fr" ? "Réseaux sociaux" : "Social profiles"} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5">
+                  {[
+                    { label: c.channels.linkedin, value: "Yassine Benazzou", href: siteConfig.socials.linkedin, Icon: LinkedinIcon },
+                    { label: c.channels.instagram, value: "@yassine.benazzou", href: siteConfig.socials.instagram, Icon: InstagramIcon },
+                  ].map(({ label, value, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${label}: ${value} (opens in a new tab)`}
+                      className="group inline-flex min-h-10 items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#102a43]"
+                    >
+                      <Icon className="h-4 w-4 text-slate-500 transition-colors group-hover:text-sky-300" aria-hidden="true" />
+                      <span className="flex flex-col">
+                        <span>{label}</span>
+                        <span className="text-[11px] text-slate-500 transition-colors group-hover:text-slate-300">
+                          {value}
                         </span>
-                        {channel.isPlaceholder ? (
-                          <span className="w-fit rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
-                            {c.placeholderTag}
-                          </span>
-                        ) : (
-                          <span className="block text-[11px] text-slate-500">
-                            {channel.hint}
-                          </span>
-                        )}
-                      </a>
-                    );
-                  })}
-                </div>
+                      </span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none" aria-hidden="true" />
+                    </a>
+                  ))}
+                </nav>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.06}>
-            <ContactForm />
+            <div className="rounded-[30px] border border-white/10 bg-white/[0.04] p-1 shadow-[0_32px_90px_-46px_rgba(0,0,0,0.75)] sm:p-2">
+              <ContactForm />
+            </div>
           </Reveal>
         </div>
       </Container>
