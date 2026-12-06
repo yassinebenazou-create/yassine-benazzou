@@ -56,7 +56,7 @@ export const featuredProjects: Project[] = [
       en: "Healthcare & Dentistry",
       fr: "Santé & Dentisterie",
     },
-    metaTitle: "Montblanc Dental Center — Website Case Study | Yassine Benazzou",
+    metaTitle: "Montblanc Dental Center | Website Case Study",
     seoDescription:
       "Explore the Montblanc Dental Center website project: a multilingual dental clinic website in Marrakech with clear service pages and appointment contact paths.",
     image: "/projects/montblanc-dental-center-homepage.webp",
