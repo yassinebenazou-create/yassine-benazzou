@@ -4,14 +4,16 @@ import { createContext, useContext, useMemo, useState } from "react";
 import { frTranslations } from "@/components/translations-fr";
 
 export type Language = "en" | "fr";
+export type SiteLocale = Language | "ar";
 
 export const languageOptions: {
-  code: Language;
+  code: SiteLocale;
   label: string;
   name: string;
 }[] = [
   { code: "en", label: "EN", name: "English" },
   { code: "fr", label: "FR", name: "Français" },
+  { code: "ar", label: "عربي", name: "العربية" },
 ];
 
 const enTranslations = {

@@ -1,6 +1,6 @@
 # Yassine Benazzou — Portfolio Freelance (Next.js)
 
-Portfolio bilingue (EN par défaut / FR) d'un développeur et web designer freelance, pensé pour attirer des clients au Maroc et à l'international.
+Portfolio multilingue (EN par défaut / FR / AR) d'un développeur et web designer freelance, pensé pour attirer des clients au Maroc et en France. Les pages arabes utilisent l'arabe standard moderne et une mise en page RTL.
 
 ## Stack
 
@@ -40,7 +40,7 @@ web-agence/
 │   └── og.svg
 ├── src/
 │   ├── app/                   # routes (App Router)
-│   │   ├── layout.tsx         # layout racine : polices, metadata, Navbar, Footer
+│   │   ├── (en)/, (fr)/, (ar)/ # layouts et routes localisés
 │   │   ├── page.tsx           # accueil (+ JSON-LD FAQ)
 │   │   ├── globals.css        # thème sombre, .studio-card, variables
 │   │   ├── a-propos/          # page À propos
@@ -62,7 +62,8 @@ web-agence/
 │   │   ├── navbar.tsx, footer.tsx, floating-contact.tsx
 │   │   ├── hero-visual.tsx, project-card.tsx, service-card.tsx
 │   │   ├── contact-form.tsx, faq-accordion.tsx, breadcrumbs.tsx
-│   │   ├── language-provider.tsx  # contexte EN/FR + toutes les traductions UI
+│   │   ├── language-provider.tsx  # contexte EN/FR
+│   │   ├── arabic-site-shell.tsx  # navigation et pied de page RTL
 │   │   ├── language-switcher.tsx
 │   │   ├── reveal.tsx             # animation au scroll (respecte reduced-motion)
 │   │   ├── ui.tsx                 # Container, SectionHeader, ButtonLink, PageHero
@@ -70,6 +71,7 @@ web-agence/
 │   ├── config/site.ts         # identité, contacts, réseaux, navLinks
 │   ├── data/                  # contenu bilingue éditable
 │   │   ├── projects.ts        # projets (featuredProjects + additionalProjects)
+│   │   ├── arabic-content.ts  # traductions arabes et catalogue des routes AR
 │   │   ├── services.ts        # 6 services
 │   │   ├── content.ts         # avantages, étapes du process, technologies, marchés
 │   │   ├── faq.ts, pricing.ts
@@ -120,10 +122,11 @@ Sans webhook ni Resend, `/api/contact` valide la demande et renvoie `deliveredVi
 
 ## Internationalisation
 
-- Anglais par défaut, français via le sélecteur EN/FR.
-- Le choix est mémorisé dans `localStorage` (clé `site-language`) et un cookie.
-- Les contenus de `src/data/*` sont de la forme `{ en, fr }`.
-- Les pages `creation-site-web-*`, `blog`, `tarifs`, `a-propos` et `contact` ont encore une partie de leur texte en dur (non traduite dynamiquement).
+- Anglais par défaut, français sous `/fr/`, arabe sous `/ar/`.
+- Les routes arabes utilisent `lang="ar"`, `dir="rtl"` et des contenus et métadonnées traduits.
+- Le choix de langue EN/FR est mémorisé dans `localStorage` (clé `site-language`) et un cookie.
+- Les contenus EN/FR existants restent dans leurs données localisées; les traductions arabes sont dans `src/data/arabic-content.ts`.
+- La carte des routes et les URLs correspondantes sont documentées dans `docs/geo-language-route-map.md`.
 
 ## SEO
 

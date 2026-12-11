@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { blogArticles } from "@/data/articles";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { getArabicRoutePaths } from "@/data/arabic-content";
 import { getLanguageAlternates } from "@/lib/i18n-routes";
 
 const englishStaticRoutes = [
@@ -16,7 +17,13 @@ const englishStaticRoutes = [
   "/process",
 ];
 
-const frenchOnlyStaticRoutes = [
+const frenchStaticRoutes = [
+  "/fr/",
+  "/fr/services",
+  "/fr/realisations",
+  "/fr/contact",
+  "/fr/devis",
+  "/fr/process",
   "/fr/blog",
   "/fr/creation-site-web-maroc",
   "/fr/creation-site-web-france",
@@ -35,32 +42,32 @@ function sitemapEntry(
     ? Object.fromEntries(
         Object.entries(languagePaths).map(([language, alternatePath]) => [
           language,
-          `${base}${alternatePath === "/" ? "" : alternatePath}`,
+          alternatePath === "/" ? base : new URL(alternatePath, base).toString(),
         ]),
       )
     : undefined;
 
   return {
-    url: `${base}${path === "/" ? "" : path}`,
+    url: path === "/" ? base : new URL(path, base).toString(),
     ...options,
     ...(alternates ? { alternates: { languages: alternates } } : {}),
   };
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pairedStaticRoutes = ["/", "/services", "/realisations", "/contact", "/devis", "/process"];
   const englishDynamicRoutes = [
     ...services.map((service) => `/services/${service.slug}`),
     ...projects.map((project) => `/realisations/${project.slug}`),
   ];
-  const frenchOnlyArticleRoutes = blogArticles.map((article) => `/fr/blog/${article.slug}`);
+  const articleRoutes = blogArticles.map((article) => `/blog/${article.slug}`);
+  const frenchArticleRoutes = articleRoutes.map((path) => `/fr${path}`);
   const paths = [
     ...englishStaticRoutes,
-    ...pairedStaticRoutes.map((path) => (path === "/" ? "/fr/" : `/fr${path}`)),
+    ...frenchStaticRoutes,
     ...englishDynamicRoutes,
     ...englishDynamicRoutes.map((path) => `/fr${path}`),
-    ...frenchOnlyStaticRoutes,
-    ...frenchOnlyArticleRoutes,
+    ...frenchArticleRoutes,
+    ...getArabicRoutePaths(),
   ];
 
   const uniquePaths = [...new Set(paths)];

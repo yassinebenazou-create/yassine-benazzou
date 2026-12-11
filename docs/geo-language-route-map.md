@@ -1,33 +1,27 @@
-# FR / EN Route Map
+# EN / FR / AR Route Map
 
-Baseline commit: `45c5cbb75af4a3d55810b1784eb935867b57ca75`
-Implementation branch: `feat/geo-language-seo`
+Implementation branch: `seo/complete-seo-fixes`
 
-English remains on its existing public URLs. French equivalents use the `/fr/` prefix. The project currently has complete French copy for the home, service, project, contact, quote estimator, and process experiences through its translation dictionaries and localized data. The French-only blog and local landing pages remain French-only and move to `/fr/` URLs. Their current unprefixed URLs will permanently redirect to the corresponding French URL.
+English remains on its existing public URLs. French routes retain the `/fr/` prefix, and Modern Standard Arabic routes use `/ar/` with right-to-left layout. Existing English and French URLs are unchanged. Arabic pages have separate translated copy and self-referencing canonicals.
 
-| Existing route | Language/content now | English route after change | French route after change | Notes |
-| --- | --- | --- | --- | --- |
-| `/` | English + FR dictionary | `/` | `/fr/` | Home sections and FAQ data have EN/FR content. |
-| `/a-propos` | English | `/a-propos` | — | Dedicated page has no reviewed full-page French translation; switcher falls back to `/fr/`. |
-| `/services` | EN + FR | `/services` | `/fr/services` | Existing services data and archive view include both languages. |
-| `/services/[slug]` | EN + FR | `/services/[slug]` | `/fr/services/[slug]` | Existing service records have localized copy. |
-| `/realisations` | EN + FR | `/realisations` | `/fr/realisations` | Existing project records have localized archive copy. |
-| `/realisations/[slug]` | EN + FR | `/realisations/[slug]` | `/fr/realisations/[slug]` | Existing case-study records include French summaries, needs, solutions, features, and deliverables. |
-| `/contact` | EN + FR | `/contact` | `/fr/contact` | Contact view and form labels have translations. |
-| `/devis` | EN + FR | `/devis` | `/fr/devis` | Estimator and FAQ data have EN/FR content. |
-| `/process` | EN + FR | `/process` | `/fr/process` | Process view has EN/FR copy. |
-| `/tarifs` | English | `/tarifs` | — | Pricing page and plan copy are English-only; switcher falls back to `/fr/`. |
-| `/blog` | French | — | `/fr/blog` | French archive/articles only. Existing URL redirects to the canonical French route. |
-| `/blog/[slug]` | French | — | `/fr/blog/[slug]` | French article data only. Existing URL redirects to the canonical French article. |
-| `/creation-site-web-maroc` | French | — | `/fr/creation-site-web-maroc` | Existing localized landing page moves under `/fr/`; old URL redirects. |
-| `/creation-site-web-france` | French | — | `/fr/creation-site-web-france` | Existing localized landing page moves under `/fr/`; old URL redirects. |
-| `/creation-site-web-el-jadida` | French | — | `/fr/creation-site-web-el-jadida` | Existing localized landing page moves under `/fr/`; old URL redirects. |
-| `/creation-site-web-casablanca` | French | — | `/fr/creation-site-web-casablanca` | Existing localized landing page moves under `/fr/`; old URL redirects. |
-| `/creation-site-web-agadir` | French | — | `/fr/creation-site-web-agadir` | Existing localized landing page moves under `/fr/`; old URL redirects. |
-| `/api/contact` | API endpoint | `/api/contact` | — | Non-indexable API route; unchanged. |
+| Route family | English | French | Arabic |
+| --- | --- | --- | --- |
+| Home | `/` | `/fr/` | `/ar/` |
+| Services archive and six details | `/services[/slug]` | `/fr/services[/slug]` | `/ar/services[/slug]` |
+| Portfolio archive and eleven case studies | `/realisations[/slug]` | `/fr/realisations[/slug]` | `/ar/realisations[/slug]` |
+| About | `/a-propos` | — | `/ar/a-propos` |
+| Contact | `/contact` | `/fr/contact` | `/ar/contact` |
+| Pricing | `/tarifs` | — | `/ar/tarifs` |
+| Budget estimator | `/devis` | `/fr/devis` | `/ar/devis` |
+| Process | `/process` | `/fr/process` | `/ar/process` |
+| Blog archive and seven articles | — | `/fr/blog[/slug]` | `/ar/blog[/slug]` |
+| Local service pages | — | `/fr/creation-site-web-*` | `/ar/creation-site-web-*` |
+| Contact API | `/api/contact` | — | — |
 
-The route map intentionally does not add `/fr/a-propos` or `/fr/tarifs`: existing records do not contain full, reviewed translations for those pages. Unsupported French routes return 404, and the language switcher falls back to `/fr/` when a direct equivalent is unavailable.
+The local pages cover Morocco, France, El Jadida, Casablanca, and Agadir. Arabic landing pages are counterparts of these existing pages, not new city pages. Pages without a translated counterpart link to the available locale and use `x-default` to point to English home. Hreflang only advertises actual translated equivalents and is reciprocal between those equivalents.
+
+Arabic content is maintained in `src/data/arabic-content.ts`; Arabic route rendering and metadata use the `(ar)/ar` route group. The route catalog also supplies Arabic sitemap entries so the sitemap does not list unimplemented translations. Arabic quote estimates reuse the existing project estimate calculations and are explicitly presented as indicative.
 
 ## Validation
 
-Run `npm run build`, then `npm run validate:i18n`. The validation script starts the production build on an available local port and checks every sitemap URL and internal page link, rendered language, unique metadata, canonical and hreflang values, redirects, unsupported French routes, and language switching.
+Run `npm run build`, then `npm run validate:i18n`. The production-server validator checks sitemap URLs, rendered language and RTL direction, unique metadata, canonical and reciprocal hreflang values, internal links, JSON-LD, unsupported routes, redirects, and language switching. Public Google indexing and Core Web Vitals still require Search Console and PageSpeed/CrUX access after deployment.

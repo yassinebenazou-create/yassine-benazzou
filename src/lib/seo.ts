@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { getLanguageAlternates } from "@/lib/i18n-routes";
-import type { Language } from "@/components/language-provider";
+import type { SiteLocale } from "@/components/language-provider";
 
 type SeoInput = {
   title: string;
@@ -14,7 +14,7 @@ type SeoInput = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
-  language?: Language;
+  language?: SiteLocale;
 };
 
 export function absoluteUrl(path = "") {
@@ -36,7 +36,8 @@ export function createMetadata({
   language,
 }: SeoInput): Metadata {
   const url = absoluteUrl(path);
-  const resolvedLanguage = language ?? (locale?.startsWith("fr") ? "fr" : "en");
+  const resolvedLanguage =
+    language ?? (locale?.startsWith("ar") ? "ar" : locale?.startsWith("fr") ? "fr" : "en");
   const languageAlternates = getLanguageAlternates(path);
   // Social scrapers do not reliably render SVG OpenGraph images; fall back to /opengraph-image PNG.
   const ogImagePath = !image || image.endsWith(".svg") ? "/opengraph-image" : image;
@@ -72,8 +73,19 @@ export function createMetadata({
       description,
       url,
       siteName: `${siteConfig.fullBrand} — ${siteConfig.tagline}`,
-      locale: locale ?? (resolvedLanguage === "fr" ? "fr_FR" : siteConfig.locale),
-      alternateLocale: resolvedLanguage === "fr" ? ["en_US"] : ["fr_FR"],
+      locale:
+        locale ??
+        (resolvedLanguage === "ar"
+          ? "ar_MA"
+          : resolvedLanguage === "fr"
+            ? "fr_FR"
+            : siteConfig.locale),
+      alternateLocale:
+        resolvedLanguage === "ar"
+          ? ["en_US", "fr_FR"]
+          : resolvedLanguage === "fr"
+            ? ["en_US", "ar_MA"]
+            : ["fr_FR", "ar_MA"],
       type,
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
@@ -88,7 +100,22 @@ export function createMetadata({
   };
 }
 
-export function organizationJsonLd() {
+export function organizationJsonLd(language: SiteLocale = "en") {
+  const areasServed = {
+    en: ["Morocco", "France", "Belgium", "Canada", "United Arab Emirates", "Worldwide"],
+    fr: ["Maroc", "France", "Belgique", "Canada", "Émirats arabes unis", "À distance"],
+    ar: ["المغرب", "فرنسا", "بلجيكا", "كندا", "الإمارات العربية المتحدة", "عن بُعد"],
+  }[language];
+  const localizedJobTitle = {
+    en: siteConfig.author.jobTitle,
+    fr: "Développeur web freelance et web designer",
+    ar: "مطور ويب ومصمم مواقع مستقل",
+  }[language];
+  const localizedDescription = {
+    en: siteConfig.description,
+    fr: "Développeur web freelance basé à El Jadida, au Maroc, spécialisé dans les sites performants pour les entreprises au Maroc, en France et à l’international.",
+    ar: "مطور ويب مستقل مقيم في الجديدة بالمغرب، أُنشئ مواقع سريعة وعملية للشركات في المغرب وفرنسا وعن بُعد.",
+  }[language];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,7 +123,7 @@ export function organizationJsonLd() {
         "@type": "Person",
         "@id": `${siteConfig.url}/#person`,
         name: siteConfig.author.name,
-        jobTitle: siteConfig.author.jobTitle,
+        jobTitle: localizedJobTitle,
         url: siteConfig.url,
         image: absoluteUrl("/profile/yassine-benazzou.webp"),
         mainEntityOfPage: siteConfig.url,
@@ -117,7 +144,7 @@ export function organizationJsonLd() {
         "@type": "ProfessionalService",
         "@id": `${siteConfig.url}/#service`,
         name: siteConfig.fullBrand,
-        description: siteConfig.description,
+        description: localizedDescription,
         url: siteConfig.url,
         image: absoluteUrl("/profile/coveragence.webp"),
         logo: absoluteUrl("/brand/logo-yassine-benazzou.png"),
@@ -128,9 +155,9 @@ export function organizationJsonLd() {
           addressLocality: siteConfig.city,
           addressCountry: "MA",
         },
-        areaServed: ["Morocco", "France", "Belgium", "Canada", "United Arab Emirates", "Worldwide"],
+        areaServed: areasServed,
         founder: { "@id": `${siteConfig.url}/#person` },
-        availableLanguage: ["English", "French"],
+        availableLanguage: ["English", "French", "Arabic"],
       },
       {
         "@type": "WebSite",
@@ -140,7 +167,7 @@ export function organizationJsonLd() {
         image: absoluteUrl("/opengraph-image"),
         logo: absoluteUrl("/brand/logo-yassine-benazzou.png"),
         publisher: { "@id": `${siteConfig.url}/#person` },
-        inLanguage: ["en", "fr"],
+        inLanguage: ["en", "fr", "ar"],
       },
     ],
   };
@@ -178,27 +205,45 @@ export function serviceJsonLd({
   name,
   description,
   path,
-  areaServed = ["Morocco", "France", "Worldwide"],
+  areaServed,
+  language = "en",
 }: {
   name: string;
   description: string;
   path: string;
   areaServed?: string | string[];
+  language?: SiteLocale;
 }) {
+  const localizedAreaServed = {
+    en: ["Morocco", "France", "Worldwide"],
+    fr: ["Maroc", "France", "À distance"],
+    ar: ["المغرب", "فرنسا", "عن بُعد"],
+  }[language];
+  const resolvedAreas = areaServed
+    ? Array.isArray(areaServed)
+      ? areaServed
+      : [areaServed]
+    : localizedAreaServed;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name,
     description,
     url: absoluteUrl(path),
-    serviceType: "Web Design & Web Development",
-    areaServed: Array.isArray(areaServed)
-      ? areaServed.map((area) => ({ "@type": "Place", name: area }))
-      : { "@type": "Place", name: areaServed },
+    inLanguage: language,
+    serviceType: {
+      en: "Web Design & Web Development",
+      fr: "Conception et développement de sites web",
+      ar: "تصميم وتطوير المواقع الإلكترونية",
+    }[language],
+    areaServed: resolvedAreas.map((area) => ({
+      "@type": "Place",
+      name: area,
+    })),
     provider: {
       "@id": `${siteConfig.url}/#person`,
     },
-    availableLanguage: ["French", "English"],
+    availableLanguage: ["English", "French", "Arabic"],
   };
 }
 
@@ -213,7 +258,13 @@ export function localServiceJsonLd({
   path: string;
   areaServed: string;
 }) {
-  return serviceJsonLd({ name, description, path, areaServed });
+  return serviceJsonLd({
+    name,
+    description,
+    path,
+    areaServed: areaServed === "Morocco" ? "Maroc" : areaServed,
+    language: "fr",
+  });
 }
 
 export function articleJsonLd({
@@ -234,7 +285,7 @@ export function articleJsonLd({
   const url = absoluteUrl(path);
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline,
     description,
     url,
@@ -281,7 +332,7 @@ export function caseStudyJsonLd({
     image: absoluteUrl(resolvedImage),
     genre,
     keywords: keywords.join(", "),
-    inLanguage: ["en", "fr"],
+    inLanguage: ["en", "fr", "ar"],
     creator: {
       "@id": `${siteConfig.url}/#person`,
     },

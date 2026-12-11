@@ -4,6 +4,8 @@ import { siteConfig } from "@/config/site";
 import { fontClassName } from "@/lib/fonts";
 import "../globals.css";
 
+const socialImage = new URL("/opengraph-image", siteConfig.url).toString();
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.fullBrand,
     images: [
       {
-        url: "/opengraph-image",
+        url: socialImage,
         width: 1200,
         height: 630,
         alt: siteConfig.fullBrand,
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yassine Benazzou | Custom Websites for Businesses",
     description: siteConfig.description,
-    images: ["/opengraph-image"],
+    images: [socialImage],
   },
   robots: { index: true, follow: true },
 };

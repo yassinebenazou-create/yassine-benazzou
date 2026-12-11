@@ -6,6 +6,7 @@ import "../../globals.css";
 
 const description =
   "Développeur web freelance basé à El Jadida, au Maroc. Création de sites professionnels avec Next.js, React, TypeScript et WordPress pour le Maroc et les projets à distance.";
+const socialImage = new URL("/opengraph-image", siteConfig.url).toString();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.fullBrand,
     images: [
       {
-        url: "/opengraph-image",
+        url: socialImage,
         width: 1200,
         height: 630,
         alt: siteConfig.fullBrand,
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yassine Benazzou | Développeur Web Freelance",
     description,
-    images: ["/opengraph-image"],
+    images: [socialImage],
   },
   robots: { index: true, follow: true },
 };

@@ -4,6 +4,7 @@ import type { NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const hostname = request.nextUrl.hostname.toLowerCase();
   const isLegacyDomain = hostname === "yassine-benazzou.vercel.app";
+  const isWwwDomain = hostname === "www.yassinebenazzou.com";
   const isCanonicalDomain = hostname === "yassinebenazzou.com";
   const isInsecure = request.nextUrl.protocol !== "https:";
   const path = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
@@ -23,7 +24,7 @@ export function proxy(request: NextRequest) {
     ].includes(path);
   const localizedPath = legacyBlogPath ?? (frenchOnlyRoute ? `/fr${path}` : undefined);
 
-  if (isLegacyDomain || (isCanonicalDomain && isInsecure)) {
+  if (isLegacyDomain || isWwwDomain || (isCanonicalDomain && isInsecure)) {
     const destination = request.nextUrl.clone();
     destination.protocol = "https:";
     destination.hostname = "yassinebenazzou.com";

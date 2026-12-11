@@ -28,6 +28,7 @@ export default function FrenchQuotePage() {
           description:
             "Outil d’estimation indicative pour la création de sites vitrines, boutiques e-commerce et projets web sur mesure au Maroc ou à distance.",
           path: "/fr/devis",
+          language: "fr",
         })}
       />
       <JsonLd data={faqJsonLd(devisFaqs.fr)} />

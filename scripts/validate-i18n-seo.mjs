@@ -67,6 +67,11 @@ async function main() {
     assert.match(sitemap, /<\/urlset>\s*$/, "sitemap should close its urlset");
     assert.doesNotMatch(sitemap, /vercel\.app/i, "sitemap must use the canonical host");
 
+    const robotsResponse = await fetch(`${baseUrl}/robots.txt`);
+    const robots = await robotsResponse.text();
+    assert.equal(robotsResponse.status, 200, "robots.txt should return 200");
+    assert.match(robots, /Sitemap:\s*https:\/\/yassinebenazzou\.com\/sitemap\.xml/i);
+
     const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
       ([, entry]) => entry,
     );
@@ -91,8 +96,17 @@ async function main() {
       const language = getAttribute(html.match(/<html\b[^>]*>/i)?.[0] ?? "", "lang");
       const expectedLanguage = pathname === "/fr" || pathname.startsWith("/fr/")
         ? "fr"
-        : "en";
+        : pathname === "/ar" || pathname.startsWith("/ar/")
+          ? "ar"
+          : "en";
       assert.equal(language, expectedLanguage, `${pathname} should render in ${expectedLanguage}`);
+      if (expectedLanguage === "ar") {
+        assert.equal(
+          getAttribute(html.match(/<html\b[^>]*>/i)?.[0] ?? "", "dir"),
+          "rtl",
+          `${pathname} should render right-to-left`,
+        );
+      }
 
       const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
       const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);
@@ -120,7 +134,7 @@ async function main() {
       assert.equal(openGraphUrl, canonical, `${pathname} Open Graph URL should match canonical`);
       assert.match(
         openGraphLocale ?? "",
-        expectedLanguage === "fr" ? /^fr_(FR|MA)$/ : /^en_US$/,
+        expectedLanguage === "fr" ? /^fr_(FR|MA)$/ : expectedLanguage === "ar" ? /^ar_MA$/ : /^en_US$/,
         `${pathname} Open Graph locale should match its language`,
       );
       assert.ok(openGraphImage?.startsWith(canonicalHost), `${pathname} Open Graph image should use custom domain`);
@@ -145,7 +159,7 @@ async function main() {
           .filter(([code, href]) => code && href),
       );
       assert.ok(
-        Object.keys(alternates).every((code) => ["en", "fr", "x-default"].includes(code)),
+        Object.keys(alternates).every((code) => ["en", "fr", "ar", "x-default"].includes(code)),
         `${pathname} must not advertise unsupported languages`,
       );
 
@@ -155,9 +169,11 @@ async function main() {
           .map(([, code, href]) => [code, href]),
       );
 
-      if (alternates.en || alternates.fr) {
-        assert.ok(alternates.en && alternates.fr && alternates["x-default"], `${pathname} hreflang set should be reciprocal`);
-        for (const code of ["en", "fr", "x-default"]) {
+      if (Object.keys(alternates).length > 0) {
+        const localeKey = expectedLanguage;
+        assert.ok(alternates[localeKey], `${pathname} hreflang should include its own language`);
+        assert.ok(alternates["x-default"], `${pathname} hreflang set should include x-default`);
+        for (const code of Object.keys(alternates)) {
           assert.ok(urls.includes(alternates[code]), `${pathname} has missing ${code} alternate`);
           assert.equal(sitemapAlternates[code], alternates[code], `${pathname} sitemap ${code} alternate should match HTML`);
         }
@@ -182,15 +198,48 @@ async function main() {
         }
       }
 
-      pages.set(pathname, { html, title, description, alternates });
+      pages.set(pathname, { html, title, description, alternates, canonical, language });
     }
+
+    for (const [pathname, page] of pages) {
+      for (const [language, alternateUrl] of Object.entries(page.alternates)) {
+        if (language === "x-default") continue;
+        const alternatePath = new URL(alternateUrl).pathname;
+        const alternatePage = pages.get(alternatePath);
+        assert.ok(alternatePage, `${pathname} ${language} alternate should be present in sitemap`);
+        assert.equal(
+          alternatePage.alternates[page.language],
+          page.canonical,
+          `${pathname} ${language} hreflang should link back`,
+        );
+      }
+    }
+
+    for (const [pathname, page] of pages) {
+      if (pathname.startsWith("/ar/services/")) {
+        assert.match(page.html, /"@type":"Service"/, `${pathname} should contain localized Service JSON-LD`);
+        assert.match(page.html, /"inLanguage":"ar"/, `${pathname} Service JSON-LD should declare Arabic`);
+      }
+      if (pathname.startsWith("/ar/realisations/")) {
+        assert.match(page.html, /"@type":"CreativeWork"/, `${pathname} should contain case-study JSON-LD`);
+      }
+      if (pathname.startsWith("/ar/blog/")) {
+        assert.match(page.html, /"@type":"BlogPosting"/, `${pathname} should contain BlogPosting JSON-LD`);
+        assert.match(page.html, /"inLanguage":"ar"/, `${pathname} BlogPosting JSON-LD should declare Arabic`);
+      }
+    }
+    assert.match(
+      pages.get("/ar/devis")?.html ?? "",
+      /"@type":"FAQPage"/,
+      "Arabic estimator should include visible FAQ content and FAQPage JSON-LD",
+    );
 
     for (const path of internalPaths) {
       const response = await fetch(`${baseUrl}${path}`);
       assert.equal(response.status, 200, `internal link ${path} should resolve`);
     }
 
-    for (const path of ["/fr/a-propos", "/fr/tarifs", "/fr/does-not-exist"]) {
+    for (const path of ["/fr/a-propos", "/fr/tarifs", "/fr/does-not-exist", "/ar/does-not-exist"]) {
       const response = await fetch(`${baseUrl}${path}`);
       assert.equal(response.status, 404, `${path} should return 404`);
     }
@@ -203,8 +252,11 @@ async function main() {
     const frenchService = pages.get("/fr/services/business-website-development")?.html ?? "";
     assert.match(englishService, /href="\/fr\/services\/business-website-development"/);
     assert.match(frenchService, /href="\/services\/business-website-development"/);
+    assert.match(pages.get("/ar/services/business-website-development")?.html ?? "", /href="\/services\/business-website-development"/);
+    assert.match(pages.get("/ar/services/business-website-development")?.html ?? "", /href="\/fr\/services\/business-website-development"/);
     assert.match(pages.get("/")?.html ?? "", /<h1\b[^>]*>[\s\S]*Freelance Web/i);
     assert.match(pages.get("/fr/")?.html ?? "", /<h1\b[^>]*>[\s\S]*Développeur Web/i);
+    assert.match(pages.get("/ar/")?.html ?? "", /<h1\b[^>]*>[\s\S]*مطور ويب/);
     assert.match(pages.get("/services")?.title ?? "", /Web Development Services/i);
     assert.match(pages.get("/fr/services")?.title ?? "", /Création de Sites Web/i);
     assert.match(

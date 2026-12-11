@@ -44,6 +44,7 @@ export default async function FrenchServicePage({ params }: { params: Params }) 
           name: service.title.fr,
           description: service.seoDescription.fr,
           path: `/fr/services/${service.slug}`,
+          language: "fr",
         })}
       />
       <ServiceDetailView service={service} />

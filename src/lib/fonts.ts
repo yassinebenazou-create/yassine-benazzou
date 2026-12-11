@@ -1,4 +1,9 @@
-import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+  Noto_Sans_Arabic,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 
 export const bricolageDisplay = Bricolage_Grotesque({
   variable: "--font-display",
@@ -22,4 +27,12 @@ export const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
-export const fontClassName = `${bricolageDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`;
+export const notoSansArabic = Noto_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
+});
+
+export const fontClassName = `${bricolageDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${notoSansArabic.variable} h-full antialiased`;

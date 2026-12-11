@@ -1,5 +1,7 @@
 import type { Language } from "@/components/language-provider";
 
+export type RouteLocale = Language | "ar";
+
 const frenchOnlyPaths = [
   "/blog",
   "/creation-site-web-maroc",
@@ -9,7 +11,18 @@ const frenchOnlyPaths = [
   "/creation-site-web-agadir",
 ];
 
-const bilingualStaticPaths = new Set([
+const englishStaticPaths = new Set([
+  "/",
+  "/services",
+  "/realisations",
+  "/a-propos",
+  "/contact",
+  "/tarifs",
+  "/devis",
+  "/process",
+]);
+
+const frenchStaticPaths = new Set([
   "/",
   "/services",
   "/realisations",
@@ -28,9 +41,12 @@ function normalizePath(pathname: string) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
 }
 
-function stripFrenchPrefix(pathname: string) {
-  if (pathname === "/fr" || pathname === "/fr/") return "/";
-  return pathname.startsWith("/fr/") ? pathname.slice(3) : pathname;
+function getBasePath(pathname: string) {
+  if (pathname === "/fr" || pathname === "/ar") return "/";
+  if (pathname.startsWith("/fr/") || pathname.startsWith("/ar/")) {
+    return normalizePath(pathname.slice(3));
+  }
+  return pathname;
 }
 
 function isFrenchOnlyPath(pathname: string) {
@@ -39,52 +55,64 @@ function isFrenchOnlyPath(pathname: string) {
   );
 }
 
+function isServiceOrProjectPath(pathname: string) {
+  return /^\/services\/[^/]+$/.test(pathname) || /^\/realisations\/[^/]+$/.test(pathname);
+}
+
 function hasEnglishEquivalent(pathname: string) {
+  return englishStaticPaths.has(pathname) || isServiceOrProjectPath(pathname);
+}
+
+function hasFrenchEquivalent(pathname: string) {
   return (
-    bilingualStaticPaths.has(pathname) ||
-    /^\/services\/[^/]+$/.test(pathname) ||
-    /^\/realisations\/[^/]+$/.test(pathname)
+    frenchStaticPaths.has(pathname) ||
+    isServiceOrProjectPath(pathname) ||
+    isFrenchOnlyPath(pathname)
   );
 }
 
-export function getLocalizedPath(href: string, language: Language) {
+function localizedPath(pathname: string, locale: RouteLocale) {
+  if (locale === "en") return pathname;
+  const prefix = locale === "fr" ? "/fr" : "/ar";
+  return pathname === "/" ? `${prefix}/` : `${prefix}${pathname}`;
+}
+
+function hasLocaleEquivalent(pathname: string, locale: RouteLocale) {
+  if (locale === "en") return hasEnglishEquivalent(pathname);
+  if (locale === "fr") return hasFrenchEquivalent(pathname);
+  return hasEnglishEquivalent(pathname) || hasFrenchEquivalent(pathname);
+}
+
+export function getLocalizedPath(href: string, locale: RouteLocale) {
   if (!href.startsWith("/")) return href;
 
   const { pathname: rawPathname, suffix } = splitSuffix(href);
   const pathname = normalizePath(rawPathname);
-  const unprefixed = normalizePath(stripFrenchPrefix(pathname));
+  const basePath = getBasePath(pathname);
 
-  if (language === "fr") {
-    if (pathname.startsWith("/fr/")) return `${pathname}${suffix}`;
-    if (hasEnglishEquivalent(pathname) || isFrenchOnlyPath(pathname)) {
-      return `${pathname === "/" ? "/fr" : `/fr${pathname}`}${suffix}`;
-    }
-    return `/fr/${suffix}`;
+  if (hasLocaleEquivalent(basePath, locale)) {
+    return `${localizedPath(basePath, locale)}${suffix}`;
   }
 
-  if (pathname === "/fr" || pathname.startsWith("/fr/")) {
-    if (hasEnglishEquivalent(unprefixed)) return `${unprefixed}${suffix}`;
-    return isFrenchOnlyPath(unprefixed) ? `/${suffix}` : `${pathname}${suffix}`;
-  }
-
-  if (isFrenchOnlyPath(pathname)) return `/fr${pathname}${suffix}`;
-  return `${pathname}${suffix}`;
+  if (locale === "en") return `/${suffix}`;
+  return `${locale === "fr" ? "/fr" : "/ar"}/${suffix}`;
 }
 
 export function getLanguageAlternates(path: string) {
   const pathname = normalizePath(splitSuffix(path).pathname);
-  const unprefixed = normalizePath(stripFrenchPrefix(pathname));
+  const basePath = getBasePath(pathname);
+  const languages: Partial<Record<RouteLocale, string>> = {};
 
-  if (!hasEnglishEquivalent(unprefixed) || isFrenchOnlyPath(unprefixed)) {
-    return undefined;
+  if (hasEnglishEquivalent(basePath)) languages.en = localizedPath(basePath, "en");
+  if (hasFrenchEquivalent(basePath)) languages.fr = localizedPath(basePath, "fr");
+  if (hasEnglishEquivalent(basePath) || hasFrenchEquivalent(basePath)) {
+    languages.ar = localizedPath(basePath, "ar");
   }
 
-  const english = unprefixed === "/" ? "/" : unprefixed;
-  const french = unprefixed === "/" ? "/fr/" : `/fr${unprefixed}`;
+  if (Object.keys(languages).length < 2) return undefined;
 
   return {
-    en: english,
-    fr: french,
-    "x-default": english,
+    ...languages,
+    "x-default": languages.en ?? "/",
   };
 }
