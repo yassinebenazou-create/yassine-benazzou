@@ -865,6 +865,117 @@ export const featuredProjects: Project[] = [
     relatedSlugs: ["montblanc-dental-center", "nutritionniste-agadir", "dentalclinick"],
     isPlaceholderImage: false,
   },
+  {
+    slug: "dr-loubna-kfafi",
+    name: "Dr. Loubna Kfafi",
+    featured: true,
+    projectType: {
+      en: "Aesthetic Medicine Website",
+      fr: "Site web de médecine esthétique",
+    },
+    role: {
+      en: "Web Design, UX Structure & Development",
+      fr: "Design web, structure UX et développement",
+    },
+    industry: {
+      en: "Healthcare & Aesthetic Medicine",
+      fr: "Santé et médecine esthétique",
+    },
+    metaTitle: "Dr. Loubna Kfafi — Aesthetic Medicine Website | Yassine Benazzou",
+    seoDescription:
+      "Website case study for Dr. Loubna Kfafi, presenting aesthetic medicine services, treatment categories, physician information, and appointment contact paths.",
+    image: "/projects/dr-loubna-kfafi.webp",
+    url: "https://drloubnakfafi.com/",
+    summary: {
+      en: "Website for Dr. Loubna Kfafi, organizing aesthetic medicine services and treatment information with appointment and contact options.",
+      fr: "Site web de Dr. Loubna Kfafi, présentant les services de médecine esthétique et les informations sur les soins avec des accès au rendez-vous et au contact.",
+    },
+    context: {
+      en: "Visitors need to understand the clinic's treatment categories, learn about the physician, and find a clear route to ask questions or request an appointment.",
+      fr: "Les visiteurs doivent comprendre les catégories de soins, découvrir la praticienne et trouver un moyen clair de poser une question ou de demander un rendez-vous.",
+    },
+    needs: {
+      en: [
+        "Organize facial, hair, body, and intimate care information",
+        "Introduce the physician and her approach",
+        "Make appointment and contact options easy to find",
+      ],
+      fr: [
+        "Organiser les informations sur les soins du visage, des cheveux, du corps et intimes",
+        "Présenter la praticienne et son approche",
+        "Faciliter l'accès aux rendez-vous et aux coordonnées",
+      ],
+    },
+    solution: {
+      en: "A healthcare website with distinct treatment categories, a physician profile, service details, and clear appointment and WhatsApp contact paths.",
+      fr: "Un site santé avec des catégories de soins distinctes, une présentation de la praticienne, des détails sur les services et des accès clairs au rendez-vous et à WhatsApp.",
+    },
+    technicalHighlights: {
+      en: [
+        {
+          title: "Treatment-category navigation",
+          detail: "Facial, hair, body, and intimate care are separated into clear categories for easier browsing.",
+        },
+        {
+          title: "Physician profile and approach",
+          detail: "Dedicated content introduces Dr. Kfafi's professional background and the clinic's stated approach.",
+        },
+        {
+          title: "Appointment and contact pathways",
+          detail: "Appointment calls to action and contact options are surfaced throughout the visitor journey.",
+        },
+      ],
+      fr: [
+        {
+          title: "Navigation par catégories de soins",
+          detail: "Les soins du visage, des cheveux, du corps et les soins intimes sont organisés en catégories distinctes.",
+        },
+        {
+          title: "Profil et approche de la praticienne",
+          detail: "Des contenus dédiés présentent le parcours professionnel de Dr. Kfafi et l'approche annoncée par le cabinet.",
+        },
+        {
+          title: "Parcours rendez-vous et contact",
+          detail: "Les appels à la prise de rendez-vous et les options de contact sont visibles tout au long du parcours.",
+        },
+      ],
+    },
+    features: {
+      en: [
+        "Facial, hair, body, and intimate care categories",
+        "Physician profile and clinic information",
+        "Service details and editorial content",
+        "Appointment and WhatsApp contact options",
+      ],
+      fr: [
+        "Catégories de soins du visage, des cheveux, du corps et intimes",
+        "Profil de la praticienne et informations sur le cabinet",
+        "Détails des services et contenus éditoriaux",
+        "Options de rendez-vous et de contact WhatsApp",
+      ],
+    },
+    deliverables: {
+      en: [
+        "Live aesthetic medicine website at drloubnakfafi.com",
+        "Organized service categories and treatment information",
+        "Physician profile with appointment and contact paths",
+      ],
+      fr: [
+        "Site de médecine esthétique en ligne sur drloubnakfafi.com",
+        "Catégories de services et informations sur les soins organisées",
+        "Profil de la praticienne avec accès au rendez-vous et au contact",
+      ],
+    },
+    technologies: [],
+    highlights: {
+      en: ["Aesthetic Medicine", "Healthcare Website", "Appointment Journey"],
+      fr: ["Médecine esthétique", "Site santé", "Parcours rendez-vous"],
+    },
+    gallery: ["/projects/dr-loubna-kfafi.webp"],
+    relatedServiceSlug: "business-website-development",
+    relatedSlugs: ["dr-smile-dental-clinic", "nutritionniste-agadir", "montblanc-dental-center"],
+    isPlaceholderImage: false,
+  },
 ];
 
 // Preserved secondary entries so existing `/realisations/[slug]` routes continue to resolve
