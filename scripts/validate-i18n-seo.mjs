@@ -254,6 +254,15 @@ async function main() {
     assert.match(frenchService, /href="\/services\/business-website-development"/);
     assert.match(pages.get("/ar/services/business-website-development")?.html ?? "", /href="\/services\/business-website-development"/);
     assert.match(pages.get("/ar/services/business-website-development")?.html ?? "", /href="\/fr\/services\/business-website-development"/);
+    const drSmileCaseStudy = pages.get("/realisations/dr-smile-dental-clinic")?.html ?? "";
+    assert.match(drSmileCaseStudy, /Dr\. Smile Dental Clinic/);
+    assert.match(drSmileCaseStudy, /https:\/\/dr-smiledentalclinic\.com\//);
+    assert.match(drSmileCaseStudy, /dr-smile-dental-clinic\.webp/);
+    assert.match(
+      pages.get("/ar/realisations/dr-smile-dental-clinic")?.html ?? "",
+      /موقع Dr\. Smile Dental Clinic/,
+      "Dr. Smile case study should also have Arabic content",
+    );
     assert.match(pages.get("/")?.html ?? "", /<h1\b[^>]*>[\s\S]*Freelance Web/i);
     assert.match(pages.get("/fr/")?.html ?? "", /<h1\b[^>]*>[\s\S]*Développeur Web/i);
     assert.match(pages.get("/ar/")?.html ?? "", /<h1\b[^>]*>[\s\S]*مطور ويب/);

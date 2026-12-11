@@ -754,6 +754,117 @@ export const featuredProjects: Project[] = [
     relatedSlugs: ["customcar", "nutritionniste-agadir", "gostostore"],
     isPlaceholderImage: false,
   },
+  {
+    slug: "dr-smile-dental-clinic",
+    name: "Dr. Smile Dental Clinic",
+    featured: true,
+    projectType: {
+      en: "Dental Clinic Website",
+      fr: "Site web de clinique dentaire",
+    },
+    role: {
+      en: "Web Design, UX Structure & Development",
+      fr: "Design web, structure UX et développement",
+    },
+    industry: {
+      en: "Healthcare & Dentistry",
+      fr: "Santé et dentisterie",
+    },
+    metaTitle: "Dr. Smile Dental Clinic — Website Case Study | Yassine Benazzou",
+    seoDescription:
+      "Website case study for Dr. Smile Dental Clinic in Agadir, with organized dental services, clinic information, a photo gallery, and appointment contact paths.",
+    image: "/projects/dr-smile-dental-clinic.webp",
+    url: "https://dr-smiledentalclinic.com/",
+    summary: {
+      en: "Website for Dr. Smile Dental Clinic in Agadir, presenting its dental and smile-aesthetic services, clinic information, and appointment options.",
+      fr: "Site web de Dr. Smile Dental Clinic à Agadir, présentant les soins dentaires et esthétiques, les informations de la clinique et les options de rendez-vous.",
+    },
+    context: {
+      en: "Patients need to understand the clinic's care categories, find practical clinic information, and know how to request an appointment. The website brings these paths together with clinic imagery and patient-focused content.",
+      fr: "Les patients doivent comprendre les catégories de soins, trouver les informations pratiques sur la clinique et savoir comment demander un rendez-vous. Le site rassemble ces parcours avec des visuels de la clinique et des contenus dédiés aux patients.",
+    },
+    needs: {
+      en: [
+        "Present dental and smile-aesthetic care categories clearly",
+        "Help visitors find clinic information and location details",
+        "Make appointment and contact options easy to reach",
+      ],
+      fr: [
+        "Présenter clairement les soins dentaires et esthétiques du sourire",
+        "Aider les visiteurs à trouver les informations et la localisation de la clinique",
+        "Faciliter l'accès aux options de rendez-vous et de contact",
+      ],
+    },
+    solution: {
+      en: "A clinic website with organized service categories, an image-led clinic presentation, patient FAQs, and visible appointment and WhatsApp contact paths.",
+      fr: "Un site de clinique avec des catégories de soins organisées, une présentation illustrée de la clinique, une FAQ patient et des accès visibles aux rendez-vous et à WhatsApp.",
+    },
+    technicalHighlights: {
+      en: [
+        {
+          title: "Care-led service navigation",
+          detail: "The site groups general and restorative dentistry, smile aesthetics, and facial aesthetic medicine for easier service discovery.",
+        },
+        {
+          title: "Clinic presentation and gallery",
+          detail: "Clinic information and real-space imagery help visitors understand the setting and available care.",
+        },
+        {
+          title: "Appointment and contact paths",
+          detail: "Appointment calls to action, contact information, and WhatsApp options support patient inquiries.",
+        },
+      ],
+      fr: [
+        {
+          title: "Navigation organisée par soins",
+          detail: "Le site regroupe la dentisterie générale et restauratrice, l'esthétique du sourire et la médecine esthétique du visage.",
+        },
+        {
+          title: "Présentation et galerie de la clinique",
+          detail: "Les informations et les visuels des espaces aident les visiteurs à découvrir la clinique et ses soins.",
+        },
+        {
+          title: "Parcours rendez-vous et contact",
+          detail: "Les appels à la prise de rendez-vous, les coordonnées et WhatsApp facilitent les demandes des patients.",
+        },
+      ],
+    },
+    features: {
+      en: [
+        "Dental and smile-aesthetic service categories",
+        "Clinic information and photo gallery",
+        "Patient FAQ and appointment prompts",
+        "WhatsApp contact option",
+      ],
+      fr: [
+        "Catégories de soins dentaires et d'esthétique du sourire",
+        "Informations sur la clinique et galerie photo",
+        "FAQ patient et accès aux rendez-vous",
+        "Option de contact par WhatsApp",
+      ],
+    },
+    deliverables: {
+      en: [
+        "Live dental clinic website at dr-smiledentalclinic.com",
+        "Organized care pages and clinic information",
+        "Patient-facing appointment, FAQ, and contact paths",
+      ],
+      fr: [
+        "Site de clinique dentaire en ligne sur dr-smiledentalclinic.com",
+        "Pages de soins organisées et informations sur la clinique",
+        "Parcours patient avec rendez-vous, FAQ et contact",
+      ],
+    },
+    technologies: [],
+    highlights: {
+      en: ["Dental Clinic", "Healthcare Website", "Agadir"],
+      fr: ["Clinique dentaire", "Site santé", "Agadir"],
+    },
+    gallery: ["/projects/dr-smile-dental-clinic.webp"],
+    relatedServiceSlug: "business-website-development",
+    relatedSlugs: ["montblanc-dental-center", "nutritionniste-agadir", "dentalclinick"],
+    isPlaceholderImage: false,
+  },
 ];
 
 // Preserved secondary entries so existing `/realisations/[slug]` routes continue to resolve
