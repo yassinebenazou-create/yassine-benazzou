@@ -90,6 +90,10 @@ export function getLocalizedPath(href: string, locale: RouteLocale) {
   const pathname = normalizePath(rawPathname);
   const basePath = getBasePath(pathname);
 
+  if (locale === "en" && basePath === "/blog") {
+    return `${localizedPath(basePath, "fr")}${suffix}`;
+  }
+
   if (hasLocaleEquivalent(basePath, locale)) {
     return `${localizedPath(basePath, locale)}${suffix}`;
   }

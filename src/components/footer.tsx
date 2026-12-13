@@ -44,7 +44,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="site-footer relative border-t-4 border-[#173652] bg-[#0050fe] text-white">
+    <footer className="site-footer relative border-t border-white/10 bg-[#11142f] text-white">
       <Container className="py-14 sm:py-16 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.8fr_1.2fr_0.8fr] lg:gap-12">
           <div>

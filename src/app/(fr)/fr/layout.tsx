@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function FrenchRootLayout({ children }: LayoutProps<"/fr">) {
   return (
-    <html lang="fr" className={fontClassName}>
+    <html lang="fr" className={`${fontClassName} bg-background`}>
       <SiteShell language="fr">{children}</SiteShell>
     </html>
   );

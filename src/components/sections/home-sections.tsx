@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Star,
 } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { TubesBackground } from "@/components/TubesBackground";
@@ -18,9 +17,8 @@ import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, SectionHeader } from "@/components/ui";
 import { siteConfig, whatsappUrl } from "@/config/site";
-import { whyWorkWithMeItems } from "@/data/content";
+import { verifiedTechnologies, whyWorkWithMeItems } from "@/data/content";
 import { services } from "@/data/services";
-import { cn } from "@/lib/utils";
 
 const HomeBelowFold = dynamic(
   () => import("./home-below-fold").then((mod) => mod.HomeBelowFold),
@@ -41,19 +39,19 @@ export function HomeSections() {
 function HeroSection() {
   const { language, content } = useLanguage();
   const h = content.hero;
-  const headlineParts = h.headline.split(language === "fr" ? " pour " : " for ");
+  const nameParts = siteConfig.author.name.split(" ");
 
   return (
     <TubesBackground className="border-b border-slate-200">
       <section
         id="home"
-        className="hero-section relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
+        className="hero-section relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
       >
         <Container className="relative z-10">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-600/12 px-3.5 py-1.5 text-xs font-medium text-sky-700 md:bg-sky-600/10 md:backdrop-blur">
+                <span className="hero-availability inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="hidden h-full w-full rounded-full bg-sky-600 opacity-75 md:absolute md:inline-flex md:motion-safe:animate-ping" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-600" />
@@ -71,31 +69,30 @@ function HeroSection() {
                 {h.identity}
               </p>
 
-              <h1 className="font-display mt-4 max-w-[13ch] text-balance text-[2.65rem] font-extrabold leading-[0.99] tracking-[-0.05em] text-slate-900 sm:text-6xl lg:text-[4.25rem]">
-                {headlineParts.length === 2 ? (
-                  <>
-                    {headlineParts[0]}
-                    <span className="hero-title-accent">
-                      {language === "fr" ? " pour " : " for "}
-                      {headlineParts[1]}
-                    </span>
-                  </>
-                ) : (
-                  h.headline
-                )}
+              <p aria-hidden="true" className="font-display hero-name mt-4 max-w-[13ch] text-balance font-extrabold text-slate-900">
+                <span>{nameParts[0]}</span>
+                <span>{nameParts.slice(1).join(" ")}</span>
+              </p>
+              <h1 className="font-display hero-role mt-6 font-bold text-slate-900">
+                {h.headline}
               </h1>
 
-              <p className="mt-6 max-w-[34rem] text-pretty text-base leading-8 text-slate-600 sm:text-lg sm:leading-8">
+              <p className="mt-5 max-w-[34rem] text-pretty text-base leading-8 text-slate-600 sm:text-lg sm:leading-8">
                 {h.description}
               </p>
 
-              <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
                 <ButtonLink href="/#contact" variant="primary" className="min-h-13 w-full px-7 sm:w-auto">
                   {h.primaryCta}
                 </ButtonLink>
                 <ButtonLink href="/#projects" variant="secondary" className="min-h-13 w-full px-7 sm:w-auto">
                   {h.secondaryCta}
                 </ButtonLink>
+              </div>
+              <div className="hero-tech-list mt-6" aria-label={content.benefits.stackTitle}>
+                {verifiedTechnologies.slice(0, 5).map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
               </div>
             </div>
 
