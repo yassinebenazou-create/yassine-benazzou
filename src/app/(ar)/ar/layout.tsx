@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function ArabicRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={fontClassName}>
+    <html lang="ar" dir="rtl" className={`${fontClassName} bg-background`}>
       <ArabicSiteShell>{children}</ArabicSiteShell>
     </html>
   );

@@ -36,13 +36,14 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        "main-nav-header fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
         open
           ? "border-transparent bg-transparent shadow-none"
           : scrolled
-          ? "border-slate-200 bg-[#ffffff]/96 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.85)] md:bg-[#ffffff]/92 md:backdrop-blur-xl"
-          : "border-transparent bg-[#ffffff]/90 md:bg-[#ffffff]/70 md:backdrop-blur-md",
+          ? "shadow-[0_12px_40px_-20px_rgba(17,20,47,0.22)]"
+          : "",
       )}
+      data-scrolled={scrolled}
     >
       <nav
         className="relative z-50 mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8"
@@ -56,7 +57,7 @@ export function Navbar() {
           <BrandLogo />
         </Link>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="main-nav-links hidden items-center gap-1.5 lg:flex">
           {navLinks.map((link, index) => {
             const isSubActive =
               (link.key === "about" && pathname.startsWith("/a-propos")) ||
@@ -70,12 +71,13 @@ export function Navbar() {
               <Link
                 key={link.key}
                 href={link.href}
-                className={cn(
-                  "group relative rounded-full px-4 py-2 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                  isSubActive
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
-                )}
+                  aria-current={isSubActive ? "page" : undefined}
+                  className={cn(
+                    "group relative rounded-full px-4 py-2 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
+                    isSubActive
+                      ? "bg-slate-100 text-slate-900"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
+                  )}
               >
                 <span>{labels[link.key]}</span>
                 <span

@@ -12,6 +12,7 @@ import { ButtonLink, Container, SectionHeader } from "@/components/ui";
 import { siteConfig, whatsappUrl } from "@/config/site";
 import { targetMarkets, verifiedTechnologies, workProcessSteps } from "@/data/content";
 import { faqItems } from "@/data/faq";
+import { blogArticles } from "@/data/articles";
 import { featuredProjects } from "@/data/projects";
 import { verifiedTestimonials } from "@/data/testimonials";
 
@@ -30,6 +31,7 @@ export function HomeBelowFold() {
     <>
       <StatementAndProjectsSection />
       <HowItWorksSection />
+      <BlogPreviewSection />
       <TestimonialsSection />
       <FaqSection />
       <ContactSection />
@@ -195,6 +197,63 @@ function HowItWorksSection() {
               </li>
             ))}
           </ol>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function BlogPreviewSection() {
+  const { language } = useLanguage();
+  const articles = blogArticles.slice(0, 3);
+  const french = language === "fr";
+
+  return (
+    <section id="blog" className="cv-auto border-b border-slate-200 bg-[#f4f6ff] py-20 sm:py-24 lg:py-28">
+      <Container>
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <SectionHeader
+            eyebrow={french ? "Carnet de studio" : "From the journal"}
+            title={french ? "Des idées pour mieux construire votre présence en ligne." : "Ideas for building a better online presence."}
+            text={french ? "Des repères concrets sur le web, la performance et les choix qui font avancer un projet." : "Practical notes on the web, performance, and the choices that move a project forward."}
+          />
+          <ButtonLink href="/blog" variant="secondary" className="w-full shrink-0 sm:w-fit">
+            {french ? "Tous les articles" : "Read the journal"}
+          </ButtonLink>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {articles.map((article, index) => (
+            <Reveal key={article.slug} delay={index * 0.05}>
+              <article className="blog-preview-card h-full">
+                <a href={`/fr/blog/${article.slug}`} className="group flex h-full flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#e4e8ff]">
+                    <Image
+                      src={article.coverImage ?? "/blog/developpeur-web-freelance.webp"}
+                      alt={article.coverAlt ?? ""}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 30vw"
+                      loading="lazy"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-xs font-semibold text-sky-700">{article.category}</p>
+                    <h3 className="font-display mt-3 text-lg font-bold leading-snug tracking-tight text-slate-900 sm:text-xl">
+                      {article.title}
+                    </h3>
+                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                      {article.cardDescription ?? article.intro}
+                    </p>
+                    <span className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-sky-700">
+                      {french ? "Lire l’article" : "Read article"}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>

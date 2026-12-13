@@ -10,16 +10,7 @@ export function HeroVisual() {
 
   return (
     <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-      <div
-        aria-hidden="true"
-        className="absolute -left-5 top-16 h-24 w-24 rounded-full bg-sky-500/10 blur-2xl sm:-left-8"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-5 -right-4 h-32 w-32 rounded-full bg-emerald-400/15 blur-3xl"
-      />
-
-      <figure className="relative isolate aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/80 bg-slate-100 shadow-[0_32px_90px_-38px_rgba(15,23,42,0.48)] sm:rounded-[2.25rem]">
+      <figure className="hero-visual-frame relative isolate mx-auto aspect-[4/5] w-full max-w-[36rem] lg:aspect-square">
         <Image
           src="/profile/yassine-benazzou.webp"
           alt={isFrench ? "Portrait professionnel de Yassine Benazzou" : "Professional portrait of Yassine Benazzou"}
@@ -30,7 +21,7 @@ export function HeroVisual() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-slate-950/5 via-transparent to-slate-950/15"
+          className="absolute inset-0 rounded-[46%_46%_2.5rem_2.5rem] bg-gradient-to-b from-transparent via-transparent to-[#11142f]/20"
         />
 
         <div

@@ -24,7 +24,6 @@ export function Reveal({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      setRevealed(true);
       return;
     }
 

@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function EnglishRootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontClassName}>
+    <html lang="en" className={`${fontClassName} bg-background`}>
       <SiteShell language="en">{children}</SiteShell>
     </html>
   );
