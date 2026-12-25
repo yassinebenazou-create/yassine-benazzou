@@ -154,7 +154,7 @@ function StatsBar() {
   ];
 
   return (
-    <div className="glass relative z-10 grid gap-4 rounded-[1.4rem] p-4 lg:-mt-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:pl-8">
+    <div className="glass relative z-10 grid gap-4 rounded-[1.4rem] p-4 lg:-mt-10 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:pl-8">
       <ul className="grid grid-cols-3 gap-2 sm:gap-4">
         {stats.map(({ icon: Icon, value, label }) => (
           <li key={label} className="stat-divider flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-4 sm:pl-4 sm:text-left first:sm:pl-0">
