@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { CheckCircle2, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -72,6 +72,11 @@ export function LocalSeoPage({
   };
   faqs: LocalFaqItem[];
 }) {
+  // Countries take an article in French ("au Maroc", "pour le Maroc"); cities do not ("à Agadir").
+  const isCountry = location === "Maroc";
+  const inLocation = isCountry ? "au Maroc" : `à ${location}`;
+  const forLocation = isCountry ? "le Maroc" : location;
+
   const breadcrumbs = [
     { name: "Accueil", href: "/" },
     { name: `Création site web ${location}`, href: path },
@@ -83,7 +88,7 @@ export function LocalSeoPage({
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs, "fr")} />
       <JsonLd
         data={localServiceJsonLd({
           name: title,
@@ -232,7 +237,7 @@ export function LocalSeoPage({
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
               eyebrow="Solutions Web"
-              title={`Services recommandés pour ${location}`}
+              title={`Services recommandés pour ${forLocation}`}
               text="Chaque projet est développé avec un code propre, une structure SEO claire et une compatibilité mobile soignée."
             />
             <div className="flex flex-wrap gap-3">
@@ -281,7 +286,7 @@ export function LocalSeoPage({
             <div>
               <SectionHeader
                 eyebrow={`FAQ — ${location}`}
-                title={`Questions fréquentes à ${location}`}
+                title={`Questions fréquentes ${inLocation}`}
                 text="Réponses directes sur les délais, la méthode de travail à distance ou sur place et la gestion du site."
               />
               <div className="mt-8 flex flex-wrap gap-2">

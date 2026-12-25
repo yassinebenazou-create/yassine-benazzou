@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { ArrowRight, Menu, MessageCircle, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,12 +10,14 @@ import { useLanguage } from "@/components/language-provider";
 import { NAV_UNDERLINE_COLORS } from "@/components/shared/constants";
 import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
+import { splitLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
+  // Locale-free path (`/fr/services` and `/services` both give `/services`).
+  const pathname = splitLocale(usePathname() ?? "/").path;
   const { content } = useLanguage();
 
   useEffect(() => {

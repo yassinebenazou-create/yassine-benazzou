@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import type { ReactNode } from "react";
 
 function inlineContent(text: string, key: string): ReactNode[] {

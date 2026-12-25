@@ -120,10 +120,16 @@ Sans webhook ni Resend, `/api/contact` valide la demande et renvoie `deliveredVi
 
 ## Internationalisation
 
-- Anglais par défaut, français via le sélecteur EN/FR.
-- Le choix est mémorisé dans `localStorage` (clé `site-language`) et un cookie.
-- Les contenus de `src/data/*` sont de la forme `{ en, fr }`.
-- Les pages `creation-site-web-*`, `blog`, `tarifs`, `a-propos` et `contact` ont encore une partie de leur texte en dur (non traduite dynamiquement).
+- Chaque langue a sa propre URL, rendue côté serveur :
+  - anglais sans préfixe (URLs historiques) : `/`, `/services`, `/realisations/customcar`… ;
+  - français sous `/fr` : `/fr`, `/fr/services`, `/fr/realisations/customcar`… ;
+  - pages uniquement en français (`/blog`, `/blog/*`, `/creation-site-web-*`) : URL inchangée, rendue en français, sans version `/fr`.
+- Toutes les pages vivent dans `src/app/[lang]` ; `src/proxy.ts` réécrit les URLs sans préfixe vers `/en/...` (ou `/fr/...` pour les pages françaises uniquement). `/en/...` et `/fr/<page française uniquement>` redirigent en 301 vers l'URL publique.
+- Les règles sont dans `src/i18n/config.ts` (`isFrenchOnlyPath`, `localizedPath`, `localizeHref`).
+- Les liens internes passent par `src/components/localized-link.tsx` : `/contact` devient `/fr/contact` sur une page française.
+- Le sélecteur EN/FR pointe vers l'URL de l'autre langue ; sur une page uniquement en français, EN mène à l'accueil anglais.
+- `createMetadata({ lang, path })` génère le canonical de la langue courante et les balises hreflang (`en`, `fr`, `x-default`) ; le sitemap liste les deux URLs avec leurs alternates.
+- Les contenus de `src/data/*` sont de la forme `{ en, fr }`. Une nouvelle page bilingue doit fournir ses métadonnées dans les deux langues (`generateMetadata` + `getLocale()`).
 
 ## SEO
 
