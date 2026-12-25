@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import {
+  localizedPath,
+  locales,
+  openGraphLocales,
+  pageLocales,
+  type Locale,
+} from "@/i18n/config";
 
 type SeoInput = {
   title: string;
   description: string;
+  /** Language of the page being rendered. */
+  lang: Locale;
+  /** Locale-free route, e.g. `/services` (the French URL `/fr/services` is derived from it). */
   path?: string;
   image?: string;
   keywords?: string[];
@@ -19,9 +29,28 @@ export function absoluteUrl(path = "") {
   return path.startsWith("http") ? path : `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/**
+ * Canonical URL and hreflang alternates for a page. Bilingual pages point to each other
+ * (English is x-default); French-only pages are self-canonical with no alternates.
+ */
+export function localeAlternates(path: string, lang: Locale) {
+  const available = pageLocales(path);
+  const canonical = absoluteUrl(localizedPath(path, lang));
+  if (available.length < 2) {
+    return { canonical };
+  }
+  const languages: Record<string, string> = {};
+  for (const locale of available) {
+    languages[locale] = absoluteUrl(localizedPath(path, locale));
+  }
+  languages["x-default"] = absoluteUrl(localizedPath(path, "en"));
+  return { canonical, languages };
+}
+
 export function createMetadata({
   title,
   description,
+  lang,
   path = "/",
   image,
   keywords,
@@ -31,7 +60,9 @@ export function createMetadata({
   publishedTime,
   modifiedTime,
 }: SeoInput): Metadata {
-  const url = absoluteUrl(path);
+  const alternates = localeAlternates(path, lang);
+  const url = alternates.canonical;
+  const ogLocale = locale ?? openGraphLocales[lang];
   // Social scrapers do not reliably render SVG OpenGraph images; fall back to /opengraph-image PNG.
   const ogImagePath = !image || image.endsWith(".svg") ? "/opengraph-image" : image;
   const resolvedImages = [
@@ -48,16 +79,20 @@ export function createMetadata({
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     keywords,
-    alternates: {
-      canonical: url,
-    },
+    alternates,
     openGraph: {
       title: socialTitle,
       description,
       url,
       siteName: `${siteConfig.fullBrand} — ${siteConfig.tagline}`,
-      locale: locale ?? siteConfig.locale,
-      alternateLocale: siteConfig.alternateLocales,
+      locale: ogLocale,
+      ...(pageLocales(path).length > 1
+        ? {
+            alternateLocale: locales
+              .filter((item) => item !== lang)
+              .map((item) => openGraphLocales[item]),
+          }
+        : {}),
       type,
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
@@ -130,7 +165,7 @@ export function organizationJsonLd() {
   };
 }
 
-export function breadcrumbJsonLd(items: { name: string; href: string }[]) {
+export function breadcrumbJsonLd(items: { name: string; href: string }[], lang: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -138,7 +173,7 @@ export function breadcrumbJsonLd(items: { name: string; href: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: absoluteUrl(item.href),
+      item: absoluteUrl(localizedPath(item.href, lang)),
     })),
   };
 }
@@ -163,18 +198,21 @@ export function serviceJsonLd({
   description,
   path,
   areaServed = ["Morocco", "France", "Worldwide"],
+  lang = "en",
 }: {
   name: string;
   description: string;
   path: string;
   areaServed?: string | string[];
+  lang?: Locale;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name,
     description,
-    url: absoluteUrl(path),
+    url: absoluteUrl(localizedPath(path, lang)),
+    inLanguage: lang,
     serviceType: "Web Design & Web Development",
     areaServed: Array.isArray(areaServed)
       ? areaServed.map((area) => ({ "@type": "Place", name: area }))
@@ -197,7 +235,7 @@ export function localServiceJsonLd({
   path: string;
   areaServed: string;
 }) {
-  return serviceJsonLd({ name, description, path, areaServed });
+  return serviceJsonLd({ name, description, path, areaServed, lang: "fr" });
 }
 
 export function articleJsonLd({
@@ -244,6 +282,7 @@ export function caseStudyJsonLd({
   genre,
   keywords,
   liveUrl,
+  lang = "en",
 }: {
   name: string;
   description: string;
@@ -252,8 +291,9 @@ export function caseStudyJsonLd({
   genre: string;
   keywords: string[];
   liveUrl?: string;
+  lang?: Locale;
 }) {
-  const url = absoluteUrl(path);
+  const url = absoluteUrl(localizedPath(path, lang));
   const resolvedImage = image.endsWith(".svg") ? "/opengraph-image" : image;
   return {
     "@context": "https://schema.org",
@@ -265,7 +305,7 @@ export function caseStudyJsonLd({
     image: absoluteUrl(resolvedImage),
     genre,
     keywords: keywords.join(", "),
-    inLanguage: ["en", "fr"],
+    inLanguage: lang,
     creator: {
       "@id": `${siteConfig.url}/#person`,
     },

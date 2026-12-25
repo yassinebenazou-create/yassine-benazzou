@@ -1,10 +1,16 @@
 "use client";
 
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import { languageOptions, useLanguage } from "@/components/language-provider";
+import { splitLocale, switchLocaleHref } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
+/** Links between the English and French URLs of the current page. */
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
-  const { language, setLanguage, content } = useLanguage();
+  const { language, content } = useLanguage();
+  // Strip the internal /en or /fr prefix so server and client agree on the path.
+  const path = splitLocale(usePathname() ?? "/").path;
 
   return (
     <div
@@ -18,13 +24,16 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       {languageOptions.map((option) => {
         const active = language === option.code;
         return (
-          <button
+          <NextLink
             key={option.code}
-            type="button"
-            onClick={() => setLanguage(option.code)}
-            aria-pressed={active}
+            href={switchLocaleHref(path, option.code)}
+            hrefLang={option.htmlLang}
+            lang={option.htmlLang}
+            aria-current={active ? "true" : undefined}
+            title={option.name}
+            prefetch={false}
             className={cn(
-              "rounded-full font-mono text-xs font-semibold tracking-wider transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
+              "rounded-full text-center font-mono text-xs font-semibold tracking-wider transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
               compact ? "flex-1 py-2.5" : "px-3 py-1.5",
               active
                 ? "bg-sky-600 text-white shadow-sm"
@@ -32,7 +41,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
             )}
           >
             {option.label}
-          </button>
+          </NextLink>
         );
       })}
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import Image from "next/image";
 import { ArrowRight, Heart, Mail, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";

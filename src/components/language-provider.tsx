@@ -1,10 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo } from "react";
 
 export type Language = "en" | "fr";
-
-const STORAGE_KEY = "site-language";
 
 export const languageOptions: {
   code: Language;
@@ -252,61 +250,31 @@ export type SiteContent = Widen<typeof enTranslations>;
 
 type LanguageContextValue = {
   language: Language;
-  setLanguage: (language: Language) => void;
   content: SiteContent;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [frContent, setFrContent] = useState<SiteContent | null>(null);
-
-  const setLanguage = useCallback(
-    (nextLanguage: Language) => {
-      window.localStorage.setItem(STORAGE_KEY, nextLanguage);
-      document.cookie = `site_language=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`;
-
-      if (nextLanguage === "fr") {
-        if (frContent) {
-          setLanguageState("fr");
-          return;
-        }
-        void import("./translations-fr").then((mod) => {
-          setFrContent(mod.frTranslations);
-          setLanguageState("fr");
-        });
-        return;
-      }
-
-      setLanguageState("en");
-    },
-    [frContent],
-  );
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "fr") {
-      void import("./translations-fr").then((mod) => {
-        setFrContent(mod.frTranslations);
-        setLanguageState("fr");
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    const option = languageOptions.find((item) => item.code === language) ?? languageOptions[0];
-    document.documentElement.lang = option.htmlLang;
-    document.documentElement.dir = "ltr";
-  }, [language]);
-
+/**
+ * The language comes from the URL (`/fr/...` or a French-only page), decided on the server.
+ * French strings are passed in by the server layout only on French pages, so English pages
+ * do not ship them and French pages are fully rendered in French on the server.
+ */
+export function LanguageProvider({
+  language,
+  frContent,
+  children,
+}: {
+  language: Language;
+  frContent?: SiteContent | null;
+  children: React.ReactNode;
+}) {
   const value = useMemo(
     () => ({
       language,
-      setLanguage,
       content: language === "fr" && frContent ? frContent : enTranslations,
     }),
-    [language, setLanguage, frContent],
+    [language, frContent],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 export type PricingPlan = {
   name: string;
   price: string;
@@ -6,7 +8,7 @@ export type PricingPlan = {
   features: string[];
 };
 
-export const pricingPlans: PricingPlan[] = [
+const pricingPlansEn: PricingPlan[] = [
   {
     name: "Business Website",
     price: "Custom Quote",
@@ -50,3 +52,55 @@ export const pricingPlans: PricingPlan[] = [
     ],
   },
 ];
+
+const pricingPlansFr: PricingPlan[] = [
+  {
+    name: "Site Vitrine Professionnel",
+    price: "Devis sur mesure",
+    description:
+      "Pour les petites entreprises et les professionnels qui veulent une présence en ligne rapide et crédible.",
+    features: [
+      "Mise en page sur mesure, fidèle à votre marque",
+      "Pages essentielles pensées pour la conversion",
+      "Testé du mobile 360 px au grand écran",
+      "Métadonnées propres & base SEO technique",
+      "Formulaire de contact & accès WhatsApp rapide",
+      "Mise en ligne & accompagnement à la prise en main",
+    ],
+  },
+  {
+    name: "Site Bilingue de Croissance",
+    price: "Devis sur mesure",
+    description:
+      "Pour les marques qui ciblent le marché local et l'international avec une architecture FR / EN.",
+    recommended: true,
+    features: [
+      "Direction artistique sur mesure",
+      "Structure bilingue FR / EN",
+      "Textes et parcours orientés conversion",
+      "Optimisation de la vitesse & des images",
+      "Transitions CSS fluides et accessibles",
+      "Sitemap, Open Graph & visibilité Google",
+    ],
+  },
+  {
+    name: "Boutique E-commerce",
+    price: "Devis sur mesure",
+    description:
+      "Pour les marques qui vendent en ligne avec des fiches produits claires et une gestion des commandes simple.",
+    features: [
+      "Catalogue produits & catégories clair",
+      "Panier & paiement mobile faciles d'utilisation",
+      "Configuration du paiement & de la livraison",
+      "Gestion des commandes & du stock",
+      "Bases du SEO e-commerce",
+    ],
+  },
+];
+
+export const pricingPlansByLocale: Record<Locale, PricingPlan[]> = {
+  en: pricingPlansEn,
+  fr: pricingPlansFr,
+};
+
+export const pricingPlans = pricingPlansEn;
