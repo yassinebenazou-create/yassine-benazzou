@@ -4,10 +4,11 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "@/components/localized-link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Briefcase, CircleCheckBig, MessageCircle, Play, Zap } from "lucide-react";
+import { ArrowRight, MessageCircle, Play } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
+import { Tilt3D } from "@/components/tilt-3d";
 import { ButtonLink, Container } from "@/components/ui";
 import { siteConfig, whatsappUrl } from "@/config/site";
 
@@ -75,14 +76,14 @@ function HeroSection() {
             <div className="mt-7 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 lg:order-2 lg:mt-8">
               <Link
                 href="/realisations"
-                className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#4a5bff] to-[#2b2ff0] px-8 text-base font-bold text-white shadow-[0_16px_30px_-12px_rgba(43,47,240,0.75)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 sm:w-auto"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#4a5bff] to-[#2b2ff0] px-8 text-base font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-4px_10px_-4px_rgba(12,14,92,0.5),0_16px_30px_-12px_rgba(43,47,240,0.8)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 sm:w-auto"
               >
                 {french ? "Voir Mon Portfolio" : "View My Portfolio"}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link
                 href="/devis"
-                className="glass-pill inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full py-1.5 pl-1.5 pr-7 text-base font-bold text-[color:var(--foreground)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:w-auto sm:justify-start"
+                className="glass-pill glass-3d inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full py-1.5 pl-1.5 pr-7 text-base font-bold text-[color:var(--foreground)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:w-auto sm:justify-start"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-[color:var(--foreground)]" aria-hidden="true">
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
@@ -144,22 +145,59 @@ const techStack = [
   },
 ];
 
+const statGradients = (
+  <defs>
+    <linearGradient id="statG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8a94ff" /><stop offset="1" stopColor="#2328d9" /></linearGradient>
+    <linearGradient id="statG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4b55ff" /><stop offset="1" stopColor="#151aa8" /></linearGradient>
+    <linearGradient id="statShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+  </defs>
+);
+
+const statIcons = {
+  briefcase: (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M12 8V6.5A1.5 1.5 0 0 1 13.5 5h5A1.5 1.5 0 0 1 20 6.5V8" fill="none" stroke="#1d22c9" strokeWidth="2.2" />
+      <rect x="4" y="9.5" width="24" height="18" rx="3.5" fill="url(#statG2)" />
+      <rect x="4" y="8" width="24" height="18" rx="3.5" fill="url(#statG1)" />
+      <path d="M4 15.5h24" stroke="#151aa8" strokeOpacity=".45" strokeWidth="1.4" />
+      <rect x="13.5" y="13.5" width="5" height="4.5" rx="1" fill="#fff" />
+      <rect x="6" y="9.5" width="20" height="4" rx="2" fill="url(#statShine)" opacity=".7" />
+    </svg>
+  ),
+  check: (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="17.2" r="12" fill="url(#statG2)" />
+      <circle cx="16" cy="16" r="12" fill="url(#statG1)" />
+      <path d="M10.5 16.5 14.5 20.5 22 12" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="13" cy="9.5" rx="6" ry="3" fill="url(#statShine)" opacity=".8" />
+    </svg>
+  ),
+  bolt: (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M18.5 3.5 6.5 18.5h8l-2 11 13-15.5h-8z" fill="url(#statG2)" transform="translate(.8 1.2)" />
+      <path d="M18.5 3.5 6.5 18.5h8l-2 11 13-15.5h-8z" fill="url(#statG1)" />
+      <path d="M17.5 6 9.5 16.5h4" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+};
+
 function StatsBar() {
   const { language } = useLanguage();
   const french = language === "fr";
   const stats = [
-    { icon: Briefcase, value: "2+", label: french ? "Ans d'expérience" : "Years Experience" },
-    { icon: CircleCheckBig, value: "10+", label: french ? "Projets réalisés" : "Projects Completed" },
-    { icon: Zap, value: "100%", label: french ? "Clients satisfaits" : "Client Satisfaction" },
+    { icon: statIcons.briefcase, value: "2+", label: french ? "Ans d'expérience" : "Years Experience" },
+    { icon: statIcons.check, value: "10+", label: french ? "Projets réalisés" : "Projects Completed" },
+    { icon: statIcons.bolt, value: "100%", label: french ? "Clients satisfaits" : "Client Satisfaction" },
   ];
 
   return (
-    <div className="glass relative z-10 grid gap-4 rounded-[1.4rem] p-4 lg:-mt-10 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:pl-8">
+    <div className="glass glass-3d relative z-10 grid gap-4 rounded-[1.4rem] p-4 lg:-mt-10 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:pl-8">
+      <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">{statGradients}</svg>
       <ul className="grid grid-cols-3 gap-2 sm:gap-4">
-        {stats.map(({ icon: Icon, value, label }) => (
+        {stats.map(({ icon, value, label }) => (
           <li key={label} className="stat-divider flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-4 sm:pl-4 sm:text-left first:sm:pl-0">
-            <span className="glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-[color:var(--accent)] sm:h-12 sm:w-12" aria-hidden="true">
-              <Icon className="h-6 w-6" strokeWidth={2.2} />
+            <span className="icon-3d grid h-11 w-11 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 [&_svg]:h-7 [&_svg]:w-7" aria-hidden="true">
+              {icon}
             </span>
             <span>
               <strong className="block text-xl font-extrabold leading-tight tracking-[-0.02em] text-[color:var(--foreground)] sm:text-[1.4rem]">{value}</strong>
@@ -173,7 +211,7 @@ function StatsBar() {
         aria-label={french ? "Technologies utilisées" : "Technologies I use"}
       >
         {techStack.map((tech) => (
-          <li key={tech.name} title={tech.name} className="h-8 w-8 sm:h-9 sm:w-9 [&_svg]:h-full [&_svg]:w-full">
+          <li key={tech.name} title={tech.name} className="h-8 w-8 drop-shadow-[0_6px_6px_rgba(27,31,143,0.28)] transition duration-300 hover:-translate-y-1 hover:scale-110 sm:h-9 sm:w-9 [&_svg]:h-full [&_svg]:w-full">
             {tech.svg}
           </li>
         ))}
@@ -184,25 +222,80 @@ function StatsBar() {
 
 const serviceGradients = (
   <defs>
-    <linearGradient id="svcG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7b86ff" /><stop offset="1" stopColor="#2328d9" /></linearGradient>
-    <linearGradient id="svcG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eef0ff" /><stop offset="1" stopColor="#a7aeff" /></linearGradient>
-    <linearGradient id="svcG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1b1f7a" /><stop offset="1" stopColor="#4b55ff" /></linearGradient>
-    <radialGradient id="svcG4" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#9aa3ff" /><stop offset=".6" stopColor="#3b44f5" /><stop offset="1" stopColor="#2328d9" /></radialGradient>
+    <linearGradient id="svcG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8a94ff" /><stop offset="1" stopColor="#2328d9" /></linearGradient>
+    <linearGradient id="svcG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#a7aeff" /></linearGradient>
+    <linearGradient id="svcG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#141760" /><stop offset=".6" stopColor="#2a32c8" /><stop offset="1" stopColor="#5a66ff" /></linearGradient>
+    <radialGradient id="svcG4" cx=".32" cy=".25" r=".85"><stop offset="0" stopColor="#c3c8ff" /><stop offset=".45" stopColor="#4a55f7" /><stop offset="1" stopColor="#1a1fb8" /></radialGradient>
+    <linearGradient id="svcEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1a1fb8" /><stop offset="1" stopColor="#5a63ff" /></linearGradient>
+    <linearGradient id="svcShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".7" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /></linearGradient>
+    <linearGradient id="svcFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd36b" /><stop offset=".5" stopColor="#ff7a3d" /><stop offset="1" stopColor="#ff7a3d" stopOpacity="0" /></linearGradient>
+    <radialGradient id="svcPuff" cx=".4" cy=".3" r=".8"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#dfe2ff" /></radialGradient>
+    <radialGradient id="svcShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#1b1f8f" stopOpacity=".35" /><stop offset="1" stopColor="#1b1f8f" stopOpacity="0" /></radialGradient>
   </defs>
 );
 
 const serviceIllustrations = {
   laptop: (
-    <svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="8" fill="#2b2ff0" opacity=".15" /><path d="M48 14 128 6l-2 66-80 10z" fill="url(#svcG1)" /><path d="M54 20l68-7-1.6 54-68 8.4z" fill="url(#svcG3)" /><path d="M60 22l20-2-14 50-8 1z" fill="#fff" opacity=".12" /><path d="M14 88l32-6 80-10 22 10-96 20z" fill="url(#svcG2)" /><path d="M52 102l96-20v4l-96 20z" fill="#7b86ff" /></svg>
+    <svg viewBox="0 0 160 124" aria-hidden="true">
+      <ellipse cx="82" cy="110" rx="70" ry="11" fill="url(#svcShadow)" />
+      {/* screen back + bezel thickness */}
+      <path d="M46 12 130 4l-2 70-82 10z" fill="url(#svcEdge)" />
+      <path d="M48 14 128 6l-2 66-80 10z" fill="url(#svcG1)" />
+      <path d="M54 20l68-7-1.6 54-68 8.4z" fill="url(#svcG3)" />
+      <path d="M58 22l26-2.6-18 52-9 1.2z" fill="url(#svcShine)" opacity=".5" />
+      <path d="M64 34h34M64 42h46M64 50h26" stroke="#9aa3ff" strokeWidth="3" strokeLinecap="round" opacity=".55" transform="skewY(-5) translate(0 6)" />
+      {/* base with thickness */}
+      <path d="M12 90l34-8 82-10 24 11-98 21z" fill="url(#svcG2)" />
+      <path d="M54 104l98-21v5l-98 21z" fill="#5a63ff" />
+      <path d="M12 90v4l42 15v-5z" fill="#8f98ff" />
+      <path d="M46 88l70-9 12 5-70 10z" fill="#c7ccff" opacity=".8" />
+      <path d="M70 96l22-3 6 3-22 3z" fill="#a7aeff" />
+    </svg>
   ),
   phone: (
-    <svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="40" ry="7" fill="#2b2ff0" opacity=".15" /><circle cx="34" cy="92" r="14" fill="#fff" opacity=".85" /><circle cx="88" cy="90" r="16" fill="#fff" opacity=".85" /><rect x="40" y="6" width="42" height="96" rx="9" transform="rotate(12 61 54)" fill="url(#svcG1)" /><rect x="44" y="11" width="34" height="86" rx="6" transform="rotate(12 61 54)" fill="url(#svcG3)" /><rect x="56" y="12" width="12" height="3" rx="1.5" transform="rotate(12 61 54)" fill="#0c0e36" /></svg>
+    <svg viewBox="0 0 124 124" aria-hidden="true">
+      <ellipse cx="62" cy="112" rx="46" ry="9" fill="url(#svcShadow)" />
+      <circle cx="30" cy="94" r="15" fill="url(#svcPuff)" />
+      <circle cx="94" cy="92" r="17" fill="url(#svcPuff)" />
+      <circle cx="62" cy="100" r="12" fill="url(#svcPuff)" />
+      <g transform="rotate(12 62 54)">
+        <rect x="44" y="7" width="44" height="96" rx="10" fill="url(#svcEdge)" />
+        <rect x="41" y="5" width="44" height="96" rx="10" fill="url(#svcG1)" />
+        <rect x="45" y="10" width="36" height="86" rx="7" fill="url(#svcG3)" />
+        <path d="M47 14h14l-12 78h-2z" fill="url(#svcShine)" opacity=".45" />
+        <rect x="56" y="12" width="14" height="3.5" rx="1.75" fill="#0c0e36" />
+        <rect x="50" y="62" width="26" height="6" rx="3" fill="#7b86ff" opacity=".7" />
+        <rect x="50" y="72" width="18" height="6" rx="3" fill="#7b86ff" opacity=".45" />
+      </g>
+    </svg>
   ),
   rocket: (
-    <svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="54" cy="104" rx="36" ry="10" fill="#fff" opacity=".9" /><ellipse cx="70" cy="100" rx="26" ry="9" fill="#fff" opacity=".8" /><g transform="rotate(35 62 55)"><path d="M62 6c14 12 18 34 14 60H48C44 40 48 18 62 6z" fill="url(#svcG2)" /><path d="M62 6c8 7 13 18 14 32H48c1-14 6-25 14-32z" fill="url(#svcG1)" /><circle cx="62" cy="44" r="7" fill="url(#svcG3)" stroke="#fff" strokeWidth="2" /><path d="M48 52 36 70l14-2zM76 52l12 18-14-2z" fill="url(#svcG1)" /><path d="M52 66h20l-4 12h-12z" fill="#3b44f5" /><path d="M56 78h12l-6 14z" fill="#9aa3ff" /></g></svg>
+    <svg viewBox="0 0 124 124" aria-hidden="true">
+      <ellipse cx="60" cy="112" rx="44" ry="8" fill="url(#svcShadow)" />
+      <ellipse cx="48" cy="104" rx="34" ry="11" fill="url(#svcPuff)" />
+      <ellipse cx="78" cy="100" rx="26" ry="10" fill="url(#svcPuff)" />
+      <g transform="rotate(35 62 55)">
+        <path d="M54 80h16l-8 26z" fill="url(#svcFlame)" />
+        <path d="M62 6c15 12 19 34 14 62H48C43 40 47 18 62 6z" fill="url(#svcG2)" />
+        <path d="M62 6c6 6 10 14 12 24 3 14 2 26 2 38h-8c1-22-1-44-6-62z" fill="#8f98ff" opacity=".55" />
+        <path d="M62 6c8 7 13 18 14 32H48c1-14 6-25 14-32z" fill="url(#svcG1)" />
+        <circle cx="62" cy="46" r="8" fill="url(#svcG3)" stroke="#fff" strokeWidth="2.4" />
+        <circle cx="59.5" cy="43.5" r="2.4" fill="#fff" opacity=".8" />
+        <path d="M48 52 34 72l16-3zM76 52l14 20-16-3z" fill="url(#svcG1)" />
+        <path d="M51 66h22l-4 12H55z" fill="#3b44f5" />
+        <path d="M52 14c2-3 5-6 8-7-3 8-5 18-6 30h-5c0-9 1-17 3-23z" fill="#fff" opacity=".6" />
+      </g>
+    </svg>
   ),
   cloud: (
-    <svg viewBox="0 0 150 120" aria-hidden="true"><ellipse cx="75" cy="108" rx="54" ry="7" fill="#2b2ff0" opacity=".15" /><path d="M36 96c-16 0-26-11-26-24s10-23 24-23c2-20 18-34 38-34 17 0 31 10 36 26 16 0 28 12 28 28s-12 27-28 27z" fill="url(#svcG4)" /><path d="M40 52c4-16 16-26 32-27" stroke="#fff" strokeOpacity=".6" strokeWidth="4" fill="none" strokeLinecap="round" /></svg>
+    <svg viewBox="0 0 150 124" aria-hidden="true">
+      <ellipse cx="76" cy="112" rx="60" ry="9" fill="url(#svcShadow)" />
+      <path d="M38 100c-17 0-28-12-28-26s11-25 26-25c2-21 19-36 40-36 18 0 33 11 38 28 17 0 30 13 30 30s-13 29-30 29z" fill="#1d22c9" transform="translate(0 6)" opacity=".55" />
+      <path d="M38 100c-17 0-28-12-28-26s11-25 26-25c2-21 19-36 40-36 18 0 33 11 38 28 17 0 30 13 30 30s-13 29-30 29z" fill="url(#svcG4)" />
+      <path d="M40 52c4-17 17-28 34-29" stroke="#fff" strokeOpacity=".75" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <ellipse cx="56" cy="44" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-25 56 44)" />
+      <path d="M118 66c8 2 14 9 14 18" stroke="#fff" strokeOpacity=".4" strokeWidth="3" fill="none" strokeLinecap="round" />
+    </svg>
   ),
 };
 
@@ -268,12 +361,13 @@ function WhatIDoSection() {
         </div>
 
         {cards.map((card, index) => (
-          <Reveal key={card.href} delay={index * 0.05}>
+          <Reveal key={card.href} delay={index * 0.05} className="h-full">
+            <Tilt3D max={14}>
             <Link
               href={card.href}
-              className="service-card glass group relative flex h-full flex-col rounded-3xl p-5 pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="service-card glass glass-3d group relative flex h-full flex-col rounded-3xl p-5 pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <span className="service-ill">{card.ill}</span>
+              <span className="service-ill" data-depth style={{ ["--d" as string]: 46 }}>{card.ill}</span>
               <h3 className="mt-3 text-lg font-bold tracking-[-0.01em] text-[color:var(--foreground)]">{card.title}</h3>
               <p className="mt-1 max-w-[20ch] pr-10 text-[0.95rem] leading-snug text-[color:var(--muted)]">{card.text}</p>
               <span
@@ -283,6 +377,7 @@ function WhatIDoSection() {
                 <ArrowRight className="h-5 w-5" />
               </span>
             </Link>
+            </Tilt3D>
           </Reveal>
         ))}
       </div>
