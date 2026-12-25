@@ -17,7 +17,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       role="group"
       aria-label={content.nav.languageAria}
       className={cn(
-        "inline-flex items-center rounded-full border border-slate-200 bg-[#ffffff]/95 p-1 md:bg-slate-50 md:backdrop-blur",
+        "inline-flex items-center rounded-full border border-white/90 bg-white/70 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur",
         compact && "w-full justify-between",
       )}
     >
@@ -36,7 +36,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
               "rounded-full text-center font-mono text-xs font-semibold tracking-wider transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
               compact ? "flex-1 py-2.5" : "px-3 py-1.5",
               active
-                ? "bg-sky-600 text-white shadow-sm"
+                ? "btn-gradient text-white"
                 : "text-slate-600 hover:text-slate-900",
             )}
           >

@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import { HomeSections } from "@/components/sections/home-sections";
 import { faqItems } from "@/data/faq";
+import { projects } from "@/data/projects";
 import { getLocale } from "@/i18n/server";
 import { createMetadata, faqJsonLd } from "@/lib/seo";
 
@@ -52,7 +53,7 @@ export default async function Home() {
           })),
         )}
       />
-      <HomeSections />
+      <HomeSections projectCount={projects.length} />
     </>
   );
 }

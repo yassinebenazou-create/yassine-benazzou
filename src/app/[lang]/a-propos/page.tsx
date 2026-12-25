@@ -105,7 +105,7 @@ export default async function AboutPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28">
+      <section className="border-b border-white/70 bg-white/40 py-24 sm:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-[#ffffff] p-3">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
@@ -142,7 +142,7 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28">
+      <section className="border-b border-white/70 bg-transparent py-24 sm:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr]">
             <div>

@@ -46,7 +46,7 @@ function StatementAndProjectsSection() {
   return (
     <section
       id="projects"
-      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-white/70 bg-white/40 py-24 sm:py-28 lg:py-32"
     >
       <Container>
         {/* Bold Full-Width Statement */}
@@ -159,7 +159,7 @@ function HowItWorksSection() {
   return (
     <section
       id="process"
-      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-white/70 bg-transparent py-24 sm:py-28 lg:py-32"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
@@ -208,7 +208,7 @@ function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-white/70 bg-white/40 py-24 sm:py-28 lg:py-32"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
@@ -335,7 +335,7 @@ function FaqSection() {
   return (
     <section
       id="faq"
-      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-white/70 bg-transparent py-24 sm:py-28 lg:py-32"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
@@ -379,11 +379,11 @@ function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="cv-auto relative isolate overflow-hidden bg-[#102a43] py-20 text-white sm:py-24 lg:py-28"
+      className="cv-auto relative isolate overflow-hidden bg-[linear-gradient(140deg,#1b17d6_0%,#14135e_55%,#0b0c22_100%)] py-20 text-white sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#0050fe]/15 blur-3xl"
+        className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#2524f8]/15 blur-3xl"
       />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
@@ -424,7 +424,7 @@ function ContactSection() {
                   href={whatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-5 flex min-h-[5.5rem] items-center justify-between gap-4 rounded-2xl border border-sky-300/25 bg-[#0050fe] px-5 py-4 text-white shadow-[0_18px_46px_-24px_rgba(0,80,254,0.8)] transition duration-300 hover:-translate-y-0.5 hover:border-sky-200/50 hover:bg-[#1460ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102a43] motion-reduce:transform-none motion-reduce:transition-none sm:px-6"
+                  className="group mt-5 flex min-h-[5.5rem] items-center justify-between gap-4 rounded-2xl border border-sky-300/25 bg-[#2524f8] px-5 py-4 text-white shadow-[0_18px_46px_-24px_rgba(0,80,254,0.8)] transition duration-300 hover:-translate-y-0.5 hover:border-sky-200/50 hover:bg-[#1460ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#14135e] motion-reduce:transform-none motion-reduce:transition-none sm:px-6"
                 >
                   <span className="flex min-w-0 items-center gap-4">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10">
@@ -445,7 +445,7 @@ function ContactSection() {
                 {!siteConfig.isEmailPlaceholder ? (
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="group mt-6 flex w-fit max-w-full items-start gap-3 rounded-sm text-slate-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#102a43]"
+                    className="group mt-6 flex w-fit max-w-full items-start gap-3 rounded-sm text-slate-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#14135e]"
                   >
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
                     <span className="min-w-0">
@@ -470,7 +470,7 @@ function ContactSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${label}: ${value} (opens in a new tab)`}
-                      className="group inline-flex min-h-10 items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#102a43]"
+                      className="group inline-flex min-h-10 items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#14135e]"
                     >
                       <Icon className="h-4 w-4 text-slate-500 transition-colors group-hover:text-sky-300" aria-hidden="true" />
                       <span className="flex flex-col">

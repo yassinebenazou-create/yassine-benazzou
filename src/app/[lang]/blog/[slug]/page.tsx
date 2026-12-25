@@ -246,7 +246,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           </aside>
 
           {relatedArticles.length > 0 ? (
-            <section className="mt-12 border-t border-slate-200 pt-10">
+            <section className="mt-12 border-t border-white/70 pt-10">
               <p className="text-xs font-medium text-sky-600">À lire aussi</p>
               <h2 className="font-display mt-2 text-2xl font-bold text-slate-900">
                 Guides complémentaires

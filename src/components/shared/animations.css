@@ -3,6 +3,11 @@
   50% { transform: translateY(-6px); }
 }
 
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
 @keyframes scrollBounce {
   0%, 100% { transform: translateY(0); opacity: .72; }
   50% { transform: translateY(5px); opacity: 1; }
@@ -14,6 +19,7 @@
 
 .animate-soft-float { animation: softFloat 5s ease-in-out infinite; }
 .animate-scroll-bounce { animation: scrollBounce 2s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
 .project-card-lift { transition: transform 350ms cubic-bezier(.22,1,.36,1), border-color 300ms ease, box-shadow 350ms ease; }
 
 .client-marquee-viewport {
@@ -46,13 +52,13 @@
 @media (hover:hover) and (pointer:fine) {
   .project-card-lift:hover {
     transform: translateY(-5px);
-    border-color: #bae6fd;
-    box-shadow: 0 24px 50px -28px rgba(2,132,199,.34);
+    border-color: #ffffff;
+    box-shadow: 0 30px 56px -28px rgba(37,36,248,.4);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-soft-float, .animate-scroll-bounce { animation: none !important; }
+  .animate-soft-float, .animate-scroll-bounce, .animate-float-slow { animation: none !important; }
   .project-card-lift:hover { transform: none !important; }
   .client-marquee-viewport { overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .client-marquee-track { width: 100%; animation: none !important; transform: none !important; }

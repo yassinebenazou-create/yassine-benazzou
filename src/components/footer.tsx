@@ -44,7 +44,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="site-footer relative border-t-4 border-[#173652] bg-[#0050fe] text-white">
+    <footer className="site-footer relative overflow-hidden rounded-t-[2.5rem] bg-[linear-gradient(135deg,#4b4dfb_0%,#2524f8_42%,#14135e_100%)] text-white">
       <Container className="py-14 sm:py-16 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.8fr_1.2fr_0.8fr] lg:gap-12">
           <div>
@@ -61,10 +61,10 @@ export function Footer() {
             </p>
             <Link
               href="/devis"
-              className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0050fe] shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0050fe]"
+              className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-sky-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sky-600"
             >
               <span>{isFrench ? "Demander un devis" : "Request a Quote"}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
           </div>
 
@@ -125,14 +125,14 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 border-t border-white/80 pt-6 text-center">
+        <div className="mt-14 border-t border-white/30 pt-6 text-center">
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-semibold tracking-wide sm:text-base">
             <span>© {new Date().getFullYear()}</span>
             <span aria-hidden="true">·</span>
             <span>{isFrench ? "Créé avec" : "Made with"}</span>
             <Heart className="h-4 w-4 fill-red-500 text-red-500" aria-label="love" />
             <span>{isFrench ? "par" : "by"}</span>
-            <span className="text-[#173652]">{siteConfig.fullBrand}</span>
+            <span className="font-bold text-white">{siteConfig.fullBrand}</span>
             <span aria-hidden="true">·</span>
             <span>{isFrench ? "Tous droits réservés." : "All rights reserved."}</span>
           </p>
@@ -145,7 +145,7 @@ export function Footer() {
         rel="noopener noreferrer"
         aria-label={isFrench ? "Discuter sur WhatsApp" : "Chat on WhatsApp"}
         title={isFrench ? "Discuter sur WhatsApp" : "Chat on WhatsApp"}
-        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:bottom-6 sm:right-6"
+        className="fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:bottom-6 sm:end-6"
       >
         <Image
           src="/contact-icons/whatsapp-logo.png"

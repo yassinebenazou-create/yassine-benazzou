@@ -24,7 +24,7 @@ export function ServicesArchiveView() {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28">
+      <section className="border-b border-white/70 bg-white/40 py-24 sm:py-28">
         <Container>
           {/* Asymmetrical Bento spans breaking 3-column repetition */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
@@ -135,7 +135,7 @@ export function ServiceDetailView({ service }: { service: Service }) {
       </PageHero>
 
       {service.pageSpecificContent && (
-        <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+        <section className="border-b border-white/70 bg-transparent py-14 sm:py-16">
           <Container>
             <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
               <SectionHeader
@@ -160,7 +160,7 @@ export function ServiceDetailView({ service }: { service: Service }) {
         </section>
       )}
 
-      <section className="bg-[#f8fafc] py-20 sm:py-24">
+      <section className="bg-white/40 py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
