@@ -47,14 +47,14 @@ export function BlogMarkdown({ content }: { content: string }) {
       {blocks.map((block, index) => {
         if (block.startsWith("### ")) {
           return (
-            <h3 key={index} className="font-display pt-2 text-xl font-semibold leading-snug text-[#173652] sm:text-2xl">
+            <h3 key={index} className="font-display pt-2 text-xl font-semibold leading-snug text-[#14135e] sm:text-2xl">
               {block.slice(4)}
             </h3>
           );
         }
         if (block.startsWith("## ")) {
           return (
-            <h2 key={index} className="font-display pt-5 text-2xl font-bold leading-tight tracking-tight text-[#173652] sm:text-3xl">
+            <h2 key={index} className="font-display pt-5 text-2xl font-bold leading-tight tracking-tight text-[#14135e] sm:text-3xl">
               {block.slice(3)}
             </h2>
           );
@@ -79,7 +79,7 @@ export function BlogMarkdown({ content }: { content: string }) {
           return (
             <div key={index} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
               <table className="w-full border-collapse text-left text-sm sm:text-base">
-                <thead className="bg-sky-50 text-[#173652]">
+                <thead className="bg-sky-50 text-[#14135e]">
                   <tr>{headers?.map((cell) => <th key={cell} scope="col" className="px-4 py-3 font-semibold">{cell}</th>)}</tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">

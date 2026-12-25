@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, Caveat, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
 import { LanguageProvider } from "@/components/language-provider";
@@ -12,11 +12,21 @@ import { locales, openGraphLocales, type Locale } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
 import "../globals.css";
 
-const bricolageDisplay = Bricolage_Grotesque({
+// Heavy, slightly expanded grotesk for headings (variable weight + width).
+const archivoDisplay = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  axes: ["wdth"],
   display: "swap",
+});
+
+// Handwritten accent used for one decorative line in the hero.
+const caveatScript = Caveat({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  preload: false,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -117,9 +127,9 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${bricolageDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${archivoDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${caveatScript.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#ffffff] text-slate-900">
+      <body className="min-h-full text-slate-900">
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-P4M5HVH3"

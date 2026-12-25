@@ -26,12 +26,12 @@ export function ContactPageView() {
     <main className="min-h-screen bg-[#f4f7fb] pb-16 pt-28 sm:pt-36">
       <Container className="grid items-start gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
         <section className="pt-2 lg:pt-8">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#0050fe]">
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#2524f8]">
             {french ? "Parlons de votre projet" : "Let’s talk about your project"}
           </p>
-          <h1 className="max-w-xl text-5xl font-bold leading-[1.05] tracking-tight text-[#173652] sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-xl text-5xl font-bold leading-[1.05] tracking-tight text-[#14135e] sm:text-6xl lg:text-7xl">
             {french ? "Entrons en" : "Let’s get in"}<br />
-            <span className="text-[#0050fe]">{french ? "contact" : "touch"}</span>
+            <span className="text-[#2524f8]">{french ? "contact" : "touch"}</span>
           </h1>
           <p className="mt-7 max-w-lg text-lg leading-8 text-[#294764] sm:text-xl">
             {french
@@ -43,10 +43,10 @@ export function ContactPageView() {
             {contactRows.map(({ icon: Icon, label, value, href }) => {
               const content = (
                 <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0050fe]/10 text-[#0050fe]"><Icon className="h-5 w-5" /></span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#2524f8]/10 text-[#2524f8]"><Icon className="h-5 w-5" /></span>
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</span>
-                    <span className="mt-1 block break-words text-base font-medium text-[#173652] sm:text-lg">{value}</span>
+                    <span className="mt-1 block break-words text-base font-medium text-[#14135e] sm:text-lg">{value}</span>
                   </span>
                 </>
               );
@@ -60,11 +60,11 @@ export function ContactPageView() {
 
           <div className="mt-9 flex items-center gap-3">
             {socials.map(({ label, href, icon: Icon }) => (
-              <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-full bg-[#0050fe] text-white transition hover:-translate-y-1 hover:bg-[#003fc7]">
+              <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-full bg-[#2524f8] text-white transition hover:-translate-y-1 hover:bg-[#003fc7]">
                 <Icon className="h-5 w-5" />
               </a>
             ))}
-            <a href={whatsappUrl()} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-full bg-[#0050fe] text-white transition hover:-translate-y-1 hover:bg-[#003fc7]">
+            <a href={whatsappUrl()} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-full bg-[#2524f8] text-white transition hover:-translate-y-1 hover:bg-[#003fc7]">
               <Phone className="h-5 w-5" />
             </a>
           </div>

@@ -65,7 +65,7 @@ export function ProcessView() {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
+      <section className="border-b border-white/70 bg-slate-50 py-16 sm:py-20">
         <Container>
           <Breadcrumbs
             items={[

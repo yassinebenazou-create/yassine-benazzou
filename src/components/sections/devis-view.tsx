@@ -49,14 +49,14 @@ export function DevisPageView() {
     <>
       <PageHero eyebrow={c.eyebrow} title={c.title} text={c.text} />
 
-      <section className="border-b border-slate-200 bg-[#f8fafc] py-16 sm:py-20">
+      <section className="border-b border-white/70 bg-white/40 py-16 sm:py-20">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <DevisEstimator />
         </Container>
       </section>
 
-      <section className="bg-[#ffffff] py-20 sm:py-24">
+      <section className="bg-transparent py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
             <div>

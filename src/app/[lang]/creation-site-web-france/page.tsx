@@ -122,7 +122,7 @@ export default async function FranceLandingPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
+      <section className="border-b border-white/70 bg-white/40 py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr]">
@@ -190,7 +190,7 @@ export default async function FranceLandingPage() {
         </Container>
       </section>
 
-      <section className="border-b border-slate-200 bg-[#ffffff] py-20 sm:py-24">
+      <section className="border-b border-white/70 bg-transparent py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
@@ -240,7 +240,7 @@ export default async function FranceLandingPage() {
         </Container>
       </section>
 
-      <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
+      <section className="border-b border-white/70 bg-white/40 py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
@@ -281,7 +281,7 @@ export default async function FranceLandingPage() {
         </Container>
       </section>
 
-      <section className="border-b border-slate-200 bg-[#ffffff] py-20 sm:py-24">
+      <section className="border-b border-white/70 bg-transparent py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
             <SectionHeader

@@ -9,7 +9,7 @@ export function TubesBackground({
   return (
     <div
       className={cn(
-        "relative overflow-x-clip bg-gradient-to-b from-white via-white to-sky-50",
+        "relative overflow-x-clip",
         className,
       )}
     >

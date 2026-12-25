@@ -35,7 +35,7 @@ export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
   return (
     <section className="min-h-[75vh] bg-slate-100 pb-20 pt-28 sm:pb-24 sm:pt-32">
       <Container>
-        <h1 className="font-display mb-10 text-4xl font-bold tracking-tight text-[#173652] sm:mb-14 sm:text-5xl">
+        <h1 className="font-display mb-10 text-4xl font-bold tracking-tight text-[#14135e] sm:mb-14 sm:text-5xl">
           Blog
         </h1>
 
@@ -57,13 +57,13 @@ export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#173652]/90 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white shadow-lg backdrop-blur-sm sm:left-5 sm:top-5">
+                <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#14135e]/90 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white shadow-lg backdrop-blur-sm sm:left-5 sm:top-5">
                   {article.category}
                 </span>
               </Link>
 
               <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
-                <h2 className="font-display line-clamp-2 text-xl font-bold leading-snug text-[#173652] sm:text-2xl">
+                <h2 className="font-display line-clamp-2 text-xl font-bold leading-snug text-[#14135e] sm:text-2xl">
                   <Link
                     href={`/blog/${article.slug}`}
                     className="rounded-sm transition-colors hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
@@ -76,7 +76,7 @@ export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
                 </p>
                 <Link
                   href={`/blog/${article.slug}`}
-                  className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0050fe] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#003fc7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0050fe] focus-visible:ring-offset-2"
+                  className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2524f8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#003fc7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2524f8] focus-visible:ring-offset-2"
                 >
                   <span>{isFrench ? "Lire l’article" : "Read more"}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

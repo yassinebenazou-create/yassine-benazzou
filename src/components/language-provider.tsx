@@ -42,6 +42,16 @@ const enTranslations = {
         pillOne: "Next.js & React Code",
         pillTwo: "Responsive Web Design",
         pillThree: "EN / FR SEO Base",
+        codeTitle: "Clean Code",
+        codeText: "Better Performance",
+        scriptLine: "Build Your Dream",
+        scrollLabel: "Explore selected work",
+      },
+      stats: {
+        projects: "Portfolio projects",
+        services: "Web services",
+        bilingual: "Bilingual websites",
+        stackLabel: "Main technologies",
       },
     },
     trustBar: {

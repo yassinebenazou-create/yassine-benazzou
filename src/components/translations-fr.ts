@@ -27,6 +27,16 @@ export const frTranslations = {
       pillOne: "Code Next.js & React",
       pillTwo: "Design Responsive",
       pillThree: "Structure SEO EN / FR",
+      codeTitle: "Code Propre",
+      codeText: "Meilleures Performances",
+      scriptLine: "Réalisez votre projet",
+      scrollLabel: "Voir les réalisations",
+    },
+    stats: {
+      projects: "Projets en portfolio",
+      services: "Services web",
+      bilingual: "Sites bilingues",
+      stackLabel: "Technologies principales",
     },
   },
   trustBar: {

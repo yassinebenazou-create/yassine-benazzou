@@ -87,7 +87,7 @@ export default async function PricingPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="bg-[#f8fafc] py-20 sm:py-24">
+      <section className="bg-white/40 py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           {/* Asymmetrical Bento Pricing Grid */}

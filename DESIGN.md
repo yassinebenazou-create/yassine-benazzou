@@ -6,7 +6,7 @@ This document is the single source of truth for the visual design, typography, s
 
 ## 1. Aesthetic Direction
 
-**Dark Emerald & Neon Vault Studio** — an obsidian dark-mode digital studio pairing restrained architectural surfaces (`1px` hairline borders, high-contrast typography, generous vertical breathing room) with interactive 3D neon canvas energy (`TubesBackground`) in the hero and tactile hover lift on project showcases.
+**Lavender Glass Studio** — a light, airy canvas of soft lavender and blue gradients with frosted-glass cards (`.glass-card`, `.studio-card`), white hairline borders, soft blue glows, and an electric indigo-blue accent. The hero pairs a very large expanded display name with a portrait framed by decorative "3D" shapes (blue swirl, glass ring, glass cube, sparkles, a "Clean Code" glass card and a handwritten accent line), drawn in CSS/SVG so they can be swapped for rendered images later.
 
 ---
 
@@ -14,30 +14,27 @@ This document is the single source of truth for the visual design, typography, s
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--background` / `--bg-dark` | `#07080b` | Primary page canvas |
-| `--surface` | `#0e1117` | Card & accordion surface |
-| `--surface-elevated` | `#141923` | Elevated card gradient top |
-| Alt band surface | `#0b0d12` | Alternating section background |
-| `--foreground` | `#f8fafc` | Headings and primary labels |
-| `--body` | `#cbd5e1` | Body copy (WCAG AAA contrast on `#07080b`) |
-| `--muted` | `#94a3b8` | Secondary metadata & captions |
-| `--accent-emerald` | `#34d399` | Primary CTA fill (`slate-950` text), active accents |
-| `--accent-cyan` | `#22d3ee` | Secondary technical/concept indicator |
-| `--neon-cyan` | `#00ff88` | Neon Vault 3D tubes & hover glow border |
-| `--neon-pink` | `#ff006e` | Neon Vault accent palette & nav underline |
-| `--neon-purple` | `#7700ff` | Neon Vault accent palette & nav underline |
-| `--neon-orange` | `#ff8800` | Neon Vault accent palette & nav underline |
-| Border default | `rgba(255, 255, 255, 0.1)` | Crisp `1px solid` hairline framing |
+| `--background` | `#f4f5ff` | Page canvas, layered with lavender radial gradients on `body` |
+| Glass surface | `linear-gradient(150deg, rgba(255,255,255,.82), rgba(255,255,255,.5))` + `backdrop-filter: blur(18px)` | Cards, stats strip, page heroes |
+| Glass border | `rgba(255,255,255,.9)` | 1px card borders |
+| `--foreground` / `ink` | `#0b0c22` | Headings, dark CTA ("Request a Quote" in the navbar) |
+| `sky-600` (accent) | `#2524f8` | Primary accent, gradient buttons, active nav pill, links |
+| `sky-500` / `sky-700` | `#4b4dfb` / `#1b17d6` | Gradient stops, hover states |
+| `sky-900` | `#14135e` | Deep indigo (footer and contact band gradients) |
+| Body copy | `slate-600` | Paragraphs |
+
+The Tailwind `sky-*` scale is remapped in `globals.css` to the indigo-blue palette, so every `sky-*` class follows the brand colour.
 
 ---
 
 ## 3. Typography
 
-Loaded locally via `next/font/google` in `src/app/layout.tsx`:
+Loaded via `next/font/google` in `src/app/[lang]/layout.tsx`:
 
-- **Display (`--font-display`)**: `Bricolage Grotesque` (`600`, `700`, `800`) — tight tracking (`-0.035em` to `-0.04em`), used for `h1`, `h2`, `h3`, and `.font-display`.
-- **Body & UI Labels (`--font-sans`)**: `Plus Jakarta Sans` (`400`, `500`, `600`, `700`) — clean readability (`leading-relaxed`) and sentence-case section labels.
-- **Technical Monospace (`--font-mono`)**: `JetBrains Mono` (`400`, `500`, `600`) — reserved strictly for technology stack pills and URLs/codes, never for decorative section eyebrows or numeric counters.
+- **Display (`--font-display`)**: `Archivo` (variable weight + width). Headings use 700–900; the hero name uses `.hero-name` (expanded width, tight tracking) and `.text-gradient-blue`.
+- **Body & UI (`--font-sans`)**: `Plus Jakarta Sans` (`400`–`700`).
+- **Script (`--font-script`)**: `Caveat` (`600`), only for the decorative hero accent line.
+- **Monospace (`--font-mono`)**: `JetBrains Mono`, for stack pills, URLs and the `</>` glyph.
 
 ---
 
@@ -57,10 +54,13 @@ Loaded locally via `next/font/google` in `src/app/layout.tsx`:
 
 ## 5. Component Contracts
 
-- **Navbar (`src/components/navbar.tsx`)**: Fixed translucent header, BrandLogo (`/`), 4 navigation links (`Work`, `Services`, `Process`, `FAQ`) with multi-color expanding hover underlines (`NAV_UNDERLINE_COLORS`), `EN / FR` switcher, and 1 primary CTA button (`Book a Project Call`), plus mobile drawer (`min-h-12`).
-- **TubesBackground (`src/components/TubesBackground/index.tsx`)**: Client-only 3D WebGL tubes canvas (`z-0`) with click-to-randomize neon palette, error boundary, `prefers-reduced-motion` guard, and ambient radial gradient fallback.
-- **ProjectCard (`src/components/project-card.tsx`)**: Memoized card with real project screenshot (`loading="lazy"`), `.neon-card-lift` hover lift (desktop pointer only), grayscale-to-color transition, image zoom, dark overlay, and animated `Eye` + `"View Live Website"` opening the live URL in a new tab, paired with a secondary case-study link.
-- **Buttons & Touch Targets**: All interactive controls meet `min-h-11` / `min-h-12` (`44px–48px+`) with explicit `focus-visible:ring-2 focus-visible:ring-emerald-400`. Internal CTAs avoid redundant decorative arrows; `ExternalLink`, `Eye`, `MessageCircle`, `Mail`, and `Send` are used only where functionally meaningful.
+- **Navbar (`src/components/navbar.tsx`)**: Floating rounded glass bar, BrandLogo (`/`), navigation links in a pill group (active link = gradient pill), `EN / FR` switcher, and a dark CTA (`Request a Quote`), plus a full-screen indigo mobile menu.
+- **Buttons (`ButtonLink` in `src/components/ui.tsx`)**: `primary` (indigo gradient), `secondary` (glass pill), `dark` (ink) and `ghost`.
+- **Service cards (`src/components/service-card.tsx`)**: `ServiceTile` (homepage glass card with a glossy `ServiceIconOrb`, title, two-line description and arrow) and `ServiceCard` (full card on the services page).
+- **RTL readiness**: new layout code uses logical utilities (`start-*`, `end-*`, `ms-*`, `pe-*`) and `rtl:-scale-x-100` on arrows, so a right-to-left locale can be added without restyling.
+- **TubesBackground (`src/components/TubesBackground/index.tsx`)**: Transparent wrapper around the hero so the page gradient shows through.
+- **ProjectCard (`src/components/project-card.tsx`)**: Memoized card with real project screenshot (`loading="lazy"`), `.project-card-lift` hover lift (desktop pointer only), grayscale-to-color transition, image zoom, dark overlay, and animated `Eye` + `"View Live Website"` opening the live URL in a new tab, paired with a secondary case-study link.
+- **Buttons & Touch Targets**: All interactive controls meet `min-h-11` / `min-h-12` (`44px–48px+`) with explicit `focus-visible:ring-2 focus-visible:ring-sky-400`. Internal CTAs avoid redundant decorative arrows; `ExternalLink`, `Eye`, `MessageCircle`, `Mail`, and `Send` are used only where functionally meaningful.
 - **Icons**: Unboxed inline Lucide icons paired cleanly with copy (no repetitive icon-in-rounded-square boxes).
 
 ---
@@ -68,4 +68,4 @@ Loaded locally via `next/font/google` in `src/app/layout.tsx`:
 ## 6. Motion & SSR Rules
 
 - **SSR Visibility (`src/components/reveal.tsx`)**: All content renders at `opacity: 1` on the server (`initial={false}`), never hidden at `opacity: 0` before hydration.
-- **Reduced Motion**: All CSS keyframes (`.animate-neon-float`, `.animate-scroll-bounce`) and Framer Motion transforms respect `prefers-reduced-motion: reduce`.
+- **Reduced Motion**: All CSS keyframes (`.animate-float-slow`, `.animate-soft-float`, `.animate-scroll-bounce`) and Framer Motion transforms respect `prefers-reduced-motion: reduce`.
