@@ -11,7 +11,7 @@ export function BrandLogo({ inverse = false }: { inverse?: boolean }) {
         className={`h-[34px] w-[54px] shrink-0 object-contain ${inverse ? "brightness-0 invert" : ""}`}
         priority
       />
-      <span className={`brand-wordmark text-2xl font-bold tracking-[-0.03em] ${inverse ? "text-white" : "text-slate-900"}`}>
+      <span className={`brand-wordmark text-2xl font-extrabold tracking-[-0.03em] ${inverse ? "text-white" : "text-slate-900"}`}>
         YASSINE<span className={inverse ? "text-sky-100" : "text-sky-600"}>.</span>
       </span>
     </span>

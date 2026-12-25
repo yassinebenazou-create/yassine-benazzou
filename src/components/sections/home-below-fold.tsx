@@ -383,7 +383,7 @@ function ContactSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#0050fe]/15 blur-3xl"
+        className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#2b2ff0]/15 blur-3xl"
       />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
@@ -424,7 +424,7 @@ function ContactSection() {
                   href={whatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-5 flex min-h-[5.5rem] items-center justify-between gap-4 rounded-2xl border border-sky-300/25 bg-[#0050fe] px-5 py-4 text-white shadow-[0_18px_46px_-24px_rgba(0,80,254,0.8)] transition duration-300 hover:-translate-y-0.5 hover:border-sky-200/50 hover:bg-[#1460ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102a43] motion-reduce:transform-none motion-reduce:transition-none sm:px-6"
+                  className="group mt-5 flex min-h-[5.5rem] items-center justify-between gap-4 rounded-2xl border border-sky-300/25 bg-[#2b2ff0] px-5 py-4 text-white shadow-[0_18px_46px_-24px_rgba(43,47,240,0.8)] transition duration-300 hover:-translate-y-0.5 hover:border-sky-200/50 hover:bg-[#1460ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102a43] motion-reduce:transform-none motion-reduce:transition-none sm:px-6"
                 >
                   <span className="flex min-w-0 items-center gap-4">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10">

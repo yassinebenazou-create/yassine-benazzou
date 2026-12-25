@@ -76,7 +76,7 @@ export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
                 </p>
                 <Link
                   href={`/blog/${article.slug}`}
-                  className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0050fe] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#003fc7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0050fe] focus-visible:ring-offset-2"
+                  className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2b2ff0] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1d22c9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2b2ff0] focus-visible:ring-offset-2"
                 >
                   <span>{isFrench ? "Lire l’article" : "Read more"}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
