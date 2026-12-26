@@ -75,6 +75,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           datePublished: article.publishedAt,
           dateModified: article.updatedAt,
           inLanguage: "fr",
+          image: article.coverImage,
         })}
       />
       {article.faqs && article.faqs.length > 0 ? (

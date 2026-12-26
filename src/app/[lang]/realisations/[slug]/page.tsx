@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }) {
       lang,
       title: `${project.name} | ${project.industry.fr}`,
       absoluteTitle: `${project.name} — Étude de cas | Yassine Benazzou`,
-      description: project.summary.fr,
+      description: project.seoDescriptionFr ?? project.summary.fr,
       path: `/realisations/${project.slug}`,
       image: project.image,
     });

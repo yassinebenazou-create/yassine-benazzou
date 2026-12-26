@@ -17,6 +17,8 @@ export type Project = {
   industry: LocalizedText;
   metaTitle: string;
   seoDescription: string;
+  /** French meta description, when the French summary is too long or too short for search results. */
+  seoDescriptionFr?: string;
   image: string;
   url?: string;
   summary: LocalizedText;
@@ -59,6 +61,8 @@ export const featuredProjects: Project[] = [
     metaTitle: "Montblanc Dental Center | Website Case Study",
     seoDescription:
       "Explore the Montblanc Dental Center website project: a multilingual dental clinic website in Marrakech with clear service pages and appointment contact paths.",
+    seoDescriptionFr:
+      "Site web du Montblanc Dental Center à Marrakech : soins dentaires et orthodontiques, accès direct aux rendez-vous et aux coordonnées du cabinet.",
     image: "/projects/montblanc-dental-center-homepage.webp",
     url: "https://mbdental.ma/",
     summary: {
@@ -777,6 +781,8 @@ export const additionalProjects: Project[] = [
     metaTitle: "DentalClinick — Studio Concept Study | Yassine Benazzou",
     seoDescription:
       "Studio concept case study for DentalClinick: structured WordPress clinic blueprint with treatment breakdowns, patient FAQ, and responsive booking layout.",
+    seoDescriptionFr:
+      "Concept de site web pour cabinet dentaire, pensé pour rassurer les patients, présenter clairement les soins et simplifier la prise de rendez-vous.",
     image: "/projects/dentalclinick.svg",
     summary: {
       en: "Clean clinic concept structured to reassure patients, clarify dental care, and simplify appointment inquiries.",
@@ -867,6 +873,8 @@ export const additionalProjects: Project[] = [
     metaTitle: "DecoAzan — Craft Showcase Concept | Yassine Benazzou",
     seoDescription:
       "Studio concept case study for DecoAzan: Next.js and Tailwind CSS decor showcase blueprint highlighting collections, workshop story, and custom quote flow.",
+    seoDescriptionFr:
+      "Concept de site vitrine pour une marque de décoration et d'artisanat, qui met en valeur ses collections et facilite la demande de devis.",
     image: "/projects/decoazan.svg",
     summary: {
       en: "Showcase site concept for a decor and craft studio highlighting collections and direct custom quote requests.",
@@ -950,6 +958,8 @@ additionalProjects.push(
     industry: { en: "Organic Cosmetics & Beauty", fr: "Cosmétiques naturels et beauté" },
     metaTitle: "Zayna Pure — Beauty E-commerce Website | Yassine Benazzou",
     seoDescription: "A beauty e-commerce storefront for Zayna Pure, presenting natural cosmetics, hair and body care, product collections, and online shopping.",
+    seoDescriptionFr:
+      "Boutique en ligne Zayna Pure : produits naturels de beauté, soins capillaires, corporels et thérapeutiques, dans un parcours d'achat centré produit.",
     image: "/projects/zayna-pure-homepage.webp",
     url: "https://zaynapure.ma/",
     summary: {
@@ -1056,6 +1066,8 @@ additionalProjects.push(
     industry: { en: "Car Rental & Mobility", fr: "Location de voitures et mobilité" },
     metaTitle: "Lux Time Cars — Car Rental Website | Yassine Benazzou",
     seoDescription: "Car rental website for Lux Time Cars in Casablanca, showcasing its fleet, rental services, booking options, and delivery across Morocco.",
+    seoDescriptionFr:
+      "Site de location de voitures Lux Time Cars à Casablanca : flotte, services et réservation, avec livraison dans plusieurs villes du Maroc.",
     image: "/projects/luxtime-cars-homepage.webp",
     url: "https://luxtimecars.com/en",
     summary: {

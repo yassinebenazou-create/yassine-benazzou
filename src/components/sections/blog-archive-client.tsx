@@ -36,7 +36,7 @@ export function BlogArchiveClient({ articles }: { articles: BlogCardItem[] }) {
     <section className="min-h-[75vh] bg-slate-100 pb-20 pt-28 sm:pb-24 sm:pt-32">
       <Container>
         <h1 className="font-display mb-10 text-4xl font-bold tracking-tight text-[#173652] sm:mb-14 sm:text-5xl">
-          Blog
+          Blog : guides pour créer votre site web
         </h1>
 
         <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">

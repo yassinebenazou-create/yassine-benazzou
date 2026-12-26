@@ -198,7 +198,7 @@ const baseBlogArticles: BlogArticle[] = [
     coverImage: "/blog/developpeur-web-freelance.webp",
     coverAlt: "D\u00e9veloppeur web travaillant sur un site dans un atelier lumineux.",
     title: "Comment choisir un développeur web freelance et combien coûte un site professionnel ?",
-    metaTitle: "Tarif & Développeur Freelance | Yassine Benazzou",
+    metaTitle: "Choisir un Développeur Web Freelance : Tarifs & Conseils",
     seoDescription:
       "Comment évaluer un développeur web freelance, comparer le taux horaire développeur web freelance au forfait et savoir combien coûte un site internet.",
     category: "Conseils & Tarifs · France & Maroc",

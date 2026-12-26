@@ -38,13 +38,14 @@ export async function generateMetadata() {
   return lang === "fr"
     ? createMetadata({
         lang,
-        title: "Tarifs Création Site Web & Devis sur Mesure",
+        title: "Tarifs Création Site Web & Devis",
         description:
-          "Tarifs de création de site web au Maroc et à l'international : sites vitrines, boutiques e-commerce et plateformes bilingues, sur devis.",
+          "Prix d'un site web au Maroc et en France : site vitrine, boutique e-commerce ou plateforme bilingue. Chaque projet reçoit un devis clair après un premier appel.",
         path: "/tarifs",
         keywords: [
           "tarif création site web Maroc",
           "prix site vitrine",
+          "prix site web Maroc",
           "Création site web Maroc",
         ],
       })
@@ -52,7 +53,7 @@ export async function generateMetadata() {
         lang,
         title: "Business Website Pricing & Custom Quotes",
         description:
-          "Custom website development pricing in Morocco and abroad for business sites, e-commerce stores, and bilingual web platforms.",
+          "Website pricing in Morocco and abroad for business sites, e-commerce stores, and bilingual platforms. Every project gets a clear quote after a first call.",
         path: "/tarifs",
         keywords: [
           "Business Website Development",
