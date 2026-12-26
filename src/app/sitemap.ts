@@ -52,6 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/creation-site-web-el-jadida",
     "/creation-site-web-casablanca",
     "/creation-site-web-agadir",
+    "/creation-site-web-marrakech",
+    "/creation-site-web-cabinet-medical",
   ];
 
   const routes: Route[] = [

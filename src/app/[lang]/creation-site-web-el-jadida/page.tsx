@@ -49,7 +49,28 @@ export default async function Page() {
           sector: "Artisans, BTP & prestataires Doukkala",
           need: "Remplacer le bouche-à-oreille uniquement hors ligne par un site crédible capable de recevoir des demandes de devis.",
         },
+        {
+          sector: "Hôtels, maisons d'hôtes & activités touristiques",
+          need: "Attirer les visiteurs de la Cité portugaise et du littoral avec des pages bilingues, des photos rapides à charger et une réservation directe.",
+        },
+        {
+          sector: "Entreprises industrielles & sous-traitants",
+          need: "Présenter des références, des certifications et des capacités de production à des acheteurs de la région de Jorf Lasfar ou d'ailleurs, avec un formulaire de demande de devis.",
+        },
+        {
+          sector: "Écoles, centres de formation & cours particuliers",
+          need: "Présenter les programmes, les horaires et les tarifs, et recevoir les inscriptions ou demandes d'information des familles et des étudiants.",
+        },
       ]}
+      relatedProjects={[
+        { name: "Montblanc Dental Center", slug: "montblanc-dental-center", industry: "Clinique dentaire · Marrakech" },
+        { name: "Nutritionniste Agadir", slug: "nutritionniste-agadir", industry: "Santé & Nutrition · Agadir" },
+        { name: "Eleva Design", slug: "eleva-design", industry: "Architecture intérieure · Casablanca" },
+      ]}
+      relatedGuide={{
+        title: "Création site web cabinet médical",
+        href: "/creation-site-web-cabinet-medical",
+      }}
       faqs={[
         {
           question: "Pouvons-nous nous rencontrer directement à El Jadida pour discuter du projet ?",
@@ -65,6 +86,21 @@ export default async function Page() {
           question: "Assurez-vous la maintenance technique après la mise en ligne ?",
           answer:
             "Oui. Je reste disponible pour les mises à jour de contenu, l'ajout de nouvelles pages et le suivi technique dans la durée.",
+        },
+        {
+          question: "Combien de temps faut-il pour créer un site web à El Jadida ?",
+          answer:
+            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
+        },
+        {
+          question: "Travaillez-vous aussi avec Azemmour, Sidi Bennour et les environs ?",
+          answer:
+            "Oui. J'accompagne les entreprises d'El Jadida et de toute la région Doukkala, avec des rendez-vous sur place quand c'est possible et un suivi à distance par WhatsApp et visioconférence.",
+        },
+        {
+          question: "Est-ce que vous m'aidez à apparaître sur Google Maps à El Jadida ?",
+          answer:
+            "Oui. En plus du site, je peux vous guider pour créer ou compléter votre fiche d'établissement Google, afin qu'elle reprenne les mêmes nom, adresse et téléphone que votre site.",
         },
       ]}
     />

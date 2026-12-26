@@ -49,6 +49,10 @@ export default async function Page() {
           sector: "Restauration & hébergement",
           need: "Mettre en avant l'identité du lieu avec des pages rapides et un contact immédiat sans intermédiaires coûteux.",
         },
+        {
+          sector: "Surf, sports nautiques & loisirs",
+          need: "Afficher les cours, stages et locations avec les niveaux, la durée et un bouton de réservation pensé pour les visiteurs étrangers.",
+        },
       ]}
       relatedProject={{
         name: "Nutritionniste Agadir",
@@ -74,6 +78,16 @@ export default async function Page() {
           question: "Le site facilite-t-il les réservations via WhatsApp ?",
           answer:
             "Oui. Nous intégrons des boutons WhatsApp contextuels et des formulaires simples pensés pour les utilisateurs sur smartphone.",
+        },
+        {
+          question: "Avez-vous déjà réalisé un site pour un professionnel d'Agadir ?",
+          answer:
+            "Oui. J'ai réalisé le site de la diététicienne-nutritionniste Imane Oulhint à Agadir, avec la présentation des programmes, une FAQ patients et la prise de rendez-vous sur mobile.",
+        },
+        {
+          question: "Combien de temps faut-il pour créer un site à Agadir ?",
+          answer:
+            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
         },
       ]}
     />

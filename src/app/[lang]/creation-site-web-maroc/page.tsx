@@ -76,6 +76,16 @@ export default async function Page() {
           answer:
             "Oui. Tous nos projets peuvent intégrer une interface bilingue français / anglais adaptée aux entreprises marocaines et internationales.",
         },
+        {
+          question: "Dans quelles villes du Maroc travaillez-vous ?",
+          answer:
+            "Je suis basé à El Jadida et j'ai déjà livré des sites pour des entreprises à Casablanca, Marrakech et Agadir. Je travaille à distance partout au Maroc, avec des rendez-vous sur place quand c'est possible.",
+        },
+        {
+          question: "Combien de temps faut-il pour créer un site web au Maroc ?",
+          answer:
+            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
+        },
       ]}
     />
   );
