@@ -72,11 +72,11 @@ export function ProjectsArchiveView() {
             <h1 className="font-display text-4xl font-bold leading-tight tracking-[-0.045em] text-[#173652] sm:text-5xl lg:text-[3.5rem]">
               <span>Portfolio</span>
               <span className="mx-2 text-slate-300 sm:mx-3" aria-hidden="true">—</span>
-              <span className="text-[#0050fe]">
+              <span className="text-[#2b2ff0]">
                 {language === "fr" ? "Réalisations" : "Selected Projects"}
               </span>
             </h1>
-            <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-sky-400 to-[#0050fe]" />
+            <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-sky-400 to-[#2b2ff0]" />
           </header>
 
           <div className="grid gap-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-11">
@@ -85,7 +85,7 @@ export function ProjectsArchiveView() {
                 <Link
                   href={`/realisations/${project.slug}`}
                   aria-label={`${language === "fr" ? "Voir le projet" : "View project"}: ${project.name}`}
-                  className="group relative block aspect-[1.5] overflow-hidden rounded-[18px] bg-gradient-to-br from-[#173652] via-[#174d85] to-[#0050fe] p-5 shadow-[0_12px_30px_-18px_rgba(23,54,82,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(23,54,82,0.55)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0050fe]/40 sm:p-7"
+                  className="group relative block aspect-[1.5] overflow-hidden rounded-[18px] bg-gradient-to-br from-[#173652] via-[#174d85] to-[#2b2ff0] p-5 shadow-[0_12px_30px_-18px_rgba(23,54,82,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(23,54,82,0.55)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#2b2ff0]/40 sm:p-7"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-white/[0.12] via-transparent to-[#071a36]/25" />
                   <div className="absolute inset-x-[14%] top-[12%] z-10">
@@ -102,7 +102,7 @@ export function ProjectsArchiveView() {
                   </div>
 
                   <span className="absolute inset-0 z-30 flex items-center justify-center bg-[#102943]/0 opacity-0 transition-all duration-300 group-hover:bg-[#102943]/20 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <span className="rounded-full bg-[#0050fe] px-5 py-2.5 text-sm font-semibold text-white shadow-lg">
+                    <span className="rounded-full bg-[#2b2ff0] px-5 py-2.5 text-sm font-semibold text-white shadow-lg">
                       {language === "fr" ? "Voir le projet" : "View project"}
                       <span className="sr-only">: {project.name}</span>
                     </span>
