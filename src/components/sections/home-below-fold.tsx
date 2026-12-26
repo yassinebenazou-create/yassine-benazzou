@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "@/components/localized-link";
-import { ArrowUpRight, ExternalLink, Mail, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Star } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";
+import { techLogos } from "@/components/tech-logos";
 import { Reveal } from "@/components/reveal";
 import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 import { ButtonLink, Container, SectionHeader } from "@/components/ui";
@@ -30,6 +31,7 @@ export function HomeBelowFold() {
     <>
       <StatementAndProjectsSection />
       <HowItWorksSection />
+      <TechnologySection />
       <TestimonialsSection />
       <FaqSection />
       <ContactSection />
@@ -125,16 +127,14 @@ function StatementAndProjectsSection() {
               <p className="text-xs font-medium text-slate-500">
                 {a.stackTitle}
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {verifiedTechnologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-slate-200 bg-[#ffffff] px-3 py-1 font-mono text-xs text-slate-700"
-                  >
-                    {tech}
-                  </span>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {a.strengths.map((strength) => (
+                  <li key={strength} className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2b2ff0]" aria-hidden="true" />
+                    {strength}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -269,7 +269,9 @@ function TestimonialsSection() {
             ) : null}
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {featuredProjects.map((project, index) => (
+              {featuredProjects.map((project, index) => {
+                const stack = project.technologies.length > 0 ? project.technologies : project.highlights[language];
+                return (
                 <Reveal key={project.slug} delay={index * 0.04}>
                   <article className="studio-card flex h-full flex-col justify-between rounded-[22px] p-6">
                     <div>
@@ -285,13 +287,34 @@ function TestimonialsSection() {
                       <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-slate-900">
                         {project.name}
                       </h3>
+                      <p className="mt-0.5 text-sm text-slate-500">{project.projectType[language]}</p>
 
-                      <p className="mt-2 text-xs font-medium text-slate-500">
-                        {tm.deliverableLabel}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                        {project.solution[language]}
-                      </p>
+                      <dl className="mt-4 space-y-3 text-sm leading-relaxed">
+                        <div>
+                          <dt className="text-xs font-semibold text-slate-900">{tm.challengeLabel}</dt>
+                          <dd className="mt-0.5 text-slate-600">{project.needs[language][0]}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-slate-900">{tm.solutionLabel}</dt>
+                          <dd className="mt-0.5 text-slate-600">{project.solution[language]}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold text-slate-900">{tm.deliveredLabel}</dt>
+                          <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                            {project.features[language].slice(0, 3).map((feature) => (
+                              <span key={feature} className="rounded-full bg-[#eef0ff] px-2.5 py-0.5 text-xs font-medium text-[#2328d9]">
+                                {feature}
+                              </span>
+                            ))}
+                          </dd>
+                        </div>
+                      </dl>
+
+                      {stack.length > 0 ? (
+                        <p className="mt-4 text-xs text-slate-500">
+                          <span className="font-semibold">{tm.techLabel}:</span> {stack.join(" · ")}
+                        </p>
+                      ) : null}
                     </div>
 
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
@@ -315,6 +338,85 @@ function TestimonialsSection() {
                     </div>
                   </article>
                 </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function TechnologySection() {
+  const { language } = useLanguage();
+  const french = language === "fr";
+  const points = [
+    {
+      title: "Next.js & React",
+      text: french
+        ? "Des sites et applications web rapides et sur mesure, quand la performance et la flexibilité comptent."
+        : "Fast, custom websites and web apps when performance and flexibility matter.",
+    },
+    {
+      title: "WordPress & WooCommerce",
+      text: french
+        ? "Des sites et boutiques que vous pouvez mettre à jour vous-même, sans toucher au code."
+        : "Websites and online stores you can update yourself, without touching code.",
+    },
+    {
+      title: french ? "SEO, analytics & intégrations" : "SEO, analytics & integrations",
+      text: french
+        ? "Des bases SEO propres, des formulaires, WhatsApp et les outils que votre entreprise utilise déjà."
+        : "Clean SEO foundations, contact forms, WhatsApp, and the tools your business already uses.",
+    },
+  ];
+
+  return (
+    <section
+      id="technology"
+      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24 lg:py-28"
+    >
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-5">
+            <SectionHeader
+              eyebrow={french ? "Technologies" : "Technology"}
+              title={french ? "La technologie est un outil. Votre activité est l'objectif." : "Technology Is the Tool. Your Business Is the Goal."}
+              text={
+                french
+                  ? "Je choisis la technologie adaptée à votre projet, à votre budget et à la façon dont vous voulez gérer votre site, et non l'inverse."
+                  : "I choose the technology that fits your project, your budget, and how you want to manage your site, not the other way around."
+              }
+            />
+            <ul className="mt-8 flex flex-wrap items-center gap-5" aria-label={french ? "Technologies utilisées" : "Technologies I use"}>
+              {techLogos.map((tech) => (
+                <li key={tech.name} title={tech.name} className="h-9 w-9 [&_svg]:h-full [&_svg]:w-full">
+                  {tech.svg}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <div className="lg:col-span-7">
+            <ul className="grid gap-4">
+              {points.map((point, index) => (
+                <Reveal key={point.title} delay={index * 0.05}>
+                  <li className="studio-card rounded-[22px] p-6">
+                    <h3 className="font-display text-lg font-bold tracking-tight text-slate-900">{point.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">{point.text}</p>
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {verifiedTechnologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-slate-200 bg-[#ffffff] px-3 py-1 font-mono text-xs text-slate-700"
+                >
+                  {tech}
+                </span>
               ))}
             </div>
           </div>

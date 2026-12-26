@@ -5,12 +5,15 @@ import { getLocale } from "@/i18n/server";
 import { createMetadata, faqJsonLd } from "@/lib/seo";
 
 const keywords = [
+  "création site web professionnel",
+  "création site web Maroc",
+  "création site internet entreprise",
+  "site web pour PME",
   "développeur web freelance",
-  "développeur Next.js freelance",
-  "freelance développeur web",
-  "freelance Next.js pour projet professionnel",
+  "business website design",
+  "website for small business",
+  "lead generation website",
   "Freelance Web Developer",
-  "Freelance Next.js Developer",
 ];
 
 export async function generateMetadata() {
@@ -19,10 +22,10 @@ export async function generateMetadata() {
   if (lang === "fr") {
     return createMetadata({
       lang,
-      title: "Développeur Web & Next.js Freelance",
-      absoluteTitle: "Développeur Web & Next.js Freelance | Yassine Benazzou",
+      title: "Création de Site Web Professionnel pour Entreprises",
+      absoluteTitle: "Création de Site Web Professionnel pour Entreprises | Yassine Benazzou",
       description:
-        "Développeur web et Next.js freelance : création de sites internet professionnels, sites marketing SaaS et boutiques e-commerce au Maroc, en France et à l'international.",
+        "Création de site web professionnel au Maroc, en France et à l'international : sites vitrines, sites qui génèrent des demandes, boutiques e-commerce et solutions digitales sur mesure pour PME et entrepreneurs.",
       path: "/",
       keywords,
     });
@@ -30,10 +33,10 @@ export async function generateMetadata() {
 
   return createMetadata({
     lang,
-    title: "Freelance Web & Next.js Developer",
-    absoluteTitle: "Freelance Web & Next.js Developer | Yassine Benazzou",
+    title: "Business Websites & Digital Solutions",
+    absoluteTitle: "Business Websites & Digital Solutions | Yassine Benazzou",
     description:
-      "Freelance web and Next.js developer building custom business websites, SaaS marketing sites, and e-commerce platforms for Morocco, France, and worldwide.",
+      "I help businesses in Morocco, France, and worldwide build trust online and turn visitors into customers, with strategic website design, e-commerce, and custom digital solutions.",
     path: "/",
     keywords,
   });

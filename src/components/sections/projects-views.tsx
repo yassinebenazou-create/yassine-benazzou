@@ -120,10 +120,10 @@ export function ProjectsArchiveView() {
 }
 const caseCopy = {
   en: {
-    contextEyebrow: "Context & Challenge",
-    contextTitle: "What the Project Needed to Solve",
+    contextEyebrow: "Business Context & Challenge",
+    contextTitle: "What the Business Needed",
     objectivesLabel: "Key Objectives",
-    solutionEyebrow: "Technical Solution & Architecture",
+    solutionEyebrow: "The Solution",
     deliverablesTitle: "Delivered Scope",
     roleLabel: "Role",
     typeLabel: "Project Type",
@@ -132,7 +132,7 @@ const caseCopy = {
     similarTitle: "Build a Clear, Fast Website for Your Business.",
     similarText:
       "Based in El Jadida, Morocco — collaborating directly with clients across Morocco and remotely with teams in France. Start with an instant indicative budget range or send your brief directly.",
-    estimateCta: "Estimate My Project (/devis)",
+    estimateCta: "Estimate My Project",
     contactCta: "Contact Directly",
     relatedEyebrow: "Continue Exploring",
     relatedTitle: "Related Case Studies",
@@ -141,9 +141,9 @@ const caseCopy = {
   },
   fr: {
     contextEyebrow: "Contexte & Enjeux",
-    contextTitle: "Ce que le Projet Devait Résoudre",
+    contextTitle: "Ce Dont l'Entreprise Avait Besoin",
     objectivesLabel: "Objectifs Clés",
-    solutionEyebrow: "Solution Technique & Architecture",
+    solutionEyebrow: "La Solution",
     deliverablesTitle: "Périmètre Livré",
     roleLabel: "Rôle",
     typeLabel: "Type de Projet",
@@ -152,7 +152,7 @@ const caseCopy = {
     similarTitle: "Concevez un Site Rapide et Fiable Pour Votre Activité.",
     similarText:
       "Basé à El Jadida (Maroc), j'accompagne les entreprises au Maroc et 100 % à distance en France. Obtenez une estimation indicative ou envoyez directement votre brief.",
-    estimateCta: "Estimer mon projet (/devis)",
+    estimateCta: "Estimer mon projet",
     contactCta: "Discuter de mon projet",
     relatedEyebrow: "Explorer d'autres études",
     relatedTitle: "Études de Cas Similaires",

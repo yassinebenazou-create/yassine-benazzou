@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "@/components/localized-link";
 import { useEffect, useState } from "react";
-import { ArrowRight, MessageCircle, Play } from "lucide-react";
+import { ArrowRight, MessageCircle, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
@@ -30,9 +30,9 @@ export function HomeSections() {
 }
 
 function HeroSection() {
-  const { language, content } = useLanguage();
-  const french = language === "fr";
+  const { content } = useLanguage();
   const h = content.hero;
+  const valueIcons = [ShieldCheck, Users, TrendingUp];
 
   return (
     <section id="home" className="hero-section relative overflow-x-clip pt-24 sm:pt-28 lg:pt-32">
@@ -42,61 +42,66 @@ function HeroSection() {
       <div className="hero-deco hero-deco-3" aria-hidden="true" />
 
       <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-6 lg:px-10">
-        <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-6">
-          {/* Mobile: portrait first, then name, buttons and text (reference layout). */}
+        <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-8">
+          {/* Mobile: portrait first, then the message, buttons and value points. */}
           <div className="order-first mb-4 w-full lg:order-last lg:mb-0">
             <HeroVisual />
           </div>
 
-          <div className="relative z-10 flex min-w-0 flex-col items-start pb-6 lg:pb-14">
+          <div className="relative z-10 flex min-w-0 flex-col items-start pb-6 lg:pb-16">
             <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold text-[color:var(--foreground)]">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(34,197,94,0.18)]" aria-hidden="true" />
               {h.available}
             </span>
 
-            <h1 className="mt-4 text-[color:var(--foreground)]">
-              <span className="hero-name block">
-                <span>Yassine</span>
-                <span className="relative w-max text-accent">
-                  Benazzou
-                  <svg className="hero-scribble" viewBox="0 0 220 30" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-                    <path d="M4 24C60 14 140 8 216 6M60 26c30-8 70-14 120-16-20 4-34 9-46 14 25-4 50-6 82-6" />
-                  </svg>
-                </span>
-              </span>
-              <span className="mt-9 block text-[1.7rem] font-extrabold leading-tight tracking-[-0.03em] sm:mt-10 sm:text-4xl lg:text-[2.6rem]">
-                {french ? (
-                  <>Développeur <span className="text-accent">Web Freelance</span></>
-                ) : (
-                  <>Freelance <span className="text-accent">Web Developer</span></>
-                )}
-              </span>
+            <p className="mt-5 text-sm font-semibold tracking-[0.01em] text-[color:var(--muted)] sm:text-base">
+              {h.identity}
+            </p>
+
+            <h1 className="hero-headline mt-3 text-balance text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-[color:var(--foreground)] sm:text-5xl lg:text-[3.55rem]">
+              {h.headlineLead} <span className="text-accent">{h.headlineAccent}</span>
             </h1>
 
-            <div className="mt-7 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 lg:order-2 lg:mt-8">
+            <p className="mt-5 max-w-[36ch] text-pretty text-xl font-bold leading-snug tracking-[-0.01em] text-[color:var(--foreground)] sm:text-[1.45rem]">
+              {h.supporting}
+            </p>
+
+            <p className="mt-4 max-w-[52ch] text-pretty text-base leading-relaxed text-[color:var(--body)] sm:text-lg">
+              {h.description}
+            </p>
+
+            <div className="mt-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
-                href="/realisations"
+                href="/#contact"
                 className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#4a5bff] to-[#2b2ff0] px-8 text-base font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-4px_10px_-4px_rgba(12,14,92,0.5),0_16px_30px_-12px_rgba(43,47,240,0.8)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 sm:w-auto"
               >
-                {french ? "Voir Mon Portfolio" : "View My Portfolio"}
+                {h.primaryCta}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link
-                href="/devis"
-                className="glass-pill glass-3d inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full py-1.5 pl-1.5 pr-7 text-base font-bold text-[color:var(--foreground)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:w-auto sm:justify-start"
+                href="/realisations"
+                className="glass-pill glass-3d inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-7 text-base font-bold text-[color:var(--foreground)] transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:w-auto"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-[color:var(--foreground)]" aria-hidden="true">
-                  <Play className="ml-0.5 h-4 w-4 fill-current" />
-                </span>
-                {h.primaryCta}
+                {h.secondaryCta}
               </Link>
             </div>
 
-            <p className="mt-7 max-w-[34ch] text-pretty text-lg leading-snug text-[color:var(--body)] sm:text-xl lg:order-1 lg:mt-5">
-              {french
-                ? "Je crée des sites web modernes, rapides et évolutifs qui transforment vos idées en vrais résultats business."
-                : "I build modern, fast and scalable websites that turn ideas into real business results."}
-            </p>
+            <ul className="mt-9 grid w-full gap-4 sm:grid-cols-3 sm:gap-5" aria-label={h.valuesAria}>
+              {h.valueTitles.map((title, index) => {
+                const Icon = valueIcons[index] ?? ShieldCheck;
+                return (
+                  <li key={title} className="hero-value flex items-start gap-3 sm:flex-col sm:gap-2.5">
+                    <span className="glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[color:var(--accent)]" aria-hidden="true">
+                      <Icon className="h-5 w-5" strokeWidth={2.2} />
+                    </span>
+                    <span>
+                      <strong className="block text-[0.98rem] font-bold leading-tight text-[color:var(--foreground)]">{title}</strong>
+                      <span className="mt-1 block text-sm leading-snug text-[color:var(--muted)]">{h.valueTexts[index]}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
 
@@ -106,44 +111,6 @@ function HeroSection() {
   );
 }
 
-const techStack = [
-  {
-    name: "Next.js",
-    svg: (
-      <svg viewBox="0 0 36 36" role="img" aria-label="Next.js"><circle cx="18" cy="18" r="17" fill="#000" /><path d="M12.5 11v14h2.2V14.6L24 26.8l1.7-1.2L14.4 11z" fill="#fff" /><path d="M22 11h2.2v9.5L22 17.6z" fill="#fff" /></svg>
-    ),
-  },
-  {
-    name: "React",
-    svg: (
-      <svg viewBox="0 0 36 36" role="img" aria-label="React" fill="none" stroke="#38bdf8" strokeWidth="1.8"><ellipse cx="18" cy="18" rx="15" ry="6" /><ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(60 18 18)" /><ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(120 18 18)" /><circle cx="18" cy="18" r="2.6" fill="#38bdf8" stroke="none" /></svg>
-    ),
-  },
-  {
-    name: "Tailwind CSS",
-    svg: (
-      <svg viewBox="0 0 36 36" role="img" aria-label="Tailwind CSS" fill="#06b6d4"><path d="M18 9c-4.4 0-7.2 2.2-8.3 6.6 1.7-2.2 3.6-3 5.8-2.5 1.3.3 2.2 1.2 3.2 2.3 1.6 1.7 3.5 3.6 7.6 3.6 4.4 0 7.2-2.2 8.3-6.6-1.7 2.2-3.6 3-5.8 2.5-1.3-.3-2.2-1.2-3.2-2.3C24 10.9 22.1 9 18 9zM9.7 18.4c-4.4 0-7.2 2.2-8.3 6.6 1.7-2.2 3.6-3 5.8-2.5 1.3.3 2.2 1.2 3.2 2.3 1.6 1.7 3.5 3.6 7.6 3.6 4.4 0 7.2-2.2 8.3-6.6-1.7 2.2-3.6 3-5.8 2.5-1.3-.3-2.2-1.2-3.2-2.3-1.6-1.7-3.5-3.6-7.6-3.6z" /></svg>
-    ),
-  },
-  {
-    name: "Laravel",
-    svg: (
-      <svg viewBox="0 0 40 36" role="img" aria-label="Laravel" fill="none" stroke="#ef4444" strokeWidth="1.8" strokeLinejoin="round"><path d="M4 8.5 9.5 5.5 15 8.5v14l9.5 5.5" /><path d="M4 8.5v15l11 6.3 11-6.3v-6l-11 6.3" /><path d="M15 22.5 26 16.2l5.5 3.2v6L26 28.5M26 16.2V10l5.5-3.2L37 10" /><path d="M4 8.5l5.5 3.2L15 8.5M9.5 11.7v15" /><path d="M26 10l5.5 3.2V19" /></svg>
-    ),
-  },
-  {
-    name: "Node.js",
-    svg: (
-      <svg viewBox="0 0 36 36" role="img" aria-label="Node.js"><path d="M18 2.5 31.5 10.3v15.4L18 33.5 4.5 25.7V10.3z" fill="none" stroke="#22a352" strokeWidth="2" /><text x="18" y="23" textAnchor="middle" fontFamily="system-ui,sans-serif" fontSize="11" fontWeight="700" fill="#22a352">JS</text></svg>
-    ),
-  },
-  {
-    name: "MongoDB",
-    svg: (
-      <svg viewBox="0 0 36 36" role="img" aria-label="MongoDB"><path d="M18 2c3.5 4.6 8.2 9.5 8.2 16.3 0 6.3-4 9.8-7.2 11.3L18.6 34h-1.2l-.4-4.4c-3.2-1.5-7.2-5-7.2-11.3C9.8 11.5 14.5 6.6 18 2z" fill="#16a34a" /><path d="M18 6v26" stroke="#86efac" strokeWidth="1" /></svg>
-    ),
-  },
-];
 
 const statGradients = (
   <defs>
@@ -182,16 +149,17 @@ const statIcons = {
 };
 
 function StatsBar() {
-  const { language } = useLanguage();
+  const { language, content } = useLanguage();
   const french = language === "fr";
+  // Only facts the site can back: 13 projects are listed in src/data/projects.ts.
   const stats = [
-    { icon: statIcons.briefcase, value: "2+", label: french ? "Ans d'expérience" : "Years Experience" },
-    { icon: statIcons.check, value: "10+", label: french ? "Projets réalisés" : "Projects Completed" },
-    { icon: statIcons.bolt, value: "100%", label: french ? "Clients satisfaits" : "Client Satisfaction" },
+    { icon: statIcons.briefcase, value: "13", label: french ? "Sites livrés" : "Websites delivered" },
+    { icon: statIcons.check, value: "MA · FR", label: french ? "Maroc, France & international" : "Morocco, France & worldwide" },
+    { icon: statIcons.bolt, value: "1:1", label: french ? "Contact direct, sans intermédiaire" : "Direct contact, no middleman" },
   ];
 
   return (
-    <div className="glass glass-3d relative z-10 grid gap-4 rounded-[1.4rem] p-4 lg:-mt-10 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:pl-8">
+    <div className="glass glass-3d relative z-10 grid gap-4 rounded-[1.4rem] p-4 lg:-mt-6 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:pl-8">
       <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">{statGradients}</svg>
       <ul className="grid grid-cols-3 gap-2 sm:gap-4">
         {stats.map(({ icon, value, label }) => (
@@ -206,16 +174,15 @@ function StatsBar() {
           </li>
         ))}
       </ul>
-      <ul
-        className="glass-pill flex flex-wrap items-center justify-center gap-4 rounded-full px-5 py-2.5 sm:gap-6 sm:px-7"
-        aria-label={french ? "Technologies utilisées" : "Technologies I use"}
+      <a
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="glass-pill inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-semibold text-[color:var(--foreground)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
       >
-        {techStack.map((tech) => (
-          <li key={tech.name} title={tech.name} className="h-8 w-8 drop-shadow-[0_6px_6px_rgba(27,31,143,0.28)] transition duration-300 hover:-translate-y-1 hover:scale-110 sm:h-9 sm:w-9 [&_svg]:h-full [&_svg]:w-full">
-            {tech.svg}
-          </li>
-        ))}
-      </ul>
+        <MessageCircle className="h-5 w-5 text-emerald-600" aria-hidden="true" />
+        {content.hero.whatsappCta}
+      </a>
     </div>
   );
 }
@@ -231,84 +198,115 @@ const serviceIcons = {
 function WhatIDoSection() {
   const { language } = useLanguage();
   const french = language === "fr";
+  const problemLabel = french ? "Le problème" : "The problem";
+  const benefitLabel = french ? "Ce que vous gagnez" : "What you get";
   const cards = [
     {
       icon: serviceIcons.laptop,
       href: "/services/business-website-development",
-      title: french ? "Développement Web" : "Web Development",
-      text: french ? "Applications web modernes et performantes." : "Modern & performant web applications.",
-    },
-    {
-      icon: serviceIcons.card,
-      href: "/services/website-redesign",
-      title: french ? "Web Design" : "Web Design",
-      text: french ? "Des interfaces belles et faciles à utiliser." : "Stunning and user-friendly interfaces.",
-    },
-    {
-      icon: serviceIcons.cart,
-      href: "/services/maintenance-seo",
-      title: "SEO & Performance",
-      text: french ? "Soyez trouvé et grandissez plus vite." : "Get found and grow faster.",
+      title: french ? "Sites Web Professionnels" : "Professional Business Websites",
+      problem: french
+        ? "Votre entreprise est difficile à trouver ou paraît moins professionnelle en ligne qu'en réalité."
+        : "Your business is hard to find, or looks less professional online than it is in real life.",
+      benefit: french
+        ? "Un site qui renforce votre crédibilité et explique clairement votre valeur."
+        : "A website that builds credibility and clearly communicates your value.",
+      cta: french ? "Créer mon site professionnel" : "Get a business website",
     },
     {
       icon: serviceIcons.phone,
-      href: "/services/responsive-web-design",
-      title: french ? "Design Responsive" : "Responsive Design",
-      text: french ? "Une expérience parfaite sur tous les écrans." : "Perfect experience on all devices.",
+      href: "/services/landing-page",
+      title: french ? "Sites Qui Génèrent des Demandes" : "Lead Generation Websites",
+      problem: french
+        ? "Des visiteurs arrivent sur votre site, puis repartent sans vous contacter."
+        : "Visitors land on your site, look around, and leave without contacting you.",
+      benefit: french
+        ? "Des pages pensées pour encourager appels, demandes de devis et messages."
+        : "Pages designed to encourage calls, quote requests, and messages.",
+      cta: french ? "Recevoir plus de demandes" : "Get more inquiries",
+    },
+    {
+      icon: serviceIcons.cart,
+      href: "/services/ecommerce",
+      title: french ? "Solutions E-commerce" : "E-commerce Solutions",
+      problem: french
+        ? "Vendre par messages et par téléphone prend du temps et limite le nombre de clients servis."
+        : "Selling through messages and phone calls takes time and limits how many customers you can serve.",
+      benefit: french
+        ? "Une boutique en ligne où vos clients découvrent et commandent facilement."
+        : "An online store where customers browse your products and order easily.",
+      cta: french ? "Vendre en ligne" : "Start selling online",
+    },
+    {
+      icon: serviceIcons.card,
+      href: "/devis",
+      title: french ? "Solutions Sur Mesure & Automatisation" : "Custom Digital Solutions & Automation",
+      problem: french
+        ? "Votre équipe perd du temps sur des tâches répétitives et des demandes qui reviennent."
+        : "Your team loses hours on repetitive tasks and the same requests, again and again.",
+      benefit: french
+        ? "Des outils et intégrations pratiques qui simplifient votre quotidien."
+        : "Practical tools and integrations that simplify your daily workflow.",
+      cta: french ? "Parler d'un outil sur mesure" : "Discuss a custom tool",
     },
   ];
 
   return (
-    <section id="services" className="relative py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto grid w-full max-w-[88rem] gap-5 px-5 sm:grid-cols-2 sm:px-6 lg:px-10 xl:grid-cols-[minmax(0,0.9fr)_repeat(4,minmax(0,1fr))]">
-        <div className="mb-3 sm:col-span-2 xl:col-span-1 xl:mb-0 xl:self-center">
-          <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-[color:var(--foreground)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" aria-hidden="true" />
-            {french ? "Mes Services" : "My Services"}
-          </span>
-          <h2 className="mt-3 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-[color:var(--foreground)] sm:text-5xl">
-            {french ? (
-              <>Ce que je <span className="text-accent">fais ?</span></>
-            ) : (
-              <>What I <span className="text-accent">Do?</span></>
-            )}
-          </h2>
-          <p className="mt-3 max-w-[26ch] text-lg leading-snug text-[color:var(--body)]">
-            {french
-              ? "De l'idée à la mise en ligne, je propose des solutions modernes pour vos besoins web."
-              : "From concept to deployment, I offer modern solutions for your web needs."}
-          </p>
+    <section id="services" className="relative py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-6 lg:px-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-[color:var(--foreground)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" aria-hidden="true" />
+              {french ? "Comment je peux vous aider" : "How I Can Help"}
+            </span>
+            <h2 className="mt-3 text-balance text-[2.2rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-[color:var(--foreground)] sm:text-5xl">
+              {french ? (
+                <>Des solutions pour les <span className="text-accent">vrais besoins</span> de votre entreprise</>
+              ) : (
+                <>Solutions for <span className="text-accent">real business needs</span></>
+              )}
+            </h2>
+            <p className="mt-4 max-w-[58ch] text-lg leading-snug text-[color:var(--body)]">
+              {french
+                ? "Création de site web, génération de demandes, e-commerce ou outils sur mesure : chaque projet part d'un besoin concret de votre activité, pas d'une technologie."
+                : "Every project starts with a business problem, not a technology. Here is how I help businesses like yours."}
+            </p>
+          </div>
           <Link
             href="/services"
-            className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-[color:var(--foreground)] px-6 text-[0.95rem] font-semibold text-[color:var(--foreground)] transition hover:-translate-y-0.5 hover:bg-[color:var(--pill)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2.5 self-start rounded-full border-[1.5px] border-[color:var(--foreground)] px-6 text-[0.95rem] font-semibold text-[color:var(--foreground)] transition hover:-translate-y-0.5 hover:bg-[color:var(--pill)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 lg:self-end"
           >
             {french ? "Voir tous les services" : "Explore All Services"}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {cards.map((card, index) => (
-          <Reveal key={card.href} delay={index * 0.05} className="h-full">
-            <Tilt3D max={14}>
-            <Link
-              href={card.href}
-              className="service-card glass glass-3d group relative flex h-full flex-col rounded-3xl p-5 pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              <span className="service-ill" data-depth style={{ ["--d" as string]: 46 }}>
-                <Image src={card.icon.src} alt="" width={card.icon.width} height={card.icon.height} sizes="160px" className="service-icon-img" />
-              </span>
-              <h3 className="mt-3 text-lg font-bold tracking-[-0.01em] text-[color:var(--foreground)]">{card.title}</h3>
-              <p className="mt-1 max-w-[20ch] pr-10 text-[0.95rem] leading-snug text-[color:var(--muted)]">{card.text}</p>
-              <span
-                className="glass-pill absolute bottom-4 right-4 grid h-11 w-11 place-items-center rounded-full text-[color:var(--accent)] shadow-[0_8px_16px_-8px_rgba(43,47,240,0.5)] transition group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                <ArrowRight className="h-5 w-5" />
-              </span>
-            </Link>
-            </Tilt3D>
-          </Reveal>
-        ))}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {cards.map((card, index) => (
+            <Reveal key={card.title} delay={index * 0.05} className="h-full">
+              <Tilt3D max={10}>
+                <Link
+                  href={card.href}
+                  className="service-card glass glass-3d group relative flex h-full flex-col rounded-3xl p-5 pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <span className="service-ill" data-depth style={{ ["--d" as string]: 46 }}>
+                    <Image src={card.icon.src} alt="" width={card.icon.width} height={card.icon.height} sizes="160px" className="service-icon-img" />
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] text-[color:var(--foreground)]">{card.title}</h3>
+                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--muted)]">{problemLabel}</p>
+                  <p className="mt-1 text-[0.95rem] leading-snug text-[color:var(--body)]">{card.problem}</p>
+                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--accent)]">{benefitLabel}</p>
+                  <p className="mt-1 text-[0.95rem] font-medium leading-snug text-[color:var(--foreground)]">{card.benefit}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.95rem] font-bold text-[color:var(--accent)]">
+                    {card.cta}
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              </Tilt3D>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

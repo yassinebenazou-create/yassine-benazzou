@@ -83,34 +83,45 @@ export const workProcessSteps: ProcessStep[] = [
   {
     step: "01",
     title: {
-      en: "Scope & Strategy",
-      fr: "Cadrage & Stratégie",
+      en: "Discovery & Strategy",
+      fr: "Découverte & Stratégie",
     },
     description: {
-      en: "One focused call to align on your customers, page structure, and commercial goals.",
-      fr: "Un échange ciblé pour définir vos clients, l'architecture du site et vos objectifs.",
+      en: "We talk about your business, your customers, and your goals, so the website is built to solve the right problem.",
+      fr: "Nous parlons de votre activité, de vos clients et de vos objectifs, pour que le site réponde au bon besoin.",
     },
   },
   {
     step: "02",
     title: {
-      en: "Design & Build",
-      fr: "Design & Développement",
+      en: "Planning & Design",
+      fr: "Structure & Design",
     },
     description: {
-      en: "I craft your bespoke UI and build fast, responsive pages with live staging previews.",
-      fr: "Création de l'interface sur mesure et développement responsive avec aperçus en direct.",
+      en: "I plan the pages and content, then design how your business looks and feels online. You review it before anything is built.",
+      fr: "Je prépare la structure des pages et des contenus, puis le design de votre présence en ligne. Vous validez avant le développement.",
     },
   },
   {
     step: "03",
     title: {
-      en: "Launch & Care",
-      fr: "Lancement & Suivi",
+      en: "Development",
+      fr: "Développement",
     },
     description: {
-      en: "Cross-device QA, domain deployment, SEO checks, and clean handover ready for leads.",
-      fr: "Tests multi-écrans, mise en ligne, vérifications SEO et accompagnement post-lancement.",
+      en: "I build the website so it is fast, works on every screen, and is easy for your visitors to use. You follow progress on a preview link.",
+      fr: "Je développe le site pour qu'il soit rapide, lisible sur tous les écrans et simple à utiliser. Vous suivez l'avancement sur un lien de prévisualisation.",
+    },
+  },
+  {
+    step: "04",
+    title: {
+      en: "Launch & Optimization",
+      fr: "Lancement & Optimisation",
+    },
+    description: {
+      en: "We put the site online, test everything, check the SEO basics, and keep improving the experience after launch.",
+      fr: "Mise en ligne, tests complets et vérification des bases SEO, puis amélioration de l'expérience après le lancement.",
     },
   },
 ];
