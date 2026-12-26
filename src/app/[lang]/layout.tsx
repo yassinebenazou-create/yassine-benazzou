@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
 import { LanguageProvider } from "@/components/language-provider";
@@ -12,32 +12,33 @@ import { locales, openGraphLocales, type Locale } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
 import "../globals.css";
 
-const bricolageDisplay = Bricolage_Grotesque({
+// Fonts are self-hosted (latin, variable weights) so builds never depend on Google Fonts.
+const bricolageDisplay = localFont({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  src: "../fonts/bricolage-grotesque-latin.woff2",
+  weight: "600 800",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const plusJakartaSans = localFont({
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: "../fonts/plus-jakarta-sans-latin.woff2",
+  weight: "400 700",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
   variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: "../fonts/jetbrains-mono-latin.woff2",
+  weight: "400 600",
   display: "swap",
   preload: false,
 });
 
-const caveatScript = Caveat({
+const caveatScript = localFont({
   variable: "--font-script",
-  subsets: ["latin"],
-  weight: ["600"],
+  src: "../fonts/caveat-latin.woff2",
+  weight: "600",
   display: "swap",
   preload: false,
 });
