@@ -16,6 +16,7 @@ const regionalLinks = [
   { label: "El Jadida", href: "/creation-site-web-el-jadida" },
   { label: "Casablanca", href: "/creation-site-web-casablanca" },
   { label: "Agadir", href: "/creation-site-web-agadir" },
+  { label: "Marrakech", href: "/creation-site-web-marrakech" },
 ];
 
 export type LocalFaqItem = {
