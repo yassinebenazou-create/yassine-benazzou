@@ -220,83 +220,12 @@ function StatsBar() {
   );
 }
 
-const serviceGradients = (
-  <defs>
-    <linearGradient id="svcG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8a94ff" /><stop offset="1" stopColor="#2328d9" /></linearGradient>
-    <linearGradient id="svcG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#a7aeff" /></linearGradient>
-    <linearGradient id="svcG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#141760" /><stop offset=".6" stopColor="#2a32c8" /><stop offset="1" stopColor="#5a66ff" /></linearGradient>
-    <radialGradient id="svcG4" cx=".32" cy=".25" r=".85"><stop offset="0" stopColor="#c3c8ff" /><stop offset=".45" stopColor="#4a55f7" /><stop offset="1" stopColor="#1a1fb8" /></radialGradient>
-    <linearGradient id="svcEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1a1fb8" /><stop offset="1" stopColor="#5a63ff" /></linearGradient>
-    <linearGradient id="svcShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".7" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /></linearGradient>
-    <linearGradient id="svcFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd36b" /><stop offset=".5" stopColor="#ff7a3d" /><stop offset="1" stopColor="#ff7a3d" stopOpacity="0" /></linearGradient>
-    <radialGradient id="svcPuff" cx=".4" cy=".3" r=".8"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#dfe2ff" /></radialGradient>
-    <radialGradient id="svcShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#1b1f8f" stopOpacity=".35" /><stop offset="1" stopColor="#1b1f8f" stopOpacity="0" /></radialGradient>
-  </defs>
-);
-
-const serviceIllustrations = {
-  laptop: (
-    <svg viewBox="0 0 160 124" aria-hidden="true">
-      <ellipse cx="82" cy="110" rx="70" ry="11" fill="url(#svcShadow)" />
-      {/* screen back + bezel thickness */}
-      <path d="M46 12 130 4l-2 70-82 10z" fill="url(#svcEdge)" />
-      <path d="M48 14 128 6l-2 66-80 10z" fill="url(#svcG1)" />
-      <path d="M54 20l68-7-1.6 54-68 8.4z" fill="url(#svcG3)" />
-      <path d="M58 22l26-2.6-18 52-9 1.2z" fill="url(#svcShine)" opacity=".5" />
-      <path d="M64 34h34M64 42h46M64 50h26" stroke="#9aa3ff" strokeWidth="3" strokeLinecap="round" opacity=".55" transform="skewY(-5) translate(0 6)" />
-      {/* base with thickness */}
-      <path d="M12 90l34-8 82-10 24 11-98 21z" fill="url(#svcG2)" />
-      <path d="M54 104l98-21v5l-98 21z" fill="#5a63ff" />
-      <path d="M12 90v4l42 15v-5z" fill="#8f98ff" />
-      <path d="M46 88l70-9 12 5-70 10z" fill="#c7ccff" opacity=".8" />
-      <path d="M70 96l22-3 6 3-22 3z" fill="#a7aeff" />
-    </svg>
-  ),
-  phone: (
-    <svg viewBox="0 0 124 124" aria-hidden="true">
-      <ellipse cx="62" cy="112" rx="46" ry="9" fill="url(#svcShadow)" />
-      <circle cx="30" cy="94" r="15" fill="url(#svcPuff)" />
-      <circle cx="94" cy="92" r="17" fill="url(#svcPuff)" />
-      <circle cx="62" cy="100" r="12" fill="url(#svcPuff)" />
-      <g transform="rotate(12 62 54)">
-        <rect x="44" y="7" width="44" height="96" rx="10" fill="url(#svcEdge)" />
-        <rect x="41" y="5" width="44" height="96" rx="10" fill="url(#svcG1)" />
-        <rect x="45" y="10" width="36" height="86" rx="7" fill="url(#svcG3)" />
-        <path d="M47 14h14l-12 78h-2z" fill="url(#svcShine)" opacity=".45" />
-        <rect x="56" y="12" width="14" height="3.5" rx="1.75" fill="#0c0e36" />
-        <rect x="50" y="62" width="26" height="6" rx="3" fill="#7b86ff" opacity=".7" />
-        <rect x="50" y="72" width="18" height="6" rx="3" fill="#7b86ff" opacity=".45" />
-      </g>
-    </svg>
-  ),
-  rocket: (
-    <svg viewBox="0 0 124 124" aria-hidden="true">
-      <ellipse cx="60" cy="112" rx="44" ry="8" fill="url(#svcShadow)" />
-      <ellipse cx="48" cy="104" rx="34" ry="11" fill="url(#svcPuff)" />
-      <ellipse cx="78" cy="100" rx="26" ry="10" fill="url(#svcPuff)" />
-      <g transform="rotate(35 62 55)">
-        <path d="M54 80h16l-8 26z" fill="url(#svcFlame)" />
-        <path d="M62 6c15 12 19 34 14 62H48C43 40 47 18 62 6z" fill="url(#svcG2)" />
-        <path d="M62 6c6 6 10 14 12 24 3 14 2 26 2 38h-8c1-22-1-44-6-62z" fill="#8f98ff" opacity=".55" />
-        <path d="M62 6c8 7 13 18 14 32H48c1-14 6-25 14-32z" fill="url(#svcG1)" />
-        <circle cx="62" cy="46" r="8" fill="url(#svcG3)" stroke="#fff" strokeWidth="2.4" />
-        <circle cx="59.5" cy="43.5" r="2.4" fill="#fff" opacity=".8" />
-        <path d="M48 52 34 72l16-3zM76 52l14 20-16-3z" fill="url(#svcG1)" />
-        <path d="M51 66h22l-4 12H55z" fill="#3b44f5" />
-        <path d="M52 14c2-3 5-6 8-7-3 8-5 18-6 30h-5c0-9 1-17 3-23z" fill="#fff" opacity=".6" />
-      </g>
-    </svg>
-  ),
-  cloud: (
-    <svg viewBox="0 0 150 124" aria-hidden="true">
-      <ellipse cx="76" cy="112" rx="60" ry="9" fill="url(#svcShadow)" />
-      <path d="M38 100c-17 0-28-12-28-26s11-25 26-25c2-21 19-36 40-36 18 0 33 11 38 28 17 0 30 13 30 30s-13 29-30 29z" fill="#1d22c9" transform="translate(0 6)" opacity=".55" />
-      <path d="M38 100c-17 0-28-12-28-26s11-25 26-25c2-21 19-36 40-36 18 0 33 11 38 28 17 0 30 13 30 30s-13 29-30 29z" fill="url(#svcG4)" />
-      <path d="M40 52c4-17 17-28 34-29" stroke="#fff" strokeOpacity=".75" strokeWidth="5" fill="none" strokeLinecap="round" />
-      <ellipse cx="56" cy="44" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-25 56 44)" />
-      <path d="M118 66c8 2 14 9 14 18" stroke="#fff" strokeOpacity=".4" strokeWidth="3" fill="none" strokeLinecap="round" />
-    </svg>
-  ),
+// 3D service icons (transparent WebP), one per card.
+const serviceIcons = {
+  laptop: { src: "/services/laptop-3d.webp", width: 363, height: 264 },
+  card: { src: "/services/card-3d.webp", width: 333, height: 270 },
+  cart: { src: "/services/cart-3d.webp", width: 321, height: 309 },
+  phone: { src: "/services/phone-3d.webp", width: 334, height: 310 },
 };
 
 function WhatIDoSection() {
@@ -304,25 +233,25 @@ function WhatIDoSection() {
   const french = language === "fr";
   const cards = [
     {
-      ill: serviceIllustrations.laptop,
+      icon: serviceIcons.laptop,
       href: "/services/business-website-development",
       title: french ? "Développement Web" : "Web Development",
       text: french ? "Applications web modernes et performantes." : "Modern & performant web applications.",
     },
     {
-      ill: serviceIllustrations.phone,
+      icon: serviceIcons.card,
       href: "/services/website-redesign",
       title: french ? "Web Design" : "Web Design",
       text: french ? "Des interfaces belles et faciles à utiliser." : "Stunning and user-friendly interfaces.",
     },
     {
-      ill: serviceIllustrations.rocket,
+      icon: serviceIcons.cart,
       href: "/services/maintenance-seo",
       title: "SEO & Performance",
       text: french ? "Soyez trouvé et grandissez plus vite." : "Get found and grow faster.",
     },
     {
-      ill: serviceIllustrations.cloud,
+      icon: serviceIcons.phone,
       href: "/services/responsive-web-design",
       title: french ? "Design Responsive" : "Responsive Design",
       text: french ? "Une expérience parfaite sur tous les écrans." : "Perfect experience on all devices.",
@@ -331,8 +260,6 @@ function WhatIDoSection() {
 
   return (
     <section id="services" className="relative py-14 sm:py-16 lg:py-20">
-      {/* Shared gradients for the four illustrations. */}
-      <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">{serviceGradients}</svg>
       <div className="mx-auto grid w-full max-w-[88rem] gap-5 px-5 sm:grid-cols-2 sm:px-6 lg:px-10 xl:grid-cols-[minmax(0,0.9fr)_repeat(4,minmax(0,1fr))]">
         <div className="mb-3 sm:col-span-2 xl:col-span-1 xl:mb-0 xl:self-center">
           <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-[color:var(--foreground)]">
@@ -367,7 +294,9 @@ function WhatIDoSection() {
               href={card.href}
               className="service-card glass glass-3d group relative flex h-full flex-col rounded-3xl p-5 pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              <span className="service-ill" data-depth style={{ ["--d" as string]: 46 }}>{card.ill}</span>
+              <span className="service-ill" data-depth style={{ ["--d" as string]: 46 }}>
+                <Image src={card.icon.src} alt="" width={card.icon.width} height={card.icon.height} sizes="160px" className="service-icon-img" />
+              </span>
               <h3 className="mt-3 text-lg font-bold tracking-[-0.01em] text-[color:var(--foreground)]">{card.title}</h3>
               <p className="mt-1 max-w-[20ch] pr-10 text-[0.95rem] leading-snug text-[color:var(--muted)]">{card.text}</p>
               <span

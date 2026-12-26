@@ -168,9 +168,9 @@ html[data-theme="dark"] .hero-portrait-img { filter:brightness(.96); }
 .stat-divider + .stat-divider { border-left:2px solid var(--line); }
 
 /* service cards with 3D illustrations */
-.service-ill { height:8.2rem; display:grid; place-items:center; }
-.service-ill svg { height:7.4rem; width:auto; filter:drop-shadow(0 16px 14px rgba(43,47,240,.3)); transition:transform 400ms var(--motion-ease); }
-.service-card:hover .service-ill svg { transform:translateY(-6px) rotate(-3deg); }
+.service-ill { height:8.6rem; display:grid; place-items:center; }
+.service-icon-img { width:auto; height:auto; max-width:86%; max-height:8rem; object-fit:contain; filter:drop-shadow(0 16px 16px rgba(43,47,240,.25)); transition:transform 400ms var(--motion-ease); }
+.service-card:hover .service-icon-img { transform:translateY(-6px) rotate(-2deg); }
 
 /* right-side scroll indicator */
 .scroll-mouse { width:22px; height:34px; border:2px solid var(--foreground); border-radius:12px; position:relative; }
