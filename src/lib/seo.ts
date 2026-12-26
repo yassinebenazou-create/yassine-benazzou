@@ -119,6 +119,14 @@ export function organizationJsonLd() {
         url: siteConfig.url,
         image: absoluteUrl("/profile/yassine-benazzou.webp"),
         mainEntityOfPage: siteConfig.url,
+        knowsAbout: [
+          "Website design",
+          "Website development",
+          "E-commerce websites",
+          "Technical SEO",
+          "Next.js",
+          "React",
+        ],
         email: siteConfig.isEmailPlaceholder ? undefined : siteConfig.email,
         telephone: siteConfig.phone,
         address: {
@@ -245,6 +253,7 @@ export function articleJsonLd({
   datePublished,
   dateModified,
   inLanguage = "fr",
+  image,
 }: {
   headline: string;
   description: string;
@@ -252,6 +261,7 @@ export function articleJsonLd({
   datePublished: string;
   dateModified: string;
   inLanguage?: string;
+  image?: string;
 }) {
   const url = absoluteUrl(path);
   return {
@@ -261,7 +271,7 @@ export function articleJsonLd({
     description,
     url,
     mainEntityOfPage: url,
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl(image && !image.endsWith(".svg") ? image : "/opengraph-image"),
     datePublished,
     dateModified,
     inLanguage,
@@ -310,5 +320,85 @@ export function caseStudyJsonLd({
       "@id": `${siteConfig.url}/#person`,
     },
     ...(liveUrl ? { sameAs: liveUrl } : {}),
+  };
+}
+
+type PageListItem = { name: string; path: string };
+
+/** Schema for listing pages (services, projects, blog): a CollectionPage with its items. */
+export function collectionPageJsonLd({
+  name,
+  description,
+  path,
+  lang,
+  items,
+  type = "CollectionPage",
+}: {
+  name: string;
+  description: string;
+  path: string;
+  lang: Locale;
+  items: PageListItem[];
+  type?: "CollectionPage" | "Blog";
+}) {
+  const url = absoluteUrl(localizedPath(path, lang));
+  const list = {
+    "@type": "ItemList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(localizedPath(item.path, lang)),
+    })),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#page`,
+    name,
+    description,
+    url,
+    inLanguage: lang,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    about: { "@id": `${siteConfig.url}/#service` },
+    ...(type === "Blog"
+      ? {
+          publisher: { "@id": `${siteConfig.url}/#person` },
+          blogPost: items.map((item) => ({
+            "@type": "BlogPosting",
+            headline: item.name,
+            url: absoluteUrl(localizedPath(item.path, lang)),
+          })),
+        }
+      : { mainEntity: list }),
+  };
+}
+
+/** Schema for a single page whose type says what it is: ContactPage, AboutPage… */
+export function webPageJsonLd({
+  type,
+  name,
+  description,
+  path,
+  lang,
+}: {
+  type: "ContactPage" | "AboutPage" | "WebPage";
+  name: string;
+  description: string;
+  path: string;
+  lang: Locale;
+}) {
+  const url = absoluteUrl(localizedPath(path, lang));
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#page`,
+    name,
+    description,
+    url,
+    inLanguage: lang,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    about: { "@id": `${siteConfig.url}/#person` },
+    mainEntity: { "@id": `${siteConfig.url}/#person` },
   };
 }

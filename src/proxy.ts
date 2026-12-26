@@ -16,6 +16,14 @@ function isRootRoute(pathname: string) {
   );
 }
 
+// Preview and deployment URLs (*.vercel.app) must never compete with yassinebenazzou.com in search.
+function withHostRobots(response: NextResponse, hostname: string) {
+  if (hostname.endsWith(".vercel.app")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
+}
+
 export function proxy(request: NextRequest) {
   const hostname = request.nextUrl.hostname.toLowerCase();
   const isLegacyDomain = hostname === "yassine-benazzou.vercel.app";
@@ -44,7 +52,7 @@ export function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   if (isRootRoute(pathname)) {
-    return NextResponse.next();
+    return withHostRobots(NextResponse.next(), hostname);
   }
 
   const { locale, path } = splitLocale(pathname);
@@ -63,14 +71,14 @@ export function proxy(request: NextRequest) {
       destination.pathname = path;
       return NextResponse.redirect(destination, 301);
     }
-    return NextResponse.next();
+    return withHostRobots(NextResponse.next(), hostname);
   }
 
   // Unprefixed URL: render the English page, or the French page for French-only content.
   const destination = request.nextUrl.clone();
   const internalLocale = isFrenchOnlyPath(path) ? "fr" : "en";
   destination.pathname = path === "/" ? `/${internalLocale}` : `/${internalLocale}${path}`;
-  return NextResponse.rewrite(destination);
+  return withHostRobots(NextResponse.rewrite(destination), hostname);
 }
 
 export const config = {

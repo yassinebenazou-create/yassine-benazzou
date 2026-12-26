@@ -1,7 +1,8 @@
 import { JsonLd } from "@/components/json-ld";
 import { ServicesArchiveView } from "@/components/sections/services-views";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { services } from "@/data/services";
+import { breadcrumbJsonLd, collectionPageJsonLd, createMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   const lang = await getLocale();
@@ -49,6 +50,21 @@ export default async function ServicesPage() {
           ],
           lang,
         )}
+      />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: lang === "fr" ? "Services de création de site web" : "Website services",
+          description:
+            lang === "fr"
+              ? "Création de site vitrine, boutique e-commerce, landing page, refonte, design responsive, maintenance et SEO."
+              : "Business websites, e-commerce stores, landing pages, redesigns, responsive design, maintenance, and SEO.",
+          path: "/services",
+          lang,
+          items: services.map((service) => ({
+            name: service.title[lang],
+            path: `/services/${service.slug}`,
+          })),
+        })}
       />
       <ServicesArchiveView />
     </>

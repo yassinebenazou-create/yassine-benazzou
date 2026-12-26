@@ -11,7 +11,7 @@ export async function generateMetadata() {
         title: "Méthode de Projet Web",
         absoluteTitle: "Méthode de Conception & Développement Web | Yassine Benazzou",
         description:
-          "Découvrez les étapes d'un projet web : cadrage, design, développement, optimisation et mise en ligne.",
+          "Les étapes d'un projet de site web avec un développeur freelance : cadrage de vos objectifs, design, développement, optimisation SEO et mise en ligne.",
         path: "/process",
       })
     : createMetadata({
@@ -19,7 +19,7 @@ export async function generateMetadata() {
         title: "Our Web Project Process",
         absoluteTitle: "Web Design & Development Process | Yassine Benazzou",
         description:
-          "See how a web project moves from discovery and design through development, optimization, and launch.",
+          "How a website project runs with a freelance developer: discovery of your goals, design, development, SEO and speed optimization, then launch and support.",
         path: "/process",
       });
 }

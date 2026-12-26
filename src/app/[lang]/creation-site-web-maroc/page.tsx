@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   lang: "fr",
   title: "Création site web Maroc",
-  absoluteTitle: "Création Site Web Maroc | Développeur Web Freelance",
+  absoluteTitle: "Création Site Web Maroc : Devis & Tarifs | Yassine Benazzou",
   description:
     "Création site web pour entreprise au Maroc avec un développeur web freelance : vitrine Next.js, e-commerce et devis création site web Maroc sur mesure.",
   path: "/creation-site-web-maroc",
@@ -57,8 +57,8 @@ export default async function Page() {
         { name: "Eleva Design", slug: "eleva-design", industry: "Architecture Intérieure" },
       ]}
       relatedGuide={{
-        title: "Comparatif : Freelance ou Agence Web Maroc",
-        href: "/blog/freelance-ou-agence-web-maroc",
+        title: "Combien coûte un site web au Maroc ? Prix et critères",
+        href: "/blog/combien-coute-creation-site-web-maroc",
       }}
       faqs={[
         {

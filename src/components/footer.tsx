@@ -10,6 +10,20 @@ import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
 import { services } from "@/data/services";
 import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 
+// Landing pages and guides written in French only; linked from every page so search engines find them.
+const websiteCreationLinks = [
+  { href: "/creation-site-web-maroc", fr: "Création site web Maroc", en: "Websites in Morocco" },
+  { href: "/creation-site-web-france", fr: "Création site web France", en: "Websites in France" },
+  { href: "/creation-site-web-casablanca", fr: "Site internet Casablanca", en: "Casablanca" },
+  { href: "/creation-site-web-agadir", fr: "Site web Agadir", en: "Agadir" },
+  { href: "/creation-site-web-el-jadida", fr: "Site web El Jadida", en: "El Jadida" },
+  {
+    href: "/blog/combien-coute-creation-site-web-maroc",
+    fr: "Prix d'un site web au Maroc",
+    en: "Website prices in Morocco (FR)",
+  },
+] as const;
+
 export function Footer() {
   const { language, content } = useLanguage();
   const isFrench = language === "fr";
@@ -46,7 +60,7 @@ export function Footer() {
   return (
     <footer className="site-footer relative border-t-4 border-[#173652] bg-[#2b2ff0] text-white">
       <Container className="py-14 sm:py-16 lg:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.8fr_1.2fr_0.8fr] lg:gap-12">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.1fr_1.1fr_0.7fr] lg:gap-10">
           <div>
             <Link
               href="/"
@@ -85,6 +99,16 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link className="footer-link" href="/tarifs">
+                  {isFrench ? "Tarifs" : "Pricing"}
+                </Link>
+              </li>
+              <li>
+                <Link className="footer-link" href="/contact">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -97,6 +121,25 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link className="footer-link" href={`/services/${service.slug}`}>
                     {service.title[language]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={isFrench ? "Création de site web" : "Website creation"}>
+            <h2 className="mb-5 text-xl font-bold">
+              {isFrench ? "Création site web" : "Website creation"}
+            </h2>
+            <ul className="space-y-2.5 text-base sm:text-lg">
+              {websiteCreationLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    className="footer-link"
+                    href={link.href}
+                    hrefLang={isFrench ? undefined : "fr"}
+                  >
+                    {isFrench ? link.fr : link.en}
                   </Link>
                 </li>
               ))}

@@ -1,7 +1,8 @@
 import { JsonLd } from "@/components/json-ld";
 import { BlogArchiveView } from "@/components/sections/blog-archive-view";
 import { requireFrench } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { blogArticles } from "@/data/articles";
+import { breadcrumbJsonLd, collectionPageJsonLd, createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   lang: "fr",
@@ -33,6 +34,20 @@ export default async function BlogPage() {
           ],
           "fr",
         )}
+      />
+      <JsonLd
+        data={collectionPageJsonLd({
+          type: "Blog",
+          name: "Blog de Yassine Benazzou : guides création de site web",
+          description:
+            "Guides pratiques pour PME au Maroc et en France : prix d'un site web, site vitrine ou e-commerce, freelance ou agence, SEO.",
+          path: "/blog",
+          lang: "fr",
+          items: blogArticles.map((article) => ({
+            name: article.title,
+            path: `/blog/${article.slug}`,
+          })),
+        })}
       />
       <BlogArchiveView />
     </>

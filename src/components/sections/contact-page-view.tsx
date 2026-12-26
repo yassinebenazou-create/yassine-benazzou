@@ -30,7 +30,7 @@ export function ContactPageView() {
             {french ? "Parlons de votre projet" : "Let’s talk about your project"}
           </p>
           <h1 className="max-w-xl text-5xl font-bold leading-[1.05] tracking-tight text-[#173652] sm:text-6xl lg:text-7xl">
-            {french ? "Entrons en" : "Let’s get in"}<br />
+            {french ? "Entrons en" : "Let’s get in"}{" "}<br />
             <span className="text-[#2b2ff0]">{french ? "contact" : "touch"}</span>
           </h1>
           <p className="mt-7 max-w-lg text-lg leading-8 text-[#294764] sm:text-xl">

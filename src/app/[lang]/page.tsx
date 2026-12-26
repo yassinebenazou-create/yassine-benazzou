@@ -22,10 +22,10 @@ export async function generateMetadata() {
   if (lang === "fr") {
     return createMetadata({
       lang,
-      title: "Création de Site Web Professionnel pour Entreprises",
-      absoluteTitle: "Création de Site Web Professionnel pour Entreprises | Yassine Benazzou",
+      title: "Création de Site Web Professionnel",
+      absoluteTitle: "Création de Site Web Professionnel | Yassine Benazzou",
       description:
-        "Création de site web professionnel au Maroc, en France et à l'international : sites vitrines, sites qui génèrent des demandes, boutiques e-commerce et solutions digitales sur mesure pour PME et entrepreneurs.",
+        "Création de site web professionnel au Maroc et en France : sites vitrines qui génèrent des demandes, boutiques e-commerce et outils sur mesure pour PME.",
       path: "/",
       keywords,
     });
@@ -36,7 +36,7 @@ export async function generateMetadata() {
     title: "Business Websites & Digital Solutions",
     absoluteTitle: "Business Websites & Digital Solutions | Yassine Benazzou",
     description:
-      "I help businesses in Morocco, France, and worldwide build trust online and turn visitors into customers, with strategic website design, e-commerce, and custom digital solutions.",
+      "Business websites, e-commerce stores, and custom digital tools that help companies in Morocco, France, and worldwide earn trust and turn visitors into clients.",
     path: "/",
     keywords,
   });

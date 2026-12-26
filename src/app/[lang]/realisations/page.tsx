@@ -1,7 +1,8 @@
 import { JsonLd } from "@/components/json-ld";
 import { ProjectsArchiveView } from "@/components/sections/projects-views";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { projects } from "@/data/projects";
+import { breadcrumbJsonLd, collectionPageJsonLd, createMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   const lang = await getLocale();
@@ -10,7 +11,7 @@ export async function generateMetadata() {
         lang,
         title: "Réalisations & Portfolio Web Design Maroc",
         description:
-          "Sites web réalisés par un web designer freelance au Maroc : Montblanc Dental Center, Nutritionniste Agadir, Lux Time Cars, Zayna Pure, Temghid, Gosto Store, Customcar, AtlasQuad et Eleva Design.",
+          "Sites web réalisés au Maroc par un web designer freelance : santé, location de voitures, boutiques e-commerce, tourisme et architecture.",
         path: "/realisations",
         keywords: [
           "Web designer Maroc",
@@ -22,7 +23,7 @@ export async function generateMetadata() {
         lang,
         title: "Web Design Projects & Portfolio Morocco",
         description:
-          "Selected websites built by a freelance web designer in Morocco: Montblanc Dental Center, Nutritionniste Agadir, Lux Time Cars, Zayna Pure, Temghid, Gosto Store, Customcar, AtlasQuad, and Eleva Design.",
+          "Websites built by a freelance web designer in Morocco for a dental clinic, a nutritionist, a car rental company, e-commerce brands, tourism, and architecture.",
         path: "/realisations",
         keywords: [
           "Web Designer Morocco",
@@ -44,6 +45,21 @@ export default async function RealisationsPage() {
           ],
           lang,
         )}
+      />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: lang === "fr" ? "Réalisations web" : "Website projects",
+          description:
+            lang === "fr"
+              ? "Sites web et concepts réalisés par Yassine Benazzou, développeur web freelance au Maroc."
+              : "Websites and concepts built by Yassine Benazzou, freelance web developer in Morocco.",
+          path: "/realisations",
+          lang,
+          items: projects.map((project) => ({
+            name: project.name,
+            path: `/realisations/${project.slug}`,
+          })),
+        })}
       />
       <ProjectsArchiveView />
     </>

@@ -5,7 +5,7 @@ import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero, SectionHeader } from "@/components/ui";
 import { verifiedTechnologies, whyWorkWithMeItems, workProcessSteps } from "@/data/content";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, createMetadata, webPageJsonLd } from "@/lib/seo";
 
 const copy = {
   en: {
@@ -51,9 +51,9 @@ export async function generateMetadata() {
   return lang === "fr"
     ? createMetadata({
         lang,
-        title: "Développeur Next.js & Full-Stack Freelance",
+        title: "Développeur Next.js Freelance au Maroc",
         description:
-          "Yassine Benazzou — développeur Next.js freelance et web designer full-stack au Maroc, créateur de sites rapides et responsives pour les entreprises en croissance.",
+          "Yassine Benazzou, développeur Next.js freelance et web designer au Maroc, crée des sites rapides et responsives pour les entreprises en croissance.",
         path: "/a-propos",
         keywords: [
           "Développeur Full Stack freelance",
@@ -91,6 +91,15 @@ export default async function AboutPage() {
           ],
           lang,
         )}
+      />
+      <JsonLd
+        data={webPageJsonLd({
+          type: "AboutPage",
+          name: c.title,
+          description: c.text,
+          path: "/a-propos",
+          lang,
+        })}
       />
       <PageHero
         eyebrow={c.eyebrow}
