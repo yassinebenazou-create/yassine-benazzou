@@ -1,3 +1,4 @@
+import { dentalPrices } from "@/data/article-cabinet-dentaire";
 import { accountantPrices } from "@/data/article-expert-comptable";
 import { priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
@@ -188,6 +189,7 @@ export const quickAnswers: Record<string, string> = {
   "creation-site-web-hotel":
     "Un bon site d'hôtel ou de riad montre les chambres en belles photos, s'ouvre vite sur mobile, existe en français et en anglais, et garde un bouton de réservation toujours visible. Il complète Booking et les autres plateformes en apportant des réservations directes.",
   "creation-site-web-expert-comptable": `Un site internet pour expert-comptable coûte de ${accountantPrices.smallFr} en France (${accountantPrices.smallMa} au Maroc) pour 1 à 5 pages, en 2 à 3 semaines. Il présente vos missions par type de client, votre équipe et un bouton de rendez-vous.`,
+  "creation-site-web-cabinet-dentaire-maroc": `Comptez de ${dentalPrices.small} pour un site de 1 à 5 pages, et de ${dentalPrices.medium} pour 6 à 12 pages. Le site doit informer les patients et faciliter le rendez-vous, sans servir de publicité, car la profession l’interdit au Maroc.`,
   "freelance-ou-agence-web-maroc":
     "Choisissez un freelance pour un site vitrine, une refonte ou une petite boutique, avec un seul interlocuteur. Choisissez une agence si vous avez besoin en même temps de vidéo, de branding et de grandes campagnes publicitaires.",
 };

@@ -1,5 +1,6 @@
 import featuredBlogContent from "@/data/featured-blog-content.json";
 import { accountantArticleBody, accountantPrices } from "@/data/article-expert-comptable";
+import { dentalArticleBody, dentalPrices } from "@/data/article-cabinet-dentaire";
 import { fillPriceTokens, priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
 export type BlogSubheading = {
@@ -478,6 +479,51 @@ const baseBlogArticles: BlogArticle[] = [
     secondaryLandingHref: "/devis",
     secondaryLandingLabel: "Simuler un devis (MAD / EUR)",
     relatedSlugs: ["combien-coute-creation-site-web-maroc", "comment-choisir-developpeur-web-freelance"],
+  },
+  {
+    slug: "creation-site-web-cabinet-dentaire-maroc",
+    coverImage: "/projects/montblanc-dental-center-homepage.webp",
+    coverAlt: "Page d’accueil du site du Montblanc Dental Center à Marrakech.",
+    title: "Création de site web pour cabinet dentaire au Maroc : prix, pages et règles",
+    metaTitle: "Site web cabinet dentaire Maroc : prix, pages et règles",
+    seoDescription:
+      "Prix d’un site pour cabinet dentaire au Maroc, pages à prévoir, rendez-vous en ligne et règles de l’Ordre, avec l’exemple d’un site réalisé à Marrakech.",
+    category: "Cabinets dentaires · Maroc",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readingTime: "5 min",
+    intro:
+      "Les pages utiles, le prix, le délai et les règles à respecter, à partir d’un site que j’ai réalisé pour un centre dentaire à Marrakech.",
+    sections: [],
+    bodyMarkdown: dentalArticleBody,
+    faqs: [
+      {
+        question: "Combien coûte un site web pour un cabinet dentaire au Maroc ?",
+        answer: `À titre indicatif, de ${dentalPrices.small} pour 1 à 5 pages et de ${dentalPrices.medium} pour 6 à 12 pages, hors options.`,
+      },
+      {
+        question: "Un dentiste peut-il avoir un site web au Maroc ?",
+        answer:
+          "Des cabinets marocains ont déjà un site. Le contenu doit rester informatif, car la publicité est interdite par le code de déontologie. Demandez à votre conseil de l’Ordre s’il faut déclarer le site.",
+      },
+      {
+        question: "Faut-il un site si le cabinet a déjà une page Instagram ?",
+        answer:
+          "Les deux ne servent pas à la même chose. Le site présente chaque soin sur sa propre page, que Google peut proposer à un patient qui cherche ce soin.",
+      },
+      {
+        question: "Peut-on commencer petit ?",
+        answer:
+          "Oui. Commencez avec cinq pages, puis ajoutez une page par soin quand les textes sont prêts.",
+      },
+    ],
+    relatedServiceSlug: "business-website-development",
+    relatedServiceLabel: "Voir l'offre Création de Site Internet",
+    relatedLandingHref: "/creation-site-web-marrakech",
+    relatedLandingLabel: "Création site web Marrakech",
+    secondaryLandingHref: "/devis",
+    secondaryLandingLabel: "Estimer votre budget (/devis)",
+    relatedSlugs: ["combien-coute-creation-site-web-maroc", "creation-site-web-expert-comptable"],
   },
 ];
 
