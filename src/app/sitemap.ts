@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/devis",
     "/process",
     "/blog",
+    "/questions-frequentes",
     "/creation-site-web-maroc",
     "/creation-site-web-france",
     "/creation-site-web-el-jadida",

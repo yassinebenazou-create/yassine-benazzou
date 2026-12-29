@@ -205,6 +205,7 @@ export default async function Page() {
                   { label: "Création site web Agadir", href: "/creation-site-web-agadir" },
                   { label: "Création site web Casablanca", href: "/creation-site-web-casablanca" },
                   { label: "Création site web El Jadida", href: "/creation-site-web-el-jadida" },
+                  { label: "Guide : site web pour cabinet dentaire", href: "/blog/creation-site-web-cabinet-dentaire-maroc" },
                 ].map((item) => (
                   <Link
                     key={item.href}

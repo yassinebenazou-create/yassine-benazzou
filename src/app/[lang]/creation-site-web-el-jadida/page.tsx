@@ -63,9 +63,9 @@ export default async function Page() {
         },
       ]}
       relatedProjects={[
-        { name: "Montblanc Dental Center", slug: "montblanc-dental-center", industry: "Clinique dentaire · Marrakech" },
-        { name: "Nutritionniste Agadir", slug: "nutritionniste-agadir", industry: "Santé & Nutrition · Agadir" },
-        { name: "Eleva Design", slug: "eleva-design", industry: "Architecture intérieure · Casablanca" },
+        { name: "Montblanc Dental Center", slug: "montblanc-dental-center", industry: "Clinique dentaire, Marrakech" },
+        { name: "Nutritionniste Agadir", slug: "nutritionniste-agadir", industry: "Santé & Nutrition, Agadir" },
+        { name: "Eleva Design", slug: "eleva-design", industry: "Architecture intérieure, Casablanca" },
       ]}
       relatedGuide={{
         title: "Création site web cabinet médical",
@@ -86,11 +86,6 @@ export default async function Page() {
           question: "Assurez-vous la maintenance technique après la mise en ligne ?",
           answer:
             "Oui. Je reste disponible pour les mises à jour de contenu, l'ajout de nouvelles pages et le suivi technique dans la durée.",
-        },
-        {
-          question: "Combien de temps faut-il pour créer un site web à El Jadida ?",
-          answer:
-            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
         },
         {
           question: "Travaillez-vous aussi avec Azemmour, Sidi Bennour et les environs ?",

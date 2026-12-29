@@ -7,15 +7,10 @@ export const metadata = createMetadata({
   title: "Création site web Marrakech",
   absoluteTitle: "Création Site Web Marrakech | Yassine Benazzou",
   description:
-    "Création site web à Marrakech pour cliniques, activités touristiques, riads et commerces : site rapide, bilingue français / anglais, réservation WhatsApp.",
+    "Création de site web à Marrakech pour riads, excursions, cliniques et commerces : prix indicatifs, délais et exemples de sites déjà en ligne à Marrakech.",
   path: "/creation-site-web-marrakech",
   locale: "fr_MA",
-  keywords: [
-    "Création site web Marrakech",
-    "Développeur web Marrakech",
-    "Site internet riad Marrakech",
-    "Site web clinique Marrakech",
-  ],
+  keywords: ["création site web Marrakech", "agence web Marrakech", "développeur web Marrakech"],
 });
 
 export default async function Page() {
@@ -26,68 +21,53 @@ export default async function Page() {
       areaServed="Marrakech, Morocco"
       path="/creation-site-web-marrakech"
       title="Création de site web à Marrakech"
-      text="Sites internet rapides et bilingues pour les cliniques, opérateurs d'excursions, riads et commerces de Marrakech, pensés pour une clientèle locale et internationale qui réserve depuis son téléphone."
-      collaborationNote="Projets Livrés à Marrakech · Suivi à Distance"
-      approachTitle="Des sites qui transforment les recherches à Marrakech en réservations"
-      approachText="À Marrakech, une grande partie de vos futurs clients vous cherche depuis l'étranger ou depuis leur hôtel, sur smartphone. Votre site doit expliquer vos prestations en français et en anglais, rassurer en quelques secondes et ouvrir WhatsApp ou l'appel en un clic. J'ai déjà livré deux projets à Marrakech : le site du Montblanc Dental Center et celui d'Atlas Quad Palmeraie."
+      text="Des sites clairs et rapides pour les riads, agences d'excursions, cliniques et commerces de Marrakech, en français et en anglais."
+      collaborationNote="Projets à distance · Marrakech"
+      approachTitle="Deux sites déjà en ligne pour des clients de Marrakech"
+      approachText="J'ai réalisé le site d'une clinique dentaire et celui d'une agence de sorties en quad à Marrakech. Vous pouvez les ouvrir sur votre téléphone avant de me contacter."
       highlights={[
-        "Deux sites déjà livrés à Marrakech : une clinique dentaire et un opérateur d'excursions",
-        "Pages bilingues français / anglais pour les patients, voyageurs et résidents étrangers",
-        "Boutons d'appel, WhatsApp et réservation visibles sur chaque page mobile",
+        "Site en français et en anglais pour vos clients locaux et vos visiteurs étrangers",
+        "Demande de réservation ou de rendez-vous par téléphone, formulaire ou WhatsApp",
+        "Pages légères pour les voyageurs qui cherchent depuis leur téléphone",
       ]}
-      serviceSlugs={["business-website-development", "responsive-web-design", "landing-page"]}
+      serviceSlugs={["business-website-development", "ecommerce", "website-redesign"]}
       localUseCases={[
         {
-          sector: "Cliniques, cabinets dentaires & praticiens",
-          need: "Présenter chaque soin sur une page claire, donner l'adresse, les horaires et un accès direct au rendez-vous, en français et en anglais pour les patients étrangers.",
+          sector: "Riads, hôtels et maisons d'hôtes",
+          need: "Montrer les chambres en belles photos et recevoir des réservations directes, en complément de Booking et des autres plateformes.",
         },
         {
-          sector: "Excursions, quad, montgolfière & activités",
-          need: "Montrer les formules, la durée et le point de départ, puis déclencher la réservation par WhatsApp sans passer par une plateforme qui prend une commission.",
+          sector: "Excursions, quad et activités",
+          need: "Présenter chaque formule avec sa durée et son prix, puis permettre de réserver en un message WhatsApp.",
         },
         {
-          sector: "Riads, maisons d'hôtes & restaurants",
-          need: "Mettre en valeur le lieu avec des photos rapides à charger, des informations pratiques et une demande de réservation directe.",
-        },
-        {
-          sector: "Artisans, boutiques & concept stores",
-          need: "Afficher un catalogue clair pour les clients de passage et ceux qui commandent depuis l'étranger après leur séjour.",
+          sector: "Cliniques, cabinets et centres de soins",
+          need: "Expliquer les soins simplement et donner un accès direct à la prise de rendez-vous.",
         },
       ]}
       relatedProjects={[
-        { name: "Montblanc Dental Center", slug: "montblanc-dental-center", industry: "Clinique dentaire · Marrakech" },
-        { name: "AtlasQuad", slug: "atlasquad", industry: "Excursions · Marrakech" },
-        { name: "Nutritionniste Agadir", slug: "nutritionniste-agadir", industry: "Santé & Nutrition · Agadir" },
+        { name: "Montblanc Dental Center", slug: "montblanc-dental-center", industry: "Clinique dentaire, Marrakech" },
+        { name: "AtlasQuad", slug: "atlasquad", industry: "Excursions en quad, Marrakech" },
       ]}
       relatedGuide={{
-        title: "Création site web cabinet médical",
-        href: "/creation-site-web-cabinet-medical",
+        title: "Guide : site web pour hôtel et riad",
+        href: "/blog/creation-site-web-hotel",
       }}
       faqs={[
         {
-          question: "Avez-vous déjà réalisé des sites pour des entreprises de Marrakech ?",
+          question: "Avez-vous déjà travaillé avec des entreprises de Marrakech ?",
           answer:
-            "Oui. J'ai réalisé le site du Montblanc Dental Center, avec ses pages de soins et ses accès au rendez-vous, et celui d'Atlas Quad Palmeraie, qui présente les excursions en quad, Can-Am et à dos de chameau avec réservation par téléphone et WhatsApp.",
+            "Oui. Montblanc Dental Center (clinique dentaire) et AtlasQuad (excursions en quad) sont deux sites en ligne que j'ai réalisés pour des entreprises de Marrakech.",
         },
         {
-          question: "Comment se passe un projet à Marrakech alors que vous êtes basé à El Jadida ?",
+          question: "Êtes-vous basé à Marrakech ?",
           answer:
-            "Le cadrage se fait par appel ou visioconférence, puis vous suivez l'avancement sur un lien de prévisualisation. Les échanges se font directement avec moi par WhatsApp jusqu'à la mise en ligne.",
+            "Non, je suis basé à El Jadida. Le projet se suit par téléphone, visioconférence et WhatsApp, avec un lien pour voir le site avancer.",
         },
         {
-          question: "Mon site peut-il être en français et en anglais pour les touristes ?",
+          question: "Peut-on avoir un site en français et en anglais pour les touristes ?",
           answer:
-            "Oui. Chaque page peut exister en français et en anglais, avec une navigation simple et des boutons de contact adaptés aux visiteurs étrangers.",
-        },
-        {
-          question: "Est-ce que le site m'aide à recevoir des réservations sans plateforme ?",
-          answer:
-            "Oui. Les boutons WhatsApp, l'appel direct et un formulaire court permettent aux clients de vous contacter directement, ce qui complète les plateformes de réservation sans leur verser de commission sur ces demandes.",
-        },
-        {
-          question: "Combien de temps faut-il pour créer un site vitrine à Marrakech ?",
-          answer:
-            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
+            "Oui. Les deux langues ont chacune leurs propres pages, ce qui aide vos visiteurs étrangers à vous trouver et à vous comprendre.",
         },
       ]}
     />

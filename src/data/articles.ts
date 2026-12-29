@@ -1,4 +1,7 @@
 import featuredBlogContent from "@/data/featured-blog-content.json";
+import { accountantArticleBody, accountantPrices } from "@/data/article-expert-comptable";
+import { dentalArticleBody, dentalPrices } from "@/data/article-cabinet-dentaire";
+import { fillPriceTokens, priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
 export type BlogSubheading = {
   title: string;
@@ -203,7 +206,7 @@ const baseBlogArticles: BlogArticle[] = [
       "Comment évaluer un développeur web freelance, comparer le taux horaire développeur web freelance au forfait et savoir combien coûte un site internet.",
     category: "Conseils & Tarifs · France & Maroc",
     publishedAt: "2026-11-22",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-29",
     readingTime: "3 min",
     intro:
       "Travailler directement avec un développeur web freelance évite les intermédiaires et accélère chaque validation. Encore faut-il comprendre comment sont structurés les tarifs et quels points techniques vérifier avant de confier votre projet.",
@@ -213,7 +216,24 @@ const baseBlogArticles: BlogArticle[] = [
         paragraphs: [
           "En France comme à l'international, deux modes de facturation coexistent : le taux horaire (ou tarif journalier moyen) adapté aux missions évolutives ou au renfort technique React / Next.js, et le devis au forfait calé sur des livrables précis pour un site vitrine ou une refonte.",
           "Combien coûte un site internet professionnel au final ? Le budget suit directement l'ampleur réelle du projet : architecture de l'information, niveau de design sur mesure, nombre de gabarits de pages, intégration bilingue et exigences de performance.",
+          "À titre indicatif, voici mes propres fourchettes pour un projet de 1 à 5 pages avec un planning standard :",
         ],
+        table: {
+          caption: "Prix indicatifs d'un site professionnel de 1 à 5 pages",
+          headers: ["Type de projet", "Maroc", "France (à distance)", "Délai"],
+          rows: (
+            [
+              ["Site vitrine", "vitrine"],
+              ["Boutique e-commerce", "ecommerce"],
+              ["Refonte de site", "redesign"],
+            ] as const
+          ).map(([label, id]) => [
+            label,
+            priceRangeLabel(id, "ma", "fr"),
+            priceRangeLabel(id, "fr", "fr"),
+            weeksLabel(id, "fr"),
+          ]),
+        },
       },
       {
         heading: "2. Vérifier des sites réellement en ligne avant de décider",
@@ -240,7 +260,7 @@ const baseBlogArticles: BlogArticle[] = [
     relatedLandingLabel: "Développeur web freelance France",
     secondaryLandingHref: "/devis",
     secondaryLandingLabel: "Simulateur de devis (MAD / EUR)",
-    relatedSlugs: ["freelance-ou-agence-web-maroc", "combien-coute-creation-site-web-maroc"],
+    relatedSlugs: ["creation-site-web-expert-comptable", "combien-coute-creation-site-web-maroc"],
   },
   {
     slug: "creation-site-web-hotel",
@@ -338,80 +358,43 @@ const baseBlogArticles: BlogArticle[] = [
   {
     slug: "creation-site-web-expert-comptable",
     coverImage: "/blog/site-web-expert-comptable.webp",
-    coverAlt: "\u00c9cran affichant un site de conseil et de performance financi\u00e8re.",
-    title: "Création de Site Web Expert-Comptable : Crédibilité, Positionnement & Prise de Contact",
-    metaTitle: "Création Site Web Expert Comptable | Yassine Benazzou",
+    coverAlt: "Écran affichant un site de conseil et de performance financière.",
+    title: "Création de site internet pour expert-comptable : prix, pages et délais",
+    metaTitle: "Création Site Internet Expert-Comptable : Prix et Délais",
     seoDescription:
-      "Guide création site web expert comptable (France & Maroc) : positionnement PME, prise de rendez-vous qualifiée, Core Web Vitals Next.js et SEO local.",
-    category: "Cabinets & B2B · France & Maroc",
+      `Création de site internet pour expert-comptable : de ${accountantPrices.smallFr} en France, délai de 2 à 3 semaines, pages à prévoir et devis gratuit.`,
+    category: "Cabinets comptables · France & Maroc",
     publishedAt: "2026-11-22",
-    updatedAt: "2026-11-22",
-    readingTime: "4 min",
+    updatedAt: "2026-12-29",
+    readingTime: "5 min",
     intro:
-      "Un dirigeant de PME, un créateur d'entreprise ou un indépendant qui compare plusieurs cabinets juge en quelques secondes le sérieux de votre structure sur la clarté de votre site web. Réussir une création de site web expert comptable exige de la sobriété, un positionnement lisible par profil client et un parcours de prise de contact qualifié.",
-    sections: [
-      {
-        heading: "1. Clarifier vos cibles et missions dès les premiers écrans",
-        paragraphs: [
-          "Les sites de cabinets trop génériques énumèrent des termes techniques identiques d'un concurrent à l'autre. Votre page d'accueil et vos pages services doivent répondre immédiatement à la situation du visiteur :",
-        ],
-        table: {
-          caption: "Structuration recommandée des pages d'un cabinet d'expertise comptable",
-          headers: ["Profil client ciblé", "Attente prioritaire", "Page / Contenu clé"],
-          rows: [
-            ["Créateur d'entreprise", "Choix du statut, prévisionnel, immatriculation", "Page dédiée accompagnement création & formulaire de cadrage"],
-            ["Dirigeant de TPE / PME", "Tenue comptable, social/paie, bilans et conseil fiscal", "Présentation des pôles, réactivité et interlocuteur dédié"],
-            ["Indépendants & professions libérales", "Simplicité déclarative et outils digitaux clairs", "Explication des outils connectés et prise de rendez-vous rapide"],
-          ],
-        },
-      },
-      {
-        heading: "2. Crédibilité, déontologie et expérience technique irréprochable",
-        paragraphs: [
-          "Dans le conseil financier et comptable, un site lent, mal affiché sur mobile ou comportant des erreurs d'affichage envoie le mauvais signal. L'architecture technique doit rester aussi rigoureuse que votre métier :",
-        ],
-        subheadings: [
-          {
-            title: "Design sobre et lisible sur mobile et ordinateur",
-            text: "Typographie nette, hiérarchie claire des missions, présentation humaine du ou des experts-comptables et mention claire des cadres réglementaires ou inscriptions ordinales applicables.",
-          },
-          {
-            title: "Qualification intelligente avant le premier appel",
-            text: "Remplacez un simple formulaire générique par 4 à 5 champs utiles (statut juridique ou projet de création, effectif estimé, besoin principal) afin de recevoir des demandes immédiatement exploitables.",
-          },
-          {
-            title: "Core Web Vitals & sécurité sans plugins superflus",
-            text: "Développer la vitrine avec Next.js évite les failles fréquentes d'extensions CMS non maintenues tout en garantissant des temps de chargement rapides et un balisage SEO propre.",
-          },
-        ],
-      },
-      {
-        heading: "3. SEO local et accès aux outils existants du cabinet",
-        paragraphs: [
-          "Sans recourir à des contenus automatisés génériques, un cabinet gagne en visibilité grâce à quelques guides pratiques répondant aux questions fréquentes de ses clients et à un accès clair vers son portail documentaire externe (espace client / dépôt de pièces).",
-        ],
-        bullets: [
-          "Bouton discret « Espace Client » en en-tête redirigeant vers votre portail sécurisé existant",
-          "Mentions légales complètes, politique de confidentialité et coordonnées transparentes",
-          "Données structurées JSON-LD propres et pages ciblées sur vos véritables expertises sectorielles",
-        ],
-      },
-    ],
+      "Un site clair pour votre cabinet : vos missions, votre équipe et une prise de rendez-vous simple. Voici ce que cela coûte et ce qu'il faut prévoir.",
+    sections: [],
+    bodyMarkdown: accountantArticleBody,
     faqs: [
       {
-        question: "Comment collaborer avec un développeur basé au Maroc pour un cabinet en France ?",
-        answer:
-          "Basé à El Jadida au Maroc (0 à 1 heure d'écart avec la France selon la saison), je collabore 100 % à distance par visioconférence en français, lien de prévisualisation continu et validation étape par étape.",
+        question: "Combien coûte la création d'un site internet pour un expert-comptable ?",
+        answer: `À titre indicatif, de ${accountantPrices.smallFr} en France pour 1 à 5 pages, et de ${accountantPrices.mediumFr} pour 6 à 12 pages. Au Maroc, comptez de ${accountantPrices.smallMa} pour 1 à 5 pages.`,
       },
       {
-        question: "Pouvez-vous conserver nos liens existants lors de la refonte du site du cabinet ?",
+        question: "Quel créateur de site choisir pour un cabinet comptable ?",
         answer:
-          "Oui. Lors d'une refonte, toutes les URLs déjà indexées sur Google sont inventoriées pour maintenir leur correspondance ou mettre en place les redirections nécessaires sans perte de trafic.",
+          "Comparez trois choses : des sites déjà en ligne que vous pouvez tester, un devis qui précise le nombre de pages et la maintenance, et un nom de domaine enregistré au nom du cabinet.",
       },
       {
-        question: "Quel budget prévoir pour le site vitrine d'un cabinet comptable ?",
+        question: "Peut-on relier le site à notre espace client existant ?",
         answer:
-          "Tout dépend du nombre de pages métiers, du besoin d'un module blog ou de la reprise d'anciens contenus. Vous pouvez obtenir une première fourchette indicative via le simulateur /devis.",
+          "Oui. Un bouton « Espace client » en haut du site ouvre votre portail actuel. Vos clients gardent leurs habitudes et leurs accès.",
+      },
+      {
+        question: "Peut-on refaire le site du cabinet sans perdre sa place sur Google ?",
+        answer:
+          "Les adresses déjà connues de Google sont listées avant la refonte, puis redirigées vers les nouvelles pages. Cela réduit fortement le risque de perdre des visites.",
+      },
+      {
+        question: "Travaillez-vous avec des cabinets en France depuis le Maroc ?",
+        answer:
+          "Oui, à distance et en français, par téléphone et visioconférence. Le décalage horaire avec la France est faible, et vous suivez le site sur un lien pendant sa création.",
       },
     ],
     relatedServiceSlug: "business-website-development",
@@ -497,6 +480,51 @@ const baseBlogArticles: BlogArticle[] = [
     secondaryLandingLabel: "Simuler un devis (MAD / EUR)",
     relatedSlugs: ["combien-coute-creation-site-web-maroc", "comment-choisir-developpeur-web-freelance"],
   },
+  {
+    slug: "creation-site-web-cabinet-dentaire-maroc",
+    coverImage: "/projects/montblanc-dental-center-homepage.webp",
+    coverAlt: "Page d’accueil du site du Montblanc Dental Center à Marrakech.",
+    title: "Création de site web pour cabinet dentaire au Maroc : prix, pages et règles",
+    metaTitle: "Site web cabinet dentaire Maroc : prix, pages et règles",
+    seoDescription:
+      "Prix d’un site pour cabinet dentaire au Maroc, pages à prévoir, rendez-vous en ligne et règles de l’Ordre, avec l’exemple d’un site réalisé à Marrakech.",
+    category: "Cabinets dentaires · Maroc",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readingTime: "5 min",
+    intro:
+      "Les pages utiles, le prix, le délai et les règles à respecter, à partir d’un site que j’ai réalisé pour un centre dentaire à Marrakech.",
+    sections: [],
+    bodyMarkdown: dentalArticleBody,
+    faqs: [
+      {
+        question: "Combien coûte un site web pour un cabinet dentaire au Maroc ?",
+        answer: `À titre indicatif, de ${dentalPrices.small} pour 1 à 5 pages et de ${dentalPrices.medium} pour 6 à 12 pages, hors options.`,
+      },
+      {
+        question: "Un dentiste peut-il avoir un site web au Maroc ?",
+        answer:
+          "Des cabinets marocains ont déjà un site. Le contenu doit rester informatif, car la publicité est interdite par le code de déontologie. Demandez à votre conseil de l’Ordre s’il faut déclarer le site.",
+      },
+      {
+        question: "Faut-il un site si le cabinet a déjà une page Instagram ?",
+        answer:
+          "Les deux ne servent pas à la même chose. Le site présente chaque soin sur sa propre page, que Google peut proposer à un patient qui cherche ce soin.",
+      },
+      {
+        question: "Peut-on commencer petit ?",
+        answer:
+          "Oui. Commencez avec cinq pages, puis ajoutez une page par soin quand les textes sont prêts.",
+      },
+    ],
+    relatedServiceSlug: "business-website-development",
+    relatedServiceLabel: "Voir l'offre Création de Site Internet",
+    relatedLandingHref: "/creation-site-web-marrakech",
+    relatedLandingLabel: "Création site web Marrakech",
+    secondaryLandingHref: "/devis",
+    secondaryLandingLabel: "Estimer votre budget (/devis)",
+    relatedSlugs: ["combien-coute-creation-site-web-maroc", "creation-site-web-expert-comptable"],
+  },
 ];
 
 const updatedBlogSlugs: Record<string, string> = {
@@ -529,9 +557,12 @@ export const blogArticles = baseBlogArticles.map((article) => {
   return {
     ...article,
     ...updatedArticle,
+    ...(updatedArticle.bodyMarkdown
+      ? { bodyMarkdown: fillPriceTokens(updatedArticle.bodyMarkdown) }
+      : {}),
     slug: contentSlug,
     intro: updatedArticle.cardDescription ?? article.intro,
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-29",
     readingTime: contentSlug === "combien-coute-creation-site-web-maroc"
       ? "7 min"
       : contentSlug === "site-vitrine-ou-site-ecommerce-maroc"

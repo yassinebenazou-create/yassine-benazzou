@@ -4,7 +4,7 @@
  * URL scheme
  * - English keeps the existing, unprefixed URLs: `/`, `/services`, `/realisations/customcar`…
  * - French versions of bilingual pages live under `/fr`: `/fr`, `/fr/services`…
- * - Pages whose content only exists in French (blog, regional landing pages) keep their
+ * - Pages whose content only exists in French (blog, regional landing pages, questions) keep their
  *   current unprefixed URL and are rendered in French. They have no `/fr` twin.
  *
  * Internally every page lives under `app/[lang]`; the proxy rewrites unprefixed requests
@@ -24,7 +24,7 @@ export const openGraphLocales: Record<Locale, string> = {
   fr: "fr_FR",
 };
 
-const FRENCH_ONLY_PREFIXES = ["/blog", "/creation-site-web-"];
+const FRENCH_ONLY_PREFIXES = ["/blog", "/creation-site-web-", "/questions-frequentes"];
 
 /** Pages written only in French: served at their unprefixed URL, in French. */
 export function isFrenchOnlyPath(path: string): boolean {

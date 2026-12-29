@@ -1,7 +1,7 @@
 import { ContactPageView } from "@/components/sections/contact-page-view";
 import { JsonLd } from "@/components/json-ld";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, createMetadata, pageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata() {
   const lang = await getLocale();
@@ -10,14 +10,14 @@ export async function generateMetadata() {
         lang,
         title: "Contact & Demande de Devis",
         description:
-          "Contactez Yassine Benazzou, développeur web freelance au Maroc, pour échanger sur votre projet de site web et demander un devis.",
+          "Contactez Yassine Benazzou, développeur web freelance à El Jadida, au Maroc : formulaire, téléphone ou WhatsApp pour parler de votre site et demander un devis.",
         path: "/contact",
       })
     : createMetadata({
         lang,
         title: "Contact & Project Quote",
         description:
-          "Contact Yassine Benazzou, freelance web developer in Morocco, to discuss your website project and request a quote.",
+          "Contact Yassine Benazzou, freelance web developer in El Jadida, Morocco, by form, phone, or WhatsApp to discuss your website and request a quote.",
         path: "/contact",
       });
 }
@@ -35,6 +35,7 @@ export default async function ContactPage() {
           lang,
         )}
       />
+      <JsonLd data={pageJsonLd({ type: "ContactPage", name: "Contact", path: "/contact", lang })} />
       <ContactPageView />
     </>
   );

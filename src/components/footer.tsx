@@ -10,6 +10,16 @@ import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
 import { services } from "@/data/services";
 import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 
+/** Regional pages are written in French only, so their labels stay in French. */
+const areaLinks = [
+  { label: "Création site web Maroc", href: "/creation-site-web-maroc" },
+  { label: "Création site web El Jadida", href: "/creation-site-web-el-jadida" },
+  { label: "Création site web Casablanca", href: "/creation-site-web-casablanca" },
+  { label: "Création site web Marrakech", href: "/creation-site-web-marrakech" },
+  { label: "Création site web Agadir", href: "/creation-site-web-agadir" },
+  { label: "Développeur web freelance France", href: "/creation-site-web-france" },
+];
+
 export function Footer() {
   const { language, content } = useLanguage();
   const isFrench = language === "fr";
@@ -85,6 +95,16 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link className="footer-link" href="/tarifs">
+                  {isFrench ? "Tarifs" : "Pricing"}
+                </Link>
+              </li>
+              <li>
+                <Link className="footer-link" href="/questions-frequentes" hrefLang="fr">
+                  Questions fréquentes
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -124,6 +144,24 @@ export function Footer() {
             </ul>
           </nav>
         </div>
+
+        <nav
+          aria-label={isFrench ? "Zones d'intervention" : "Service areas"}
+          className="mt-12"
+        >
+          <h2 className="mb-4 text-xl font-bold">
+            {isFrench ? "Zones d'intervention" : "Service areas"}
+          </h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-base">
+            {areaLinks.map((link) => (
+              <li key={link.href}>
+                <Link className="footer-link" href={link.href} hrefLang="fr">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-14 border-t border-white/80 pt-6 text-center">
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-semibold tracking-wide sm:text-base">

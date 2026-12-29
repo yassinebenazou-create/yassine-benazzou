@@ -40,17 +40,19 @@ export function Navbar() {
   }, [open]);
 
   const items: MenuItem[] = [
-    { key: "home", href: "/", label: french ? "Accueil" : "Home", match: (p) => p === "/" },
-    { key: "about", href: "/a-propos", label: content.nav.about, match: (p) => p.startsWith("/a-propos") },
     { key: "services", href: "/services", label: content.nav.services, match: (p) => p.startsWith("/services") },
     { key: "projects", href: "/realisations", label: content.nav.projects, match: (p) => p.startsWith("/realisations") },
-    { key: "process", href: "/process", label: content.nav.process, match: (p) => p.startsWith("/process") },
+    { key: "pricing", href: "/tarifs", label: french ? "Tarifs" : "Pricing", match: (p) => p.startsWith("/tarifs") },
     { key: "blog", href: "/blog", label: content.nav.blog, match: (p) => p.startsWith("/blog") },
+    // The question page is written in French only, so it shows in the French menu only.
+    ...(french
+      ? [{ key: "questions", href: "/questions-frequentes", label: "Questions", match: (p: string) => p.startsWith("/questions-frequentes") }]
+      : []),
+    { key: "about", href: "/a-propos", label: content.nav.about, match: (p) => p.startsWith("/a-propos") },
     { key: "contact", href: "/contact", label: "Contact", match: (p) => p.startsWith("/contact") },
   ];
-  // The desktop pill keeps the design's six entries; Process stays in the mobile menu and footer.
-  const pillItems = items.filter((item) => item.key !== "process");
-  const talkLabel = french ? "Parlons-en" : "Let's Talk";
+  // The button opens the quote estimator, so it says so.
+  const talkLabel = french ? "Mon devis" : "Get a Quote";
 
   return (
     <header
@@ -74,7 +76,7 @@ export function Navbar() {
         </Link>
 
         <div className="glass-pill hidden items-center gap-1 rounded-full p-1.5 shadow-[0_10px_30px_-15px_rgba(43,47,160,0.3)] xl:flex">
-          {pillItems.map((item) => {
+          {items.map((item) => {
             const active = item.match(pathname);
             return (
               <Link
@@ -82,7 +84,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center rounded-full px-5 py-2 text-[0.95rem] font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
+                  "inline-flex items-center whitespace-nowrap rounded-full px-4 py-2 text-[0.95rem] min-[1360px]:px-5 font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                   active
                     ? "bg-[color:var(--accent)] text-white shadow-[0_8px_18px_-6px_rgba(43,47,240,0.7)]"
                     : "text-[color:var(--foreground)] hover:text-[color:var(--accent)]",

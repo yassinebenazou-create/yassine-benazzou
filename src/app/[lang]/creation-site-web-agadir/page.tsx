@@ -84,11 +84,6 @@ export default async function Page() {
           answer:
             "Oui. J'ai réalisé le site de la diététicienne-nutritionniste Imane Oulhint à Agadir, avec la présentation des programmes, une FAQ patients et la prise de rendez-vous sur mobile.",
         },
-        {
-          question: "Combien de temps faut-il pour créer un site à Agadir ?",
-          answer:
-            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
-        },
       ]}
     />
   );

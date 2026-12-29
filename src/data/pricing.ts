@@ -1,8 +1,14 @@
 import type { Locale } from "@/i18n/config";
+import { calculateDevisEstimate, type EstimatorProjectType, type EstimatorScope, type EstimatorOptionKey } from "@/data/devis";
 
 export type PricingPlan = {
   name: string;
-  price: string;
+  /** Which /devis estimate the indicative price comes from. */
+  estimate: {
+    projectType: EstimatorProjectType;
+    scope: EstimatorScope;
+    options: EstimatorOptionKey[];
+  };
   description: string;
   recommended?: boolean;
   features: string[];
@@ -11,7 +17,7 @@ export type PricingPlan = {
 const pricingPlansEn: PricingPlan[] = [
   {
     name: "Business Website",
-    price: "Custom Quote",
+    estimate: { projectType: "vitrine", scope: "small", options: [] },
     description:
       "For small companies and professionals ready for a fast, credible online presence.",
     features: [
@@ -25,7 +31,7 @@ const pricingPlansEn: PricingPlan[] = [
   },
   {
     name: "Bilingual Growth Site",
-    price: "Custom Quote",
+    estimate: { projectType: "vitrine", scope: "medium", options: ["bilingual"] },
     description:
       "For brands targeting local and international markets with EN / FR architecture.",
     recommended: true,
@@ -40,7 +46,7 @@ const pricingPlansEn: PricingPlan[] = [
   },
   {
     name: "E-commerce Store",
-    price: "Custom Quote",
+    estimate: { projectType: "ecommerce", scope: "small", options: [] },
     description:
       "For brands selling online with clear product pages and simple order control.",
     features: [
@@ -56,7 +62,7 @@ const pricingPlansEn: PricingPlan[] = [
 const pricingPlansFr: PricingPlan[] = [
   {
     name: "Site Vitrine Professionnel",
-    price: "Devis sur mesure",
+    estimate: { projectType: "vitrine", scope: "small", options: [] },
     description:
       "Pour les petites entreprises et les professionnels qui veulent une présence en ligne rapide et crédible.",
     features: [
@@ -70,7 +76,7 @@ const pricingPlansFr: PricingPlan[] = [
   },
   {
     name: "Site Bilingue de Croissance",
-    price: "Devis sur mesure",
+    estimate: { projectType: "vitrine", scope: "medium", options: ["bilingual"] },
     description:
       "Pour les marques qui ciblent le marché local et l'international avec une architecture FR / EN.",
     recommended: true,
@@ -85,7 +91,7 @@ const pricingPlansFr: PricingPlan[] = [
   },
   {
     name: "Boutique E-commerce",
-    price: "Devis sur mesure",
+    estimate: { projectType: "ecommerce", scope: "small", options: [] },
     description:
       "Pour les marques qui vendent en ligne avec des fiches produits claires et une gestion des commandes simple.",
     features: [
@@ -104,3 +110,9 @@ export const pricingPlansByLocale: Record<Locale, PricingPlan[]> = {
 };
 
 export const pricingPlans = pricingPlansEn;
+
+/** Indicative price range of a plan, from the /devis estimator (standard timeline). */
+export function planPriceRange(plan: PricingPlan, market: "ma" | "fr") {
+  const { min, max } = calculateDevisEstimate({ ...plan.estimate, market, timeline: "standard" });
+  return { min, max };
+}

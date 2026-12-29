@@ -4,10 +4,10 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   lang: "fr",
-  title: "Création site internet Casablanca",
-  absoluteTitle: "Création Site Internet Casablanca | Yassine Benazzou",
+  title: "Création site web Casablanca",
+  absoluteTitle: "Création Site Web Casablanca | Yassine Benazzou",
   description:
-    "Création site internet Casablanca par un développeur web freelance : sites vitrines Next.js, refontes et boutiques e-commerce pour PME et startups.",
+    "Création de site web à Casablanca par un développeur freelance : prix indicatifs, délais, exemples de sites en ligne pour des entreprises de Casablanca.",
   path: "/creation-site-web-casablanca",
   locale: "fr_MA",
   keywords: [
@@ -25,7 +25,7 @@ export default async function Page() {
       location="Casablanca"
       areaServed="Casablanca, Morocco"
       path="/creation-site-web-casablanca"
-      title="Création de site internet à Casablanca"
+      title="Création de site web à Casablanca"
       text="Accompagnement dédié aux PME, startups et équipes B2B de Casablanca souhaitant un site Next.js rapide, une refonte complète ou une landing page orientée conversion."
       collaborationNote="Axe El Jadida – Casablanca · Suivi Réactif"
       approachTitle="Des interfaces B2B et e-commerce taillées pour Casablanca"
@@ -59,9 +59,9 @@ export default async function Page() {
         },
       ]}
       relatedProjects={[
-        { name: "Eleva Design", slug: "eleva-design", industry: "Architecture intérieure · Casablanca" },
-        { name: "Temghid", slug: "temghid", industry: "Mobilier & showroom · Casablanca" },
-        { name: "Lux Time Cars", slug: "lux-time-cars", industry: "Location de voitures · Casablanca" },
+        { name: "Eleva Design", slug: "eleva-design", industry: "Architecture intérieure, Casablanca" },
+        { name: "Temghid", slug: "temghid", industry: "Mobilier et showroom, Casablanca" },
+        { name: "Lux Time Cars", slug: "lux-time-cars", industry: "Location de voitures, Casablanca" },
       ]}
       relatedGuide={{
         title: "Guide : Création site web expert comptable",
@@ -87,11 +87,6 @@ export default async function Page() {
           question: "Avez-vous des clients à Casablanca ?",
           answer:
             "Oui. J'ai réalisé le site éditorial du studio Eleva Design, la boutique en ligne de mobilier Temghid avec les informations de son showroom, et le site de location de voitures Lux Time Cars.",
-        },
-        {
-          question: "Combien de temps faut-il pour créer un site à Casablanca ?",
-          answer:
-            "Comptez en général 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne ou une plateforme sur mesure, selon le nombre de pages et la disponibilité des contenus.",
         },
       ]}
     />

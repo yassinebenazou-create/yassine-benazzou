@@ -2,6 +2,7 @@
 
 import Link from "@/components/localized-link";
 import { CheckCircle2 } from "lucide-react";
+import { AnswerList } from "@/components/answer-list";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
@@ -10,6 +11,7 @@ import { ServiceCard } from "@/components/service-card";
 import { ButtonLink, Container, PageHero, SectionHeader } from "@/components/ui";
 import { featuredProjects } from "@/data/projects";
 import { services, type Service } from "@/data/services";
+import { serviceFaqs } from "@/data/service-faqs";
 import { cn } from "@/lib/utils";
 
 export function ServicesArchiveView() {
@@ -133,6 +135,17 @@ export function ServiceDetailView({ service }: { service: Service }) {
           {content.services.inquire}
         </ButtonLink>
       </PageHero>
+
+      {serviceFaqs[service.slug] ? (
+        <section className="border-b border-slate-200 bg-[#f8fafc] py-14 sm:py-16">
+          <Container>
+            <h2 className="font-display mb-6 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {language === "fr" ? "L'essentiel en trois réponses" : "Three quick answers"}
+            </h2>
+            <AnswerList items={serviceFaqs[service.slug][language]} />
+          </Container>
+        </section>
+      ) : null}
 
       {service.pageSpecificContent && (
         <section className="border-b border-slate-200 bg-white py-14 sm:py-16">

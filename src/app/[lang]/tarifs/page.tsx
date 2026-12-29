@@ -1,11 +1,14 @@
 import { CheckCircle2 } from "lucide-react";
+import { AnswerList } from "@/components/answer-list";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero } from "@/components/ui";
-import { pricingPlansByLocale } from "@/data/pricing";
+import { planPriceRange, pricingPlansByLocale } from "@/data/pricing";
+import { reassuranceItems } from "@/data/reassurance";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { formatPriceRange } from "@/lib/pricing";
+import { breadcrumbJsonLd, createMetadata, faqJsonLd, pricingJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const copy = {
@@ -13,8 +16,9 @@ const copy = {
     homeCrumb: "Home",
     crumb: "Pricing",
     eyebrow: "Investment & Scope",
-    title: "Custom Quotes Matched to Your Scope",
-    text: "Every engagement starts with a discovery call so deliverables, timeline, and pricing stay transparent from day one.",
+    title: "Website Prices in Morocco, Matched to Your Scope",
+    text: "Indicative ranges for Morocco (MAD) and for France and abroad (EUR). Your fixed quote follows a discovery call.",
+    abroad: "France & abroad",
     primaryCta: "Request Your Project Quote",
     secondaryCta: "Open Interactive Quote Estimator",
     recommended: "Recommended for Growth",
@@ -24,8 +28,9 @@ const copy = {
     homeCrumb: "Accueil",
     crumb: "Tarifs",
     eyebrow: "Investissement & Périmètre",
-    title: "Des Devis sur Mesure, Adaptés à Votre Projet",
-    text: "Chaque collaboration commence par un appel découverte pour que les livrables, le planning et le prix restent transparents dès le premier jour.",
+    title: "Tarifs de Création de Site Web au Maroc",
+    text: "Fourchettes indicatives pour le Maroc (MAD) et pour la France et l'international (EUR). Le devis ferme suit un appel découverte.",
+    abroad: "France & international",
     primaryCta: "Demander un Devis pour Votre Projet",
     secondaryCta: "Ouvrir le Simulateur de Devis",
     recommended: "Recommandé pour la Croissance",
@@ -40,7 +45,7 @@ export async function generateMetadata() {
         lang,
         title: "Tarifs Création Site Web & Devis sur Mesure",
         description:
-          "Tarifs de création de site web au Maroc et à l'international : sites vitrines, boutiques e-commerce et plateformes bilingues, sur devis.",
+          "Tarifs de création de site web au Maroc en MAD et en EUR : fourchettes indicatives pour site vitrine, site bilingue et boutique e-commerce, puis devis ferme.",
         path: "/tarifs",
         keywords: [
           "tarif création site web Maroc",
@@ -52,7 +57,7 @@ export async function generateMetadata() {
         lang,
         title: "Business Website Pricing & Custom Quotes",
         description:
-          "Custom website development pricing in Morocco and abroad for business sites, e-commerce stores, and bilingual web platforms.",
+          "Website prices in Morocco (MAD) and abroad (EUR): indicative ranges for business sites, bilingual sites, and e-commerce stores, then a fixed quote.",
         path: "/tarifs",
         keywords: [
           "Business Website Development",
@@ -74,6 +79,18 @@ export default async function PricingPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs, lang)} />
+      <JsonLd
+        data={pricingJsonLd(
+          pricingPlans.map((plan) => ({
+            name: plan.name,
+            description: plan.description,
+            ma: planPriceRange(plan, "ma"),
+            fr: planPriceRange(plan, "fr"),
+          })),
+          lang,
+        )}
+      />
+      <JsonLd data={faqJsonLd(reassuranceItems[lang])} />
       <PageHero
         eyebrow={c.eyebrow}
         title={c.title}
@@ -114,9 +131,17 @@ export default async function PricingPage() {
                       {plan.name}
                     </h2>
                   </div>
-                  <p className="text-base font-semibold text-sky-600">
-                    {plan.price}
-                  </p>
+                  <div className="text-base font-semibold text-sky-600">
+                    {(["ma", "fr"] as const).map((market) => {
+                      const { min, max } = planPriceRange(plan, market);
+                      return (
+                        <p key={market} className={market === "fr" ? "mt-1 text-sm" : undefined}>
+                          {market === "fr" ? `${c.abroad} : ` : null}
+                          {formatPriceRange([min, max], market, lang)}
+                        </p>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
@@ -143,6 +168,11 @@ export default async function PricingPage() {
               </article>
             ))}
           </div>
+
+          <h2 className="font-display mb-6 mt-16 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            {lang === "fr" ? "Avant de signer, vous vous demandez peut-être" : "Questions you may have before signing"}
+          </h2>
+          <AnswerList items={reassuranceItems[lang]} />
         </Container>
       </section>
 

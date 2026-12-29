@@ -20,7 +20,7 @@ export const frTranslations = {
     headline: "Faites de votre présence en ligne un véritable atout business.",
     supporting: "Des sites qui inspirent confiance et vous rapprochent de vos clients.",
     description:
-      "J'aide les entreprises à construire une présence en ligne solide, à mettre en valeur ce qu'elles proposent et à transformer leurs visiteurs en prospects, grâce à des sites web pensés et développés sur mesure.",
+      "Je crée des sites web clairs et rapides pour les entreprises au Maroc et en France. Vos clients comprennent ce que vous faites et vous contactent facilement.",
     primaryCta: "Parlons de votre projet",
     secondaryCta: "Découvrir mes réalisations",
     whatsappCta: "Plutôt WhatsApp ? Écrivez-moi",
@@ -113,7 +113,7 @@ export const frTranslations = {
   },
   process: {
     eyebrow: "Comment Nous Travaillons",
-    title: "Quatre Étapes Claires, du Premier Échange au Lancement.",
+    title: "Quatre étapes, du premier appel au lancement.",
     subtitle:
       "Vous savez toujours où en est le projet, ce qui vient ensuite et ce dont j'ai besoin de votre part.",
     cta: "Parlons de votre projet",
@@ -140,7 +140,7 @@ export const frTranslations = {
     eyebrow: "Questions Fréquentes",
     title: "Questions Fréquentes sur la Création de Site Web.",
     subtitle:
-      "Méthode, compatibilité mobile, référencement SEO et sites bilingues expliqués simplement.",
+      "Prix, démarrage, technologie et langues, en quelques lignes.",
     quickNote: "Une question rapide ? Écrivez-moi directement sur WhatsApp.",
     whatsappCta: "Écrire sur WhatsApp",
   },
