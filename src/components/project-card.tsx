@@ -17,11 +17,6 @@ function ProjectCardBase({
   const { language, content } = useLanguage();
   const labels = content.projects;
   const Heading = headingLevel;
-  const tags =
-    project.technologies.length > 0
-      ? project.technologies
-      : project.highlights[language];
-
   const coverContent = (
     <>
       <Image
@@ -129,17 +124,6 @@ function ProjectCardBase({
         <p className="mt-3 max-w-md flex-1 text-sm leading-relaxed text-slate-600 sm:text-base">
           {project.summary[language]}
         </p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {tags.map((item) => (
-            <span
-              key={item}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
           {project.url ? (

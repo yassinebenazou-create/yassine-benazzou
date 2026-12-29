@@ -2,16 +2,14 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import Link from "@/components/localized-link";
-import { ArrowUpRight, CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Star } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";
-import { techLogos } from "@/components/tech-logos";
 import { Reveal } from "@/components/reveal";
 import { InstagramIcon, LinkedinIcon } from "@/components/social-icons";
 import { ButtonLink, Container, SectionHeader } from "@/components/ui";
 import { siteConfig, whatsappUrl } from "@/config/site";
-import { targetMarkets, verifiedTechnologies, workProcessSteps } from "@/data/content";
+import { targetMarkets, workProcessSteps } from "@/data/content";
 import { faqItems } from "@/data/faq";
 import { featuredProjects } from "@/data/projects";
 import { verifiedTestimonials } from "@/data/testimonials";
@@ -29,70 +27,62 @@ const ContactForm = dynamic(
 export function HomeBelowFold() {
   return (
     <>
-      <StatementAndProjectsSection />
+      <ProjectsSection />
       <HowItWorksSection />
-      <TechnologySection />
       <TestimonialsSection />
+      <AboutSection />
       <FaqSection />
       <ContactSection />
     </>
   );
 }
 
-function StatementAndProjectsSection() {
-  const { content } = useLanguage();
+/** Three projects are enough on the home page; the others are on /realisations. */
+function ProjectsSection() {
+  const { language, content } = useLanguage();
   const p = content.projects;
-  const st = content.statement;
-  const a = content.about;
 
   return (
     <section
       id="projects"
-      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-16 sm:py-20"
     >
       <Container>
-        {/* Bold Full-Width Statement */}
-        <Reveal>
-          <div className="rounded-[28px] border border-slate-200 bg-[#ffffff] p-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-12 lg:p-16">
-            <p className="text-xs font-medium text-sky-600">
-              {st.eyebrow}
-            </p>
-            <p className="font-display mt-4 max-w-5xl text-balance text-2xl font-bold tracking-[-0.03em] text-slate-900 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-              {st.headline}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Responsive Bento Project Grid */}
-        <div className="mt-20 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeader eyebrow={p.eyebrow} title={p.title} text={p.subtitle} />
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeader
+            eyebrow={p.eyebrow}
+            title={language === "fr" ? "Des sites que vous pouvez visiter" : "Websites you can visit"}
+            text={
+              language === "fr"
+                ? "Trois exemples en ligne. Ouvrez-les sur votre téléphone pour juger par vous-même."
+                : "Three live examples. Open them on your phone and judge for yourself."
+            }
+          />
           <ButtonLink href="/realisations" variant="secondary" className="w-full shrink-0 sm:w-fit">
             {p.viewAll}
           </ButtonLink>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-6">
-          {featuredProjects.map((project, index) => {
-            const spanClass =
-              index < 2
-                ? "md:col-span-3"
-                : index < 4
-                  ? "md:col-span-3 lg:col-span-2"
-                  : "md:col-span-6 lg:col-span-2";
-
-            return (
-              <Reveal key={project.slug} delay={index * 0.05} className={spanClass}>
-                <ProjectCard project={project} headingLevel="h3" />
-              </Reveal>
-            );
-          })}
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {featuredProjects.slice(0, 3).map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.05} className="h-full">
+              <ProjectCard project={project} headingLevel="h3" />
+            </Reveal>
+          ))}
         </div>
+      </Container>
+    </section>
+  );
+}
 
-        {/* Asymmetrical Founder & Stack Block */}
-        <div
-          id="about"
-          className="mt-20 grid items-center gap-10 border-t border-slate-200 pt-16 lg:grid-cols-12 lg:gap-14"
-        >
+function AboutSection() {
+  const { content } = useLanguage();
+  const a = content.about;
+
+  return (
+    <section id="about" className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-16 sm:py-20">
+      <Container>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-5">
             <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-[#ffffff] p-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
@@ -118,23 +108,9 @@ function StatementAndProjectsSection() {
           <Reveal delay={0.06} className="lg:col-span-7">
             <SectionHeader eyebrow={a.eyebrow} title={a.title} />
             <div className="mt-5 max-w-xl space-y-3 text-base leading-relaxed text-slate-600">
-              {a.paragraphs.map((paragraph) => (
+              {a.paragraphs.slice(0, 1).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </div>
-
-            <div className="mt-7">
-              <p className="text-xs font-medium text-slate-500">
-                {a.stackTitle}
-              </p>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {a.strengths.map((strength) => (
-                  <li key={strength} className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2b2ff0]" aria-hidden="true" />
-                    {strength}
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -159,267 +135,54 @@ function HowItWorksSection() {
   return (
     <section
       id="process"
-      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-16 sm:py-20"
     >
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <SectionHeader
-                eyebrow={pr.eyebrow}
-                title={pr.title}
-                text={pr.subtitle}
-              />
-              <div className="mt-8">
-                <ButtonLink href="/#contact" variant="primary" className="w-full sm:w-auto">
-                  {pr.cta}
-                </ButtonLink>
-              </div>
-            </Reveal>
-          </div>
-
-          <ol className="divide-y divide-white/10 rounded-[26px] border border-slate-200 bg-[#ffffff] shadow-[0_20px_50px_-28px_rgba(0,0,0,0.9)]">
-            {workProcessSteps.map((step, index) => (
-              <li key={step.step} className="border-l-2 border-l-transparent p-6 transition hover:border-l-sky-400 sm:p-9">
-                <Reveal delay={index * 0.05}>
-                  <p className="text-xs font-medium text-sky-600">
-                    {pr.stepLabel} {index + 1}
-                  </p>
-                  <h3 className="font-display mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                    {step.title[language]}
-                  </h3>
-                  <p className="mt-2.5 max-w-lg text-base leading-relaxed text-slate-600">
-                    {step.description[language]}
-                  </p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <SectionHeader eyebrow={pr.eyebrow} title={pr.title} />
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {workProcessSteps.map((step, index) => (
+            <li key={step.step} className="studio-card rounded-[22px] p-6">
+              <p className="text-sm font-semibold text-sky-600">
+                {pr.stepLabel} {index + 1}
+              </p>
+              <h3 className="font-display mt-2 text-xl font-bold tracking-tight text-slate-900">
+                {step.title[language]}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
+                {step.description[language]}
+              </p>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );
 }
 
+/** Only shown once real client quotes are added to data/testimonials.ts. */
 function TestimonialsSection() {
-  const { language, content } = useLanguage();
-  const tm = content.testimonials;
+  const { language } = useLanguage();
+  if (verifiedTestimonials.length === 0) return null;
 
   return (
     <section
       id="testimonials"
-      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-16 sm:py-20"
     >
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="lg:col-span-5">
-            <SectionHeader
-              eyebrow={tm.eyebrow}
-              title={tm.title}
-              text={tm.subtitle}
-            />
-
-            <div className="studio-card mt-8 rounded-[24px] p-6 sm:p-7">
-              <div className="flex items-center gap-2 text-sky-600">
-                <Star className="h-4 w-4 fill-sky-400" />
-                <span className="text-xs font-medium text-sky-700">
-                  Google Profile
-                </span>
-              </div>
-              <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-slate-900">
-                {tm.googleTitle}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {tm.googleDescription}
+        <SectionHeader title={language === "fr" ? "Avis clients" : "Client reviews"} />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {verifiedTestimonials.map((item) => (
+            <blockquote key={item.id} className="studio-card rounded-[24px] p-6 sm:p-7">
+              <p className="text-base leading-relaxed text-slate-700">
+                &ldquo;{item.quote[language]}&rdquo;
               </p>
-              <ButtonLink
-                href={siteConfig.socials.googleReview}
-                external
-                variant="secondary"
-                className="mt-5 w-full"
-              >
-                <span>{tm.googleButton}</span>
-                <ExternalLink className="h-4 w-4" />
-              </ButtonLink>
-            </div>
-          </Reveal>
-
-          <div className="lg:col-span-7">
-            {verifiedTestimonials.length > 0 ? (
-              <div className="grid gap-5 sm:grid-cols-2">
-                {verifiedTestimonials.map((item) => (
-                  <blockquote
-                    key={item.id}
-                    className="studio-card flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
-                  >
-                    <p className="text-base leading-relaxed text-slate-700">
-                      &ldquo;{item.quote[language]}&rdquo;
-                    </p>
-                    <footer className="mt-6 border-t border-slate-200 pt-4">
-                      <p className="font-display text-sm font-bold text-slate-900">
-                        {item.author}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {item.role[language]} · {item.company}
-                      </p>
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            ) : null}
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {featuredProjects.map((project, index) => {
-                const stack = project.technologies.length > 0 ? project.technologies : project.highlights[language];
-                return (
-                <Reveal key={project.slug} delay={index * 0.04}>
-                  <article className="studio-card flex h-full flex-col justify-between rounded-[22px] p-6">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-sky-600">
-                          {project.industry[language]}
-                        </span>
-                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                          {project.url ? tm.liveBadge : tm.showcaseBadge}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-slate-900">
-                        {project.name}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-slate-500">{project.projectType[language]}</p>
-
-                      <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-                        <div>
-                          <dt className="text-xs font-semibold text-slate-900">{tm.challengeLabel}</dt>
-                          <dd className="mt-0.5 text-slate-600">{project.needs[language][0]}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-xs font-semibold text-slate-900">{tm.solutionLabel}</dt>
-                          <dd className="mt-0.5 text-slate-600">{project.solution[language]}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-xs font-semibold text-slate-900">{tm.deliveredLabel}</dt>
-                          <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                            {project.features[language].slice(0, 3).map((feature) => (
-                              <span key={feature} className="rounded-full bg-[#eef0ff] px-2.5 py-0.5 text-xs font-medium text-[#2328d9]">
-                                {feature}
-                              </span>
-                            ))}
-                          </dd>
-                        </div>
-                      </dl>
-
-                      {stack.length > 0 ? (
-                        <p className="mt-4 text-xs text-slate-500">
-                          <span className="font-semibold">{tm.techLabel}:</span> {stack.join(" · ")}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
-                      <Link
-                        href={`/realisations/${project.slug}`}
-                        className="text-xs font-semibold text-slate-700 transition hover:text-sky-700"
-                      >
-                        {content.projects.caseDetails}
-                      </Link>
-                      {project.url ? (
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 transition hover:text-sky-700"
-                        >
-                          <span>{content.projects.viewLive}</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      ) : null}
-                    </div>
-                  </article>
-                </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function TechnologySection() {
-  const { language } = useLanguage();
-  const french = language === "fr";
-  const points = [
-    {
-      title: "Next.js & React",
-      text: french
-        ? "Des sites et applications web rapides et sur mesure, quand la performance et la flexibilité comptent."
-        : "Fast, custom websites and web apps when performance and flexibility matter.",
-    },
-    {
-      title: "WordPress & WooCommerce",
-      text: french
-        ? "Des sites et boutiques que vous pouvez mettre à jour vous-même, sans toucher au code."
-        : "Websites and online stores you can update yourself, without touching code.",
-    },
-    {
-      title: french ? "SEO, analytics & intégrations" : "SEO, analytics & integrations",
-      text: french
-        ? "Des bases SEO propres, des formulaires, WhatsApp et les outils que votre entreprise utilise déjà."
-        : "Clean SEO foundations, contact forms, WhatsApp, and the tools your business already uses.",
-    },
-  ];
-
-  return (
-    <section
-      id="technology"
-      className="cv-auto border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24 lg:py-28"
-    >
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="lg:col-span-5">
-            <SectionHeader
-              eyebrow={french ? "Technologies" : "Technology"}
-              title={french ? "La technologie est un outil. Votre activité est l'objectif." : "Technology Is the Tool. Your Business Is the Goal."}
-              text={
-                french
-                  ? "Je choisis la technologie adaptée à votre projet, à votre budget et à la façon dont vous voulez gérer votre site, et non l'inverse."
-                  : "I choose the technology that fits your project, your budget, and how you want to manage your site, not the other way around."
-              }
-            />
-            <ul className="mt-8 flex flex-wrap items-center gap-5" aria-label={french ? "Technologies utilisées" : "Technologies I use"}>
-              {techLogos.map((tech) => (
-                <li key={tech.name} title={tech.name} className="h-9 w-9 [&_svg]:h-full [&_svg]:w-full">
-                  {tech.svg}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <div className="lg:col-span-7">
-            <ul className="grid gap-4">
-              {points.map((point, index) => (
-                <Reveal key={point.title} delay={index * 0.05}>
-                  <li className="studio-card rounded-[22px] p-6">
-                    <h3 className="font-display text-lg font-bold tracking-tight text-slate-900">{point.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">{point.text}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {verifiedTechnologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-slate-200 bg-[#ffffff] px-3 py-1 font-mono text-xs text-slate-700"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
+              <footer className="mt-5 text-sm text-slate-600">
+                <strong className="block text-slate-900">{item.author}</strong>
+                {item.role[language]} · {item.company}
+              </footer>
+            </blockquote>
+          ))}
         </div>
       </Container>
     </section>
@@ -437,7 +200,7 @@ function FaqSection() {
   return (
     <section
       id="faq"
-      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-24 sm:py-28 lg:py-32"
+      className="cv-auto border-b border-slate-200 bg-[#ffffff] py-16 sm:py-20"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
@@ -460,6 +223,15 @@ function FaqSection() {
                 <MessageCircle className="h-4 w-4 text-sky-600" />
                 <span>{f.whatsappCta}</span>
               </ButtonLink>
+              {language === "fr" ? (
+                <ButtonLink
+                  href="/questions-frequentes"
+                  variant="secondary"
+                  className="mt-3 w-full sm:w-auto"
+                >
+                  Voir toutes les réponses
+                </ButtonLink>
+              ) : null}
             </div>
           </Reveal>
 

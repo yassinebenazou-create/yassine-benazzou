@@ -1,7 +1,8 @@
 import { JsonLd } from "@/components/json-ld";
 import { ServicesArchiveView } from "@/components/sections/services-views";
+import { services } from "@/data/services";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, createMetadata, pageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata() {
   const lang = await getLocale();
@@ -49,6 +50,15 @@ export default async function ServicesPage() {
           ],
           lang,
         )}
+      />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          name: "Services",
+          path: "/services",
+          lang,
+          items: services.map((item) => ({ name: item.title[lang], path: `/services/${item.slug}` })),
+        })}
       />
       <ServicesArchiveView />
     </>

@@ -1,4 +1,5 @@
 import featuredBlogContent from "@/data/featured-blog-content.json";
+import { fillPriceTokens, priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
 export type BlogSubheading = {
   title: string;
@@ -203,7 +204,7 @@ const baseBlogArticles: BlogArticle[] = [
       "Comment évaluer un développeur web freelance, comparer le taux horaire développeur web freelance au forfait et savoir combien coûte un site internet.",
     category: "Conseils & Tarifs · France & Maroc",
     publishedAt: "2026-11-22",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-29",
     readingTime: "3 min",
     intro:
       "Travailler directement avec un développeur web freelance évite les intermédiaires et accélère chaque validation. Encore faut-il comprendre comment sont structurés les tarifs et quels points techniques vérifier avant de confier votre projet.",
@@ -213,7 +214,24 @@ const baseBlogArticles: BlogArticle[] = [
         paragraphs: [
           "En France comme à l'international, deux modes de facturation coexistent : le taux horaire (ou tarif journalier moyen) adapté aux missions évolutives ou au renfort technique React / Next.js, et le devis au forfait calé sur des livrables précis pour un site vitrine ou une refonte.",
           "Combien coûte un site internet professionnel au final ? Le budget suit directement l'ampleur réelle du projet : architecture de l'information, niveau de design sur mesure, nombre de gabarits de pages, intégration bilingue et exigences de performance.",
+          "À titre indicatif, voici mes propres fourchettes pour un projet de 1 à 5 pages avec un planning standard :",
         ],
+        table: {
+          caption: "Prix indicatifs d'un site professionnel de 1 à 5 pages",
+          headers: ["Type de projet", "Maroc", "France (à distance)", "Délai"],
+          rows: (
+            [
+              ["Site vitrine", "vitrine"],
+              ["Boutique e-commerce", "ecommerce"],
+              ["Refonte de site", "redesign"],
+            ] as const
+          ).map(([label, id]) => [
+            label,
+            priceRangeLabel(id, "ma", "fr"),
+            priceRangeLabel(id, "fr", "fr"),
+            weeksLabel(id, "fr"),
+          ]),
+        },
       },
       {
         heading: "2. Vérifier des sites réellement en ligne avant de décider",
@@ -529,9 +547,12 @@ export const blogArticles = baseBlogArticles.map((article) => {
   return {
     ...article,
     ...updatedArticle,
+    ...(updatedArticle.bodyMarkdown
+      ? { bodyMarkdown: fillPriceTokens(updatedArticle.bodyMarkdown) }
+      : {}),
     slug: contentSlug,
     intro: updatedArticle.cardDescription ?? article.intro,
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-29",
     readingTime: contentSlug === "combien-coute-creation-site-web-maroc"
       ? "7 min"
       : contentSlug === "site-vitrine-ou-site-ecommerce-maroc"

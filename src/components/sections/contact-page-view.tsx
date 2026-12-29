@@ -23,7 +23,7 @@ export function ContactPageView() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] pb-16 pt-28 sm:pt-36">
+    <div className="min-h-screen bg-[#f4f7fb] pb-16 pt-28 sm:pt-36">
       <Container className="grid items-start gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
         <section className="pt-2 lg:pt-8">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#2b2ff0]">
@@ -74,6 +74,6 @@ export function ContactPageView() {
           <ContactForm />
         </section>
       </Container>
-    </main>
+    </div>
   );
 }

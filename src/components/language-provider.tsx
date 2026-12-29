@@ -35,7 +35,7 @@ const enTranslations = {
       headline: "Turn Your Online Presence Into a Business Advantage.",
       supporting: "Websites That Build Trust and Bring You Closer to Your Customers.",
       description:
-        "I help businesses establish a strong online presence, showcase their value, and turn website visitors into potential customers through strategic website design and development.",
+        "I build clear, fast websites for businesses in Morocco and abroad. Your customers understand what you do and contact you easily.",
       primaryCta: "Let's Discuss Your Project",
       secondaryCta: "Explore My Work",
       whatsappCta: "Prefer WhatsApp? Message me",
@@ -155,7 +155,7 @@ const enTranslations = {
       eyebrow: "FAQ",
       title: "Common Questions on Website Development in Morocco.",
       subtitle:
-        "Answers on process, mobile responsiveness, SEO structure, and bilingual EN / FR builds.",
+        "Prices, getting started, technology, and languages, in a few lines.",
       quickNote: "Prefer a quick chat? Ask your question directly on WhatsApp.",
       whatsappCta: "Message on WhatsApp",
     },

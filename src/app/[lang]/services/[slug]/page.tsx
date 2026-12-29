@@ -2,9 +2,10 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { ServiceDetailView } from "@/components/sections/services-views";
 import { getAllServiceSlugs, getService } from "@/data/services";
+import { serviceFaqs } from "@/data/service-faqs";
 import { localizedPath } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata, serviceJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, createMetadata, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
 
@@ -24,7 +25,10 @@ export async function generateMetadata({ params }: { params: Params }) {
 
   return createMetadata({
     lang,
-    title: service.title[lang],
+    title:
+      lang === "fr" && service.slug === "maintenance-seo"
+        ? "Référencement SEO Maroc & Maintenance"
+        : service.title[lang],
     description: service.seoDescription[lang],
     path: `/services/${service.slug}`,
   });
@@ -59,6 +63,7 @@ export default async function ServicePage({ params }: { params: Params }) {
           lang,
         })}
       />
+      {serviceFaqs[service.slug] ? <JsonLd data={faqJsonLd(serviceFaqs[service.slug][lang])} /> : null}
       <ServiceDetailView service={service} />
     </>
   );

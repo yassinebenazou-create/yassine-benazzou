@@ -47,11 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/devis",
     "/process",
     "/blog",
+    "/questions-frequentes",
     "/creation-site-web-maroc",
     "/creation-site-web-france",
     "/creation-site-web-el-jadida",
     "/creation-site-web-casablanca",
     "/creation-site-web-agadir",
+    "/creation-site-web-marrakech",
   ];
 
   const routes: Route[] = [

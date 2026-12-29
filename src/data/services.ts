@@ -297,7 +297,7 @@ export const services: Service[] = [
     number: "06",
     title: {
       en: "Website Maintenance & SEO",
-      fr: "Maintenance Web & SEO",
+      fr: "Référencement SEO & Maintenance Web",
     },
     eyebrow: {
       en: "Speed & Visibility",
@@ -309,7 +309,7 @@ export const services: Service[] = [
     },
     seoDescription: {
       en: "Website maintenance and technical SEO services in Morocco. Structured metadata, sitemap hygiene, speed tuning, and bilingual EN/FR search foundations.",
-      fr: "Maintenance de site web et SEO technique au Maroc : balises structurées, sitemap, optimisation vitesse et suivi technique continu.",
+      fr: "Référencement SEO au Maroc et maintenance de site web : corrections techniques, vitesse, contenus qui répondent aux recherches et suivi régulier.",
     },
     benefits: {
       en: ["Stronger search hygiene", "Consistent uptime", "Bilingual EN / FR structure"],

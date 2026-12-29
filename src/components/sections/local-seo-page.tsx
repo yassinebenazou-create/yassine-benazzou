@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero, SectionHeader } from "@/components/ui";
 import { siteConfig, whatsappUrl } from "@/config/site";
 import { services } from "@/data/services";
+import { priceRangeLabel, weeksLabel } from "@/lib/pricing";
 import { breadcrumbJsonLd, faqJsonLd, localServiceJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ const regionalLinks = [
   { label: "France", href: "/creation-site-web-france" },
   { label: "El Jadida", href: "/creation-site-web-el-jadida" },
   { label: "Casablanca", href: "/creation-site-web-casablanca" },
+  { label: "Marrakech", href: "/creation-site-web-marrakech" },
   { label: "Agadir", href: "/creation-site-web-agadir" },
 ];
 
@@ -43,7 +45,7 @@ export function LocalSeoPage({
   relatedProject,
   relatedProjects,
   relatedGuide,
-  faqs,
+  faqs: pageFaqs,
 }: {
   location: string;
   areaServed: string;
@@ -80,6 +82,19 @@ export function LocalSeoPage({
   const breadcrumbs = [
     { name: "Accueil", href: "/" },
     { name: `Création site web ${location}`, href: path },
+  ];
+
+  const faqs: LocalFaqItem[] = [
+    {
+      question: `Combien coûte la création d'un site web ${inLocation} ?`,
+      answer: `À titre indicatif, un site vitrine de 1 à 5 pages coûte de ${priceRangeLabel("vitrine", "ma", "fr")} (${weeksLabel("vitrine", "fr")}) et une boutique e-commerce de ${priceRangeLabel("ecommerce", "ma", "fr")} (${weeksLabel("ecommerce", "fr")}). Le devis ferme suit un premier échange.`,
+    },
+    {
+      question: `Agence web ou freelance ${inLocation} : que choisir ?`,
+      answer:
+        "Je suis développeur freelance, pas une agence : vous parlez directement à la personne qui fait votre site. C'est adapté à un site vitrine, une refonte ou une petite boutique. Pour une vidéo, un branding complet et de grosses campagnes en même temps, une agence sera plus indiquée.",
+    },
+    ...pageFaqs,
   ];
 
   const selectedServices = serviceSlugs
@@ -140,7 +155,7 @@ export function LocalSeoPage({
               {relatedProjects && relatedProjects.length > 0 ? (
                 <div className="mt-8 rounded-2xl border border-sky-400/25 bg-sky-600/[0.05] p-5">
                   <p className="text-xs font-medium text-sky-700">
-                    Études de cas livrées au Maroc
+                    {isCountry ? "Études de cas livrées au Maroc" : `Sites réalisés pour ${location}`}
                   </p>
                   <ul className="mt-3 space-y-2.5 text-sm">
                     {relatedProjects.map((proj) => (

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero } from "@/components/ui";
 import { blogArticles, getBlogArticle } from "@/data/articles";
+import { quickAnswers } from "@/data/questions";
 import { requireFrench } from "@/i18n/server";
 import { articleJsonLd, breadcrumbJsonLd, createMetadata, faqJsonLd } from "@/lib/seo";
 
@@ -75,6 +76,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           datePublished: article.publishedAt,
           dateModified: article.updatedAt,
           inLanguage: "fr",
+          image: article.coverImage,
         })}
       />
       {article.faqs && article.faqs.length > 0 ? (
@@ -106,6 +108,15 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
               <span>Tous les guides</span>
             </Link>
           </div>
+
+          {quickAnswers[article.slug] ? (
+            <section className="mb-10 rounded-[24px] border border-sky-400/25 bg-sky-600/[0.06] p-6 sm:p-8">
+              <h2 className="font-display text-lg font-bold text-sky-700">Réponse rapide</h2>
+              <p className="mt-2 text-lg leading-relaxed text-slate-900">
+                {quickAnswers[article.slug]}
+              </p>
+            </section>
+          ) : null}
 
           {article.bodyMarkdown ? (
             <BlogMarkdown content={article.bodyMarkdown} />
