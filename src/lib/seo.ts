@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { verifiedTechnologies } from "@/data/content";
+import { projectTypeConfigs } from "@/data/devis";
 import {
   localizedPath,
   locales,
@@ -107,6 +109,8 @@ export function createMetadata({
   };
 }
 
+const allMadPrices = projectTypeConfigs.flatMap((item) => item.pricing.ma);
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -116,6 +120,7 @@ export function organizationJsonLd() {
         "@id": `${siteConfig.url}/#person`,
         name: siteConfig.author.name,
         jobTitle: siteConfig.author.jobTitle,
+        knowsAbout: verifiedTechnologies,
         url: siteConfig.url,
         image: absoluteUrl("/profile/yassine-benazzou.webp"),
         mainEntityOfPage: siteConfig.url,
@@ -147,6 +152,7 @@ export function organizationJsonLd() {
           addressLocality: siteConfig.city,
           addressCountry: "MA",
         },
+        priceRange: `${Math.min(...allMadPrices)}–${Math.max(...allMadPrices)} MAD`,
         areaServed: ["Morocco", "France", "Belgium", "Canada", "United Arab Emirates", "Worldwide"],
         founder: { "@id": `${siteConfig.url}/#person` },
         availableLanguage: ["English", "French"],
@@ -174,6 +180,82 @@ export function breadcrumbJsonLd(items: { name: string; href: string }[], lang: 
       position: index + 1,
       name: item.name,
       item: absoluteUrl(localizedPath(item.href, lang)),
+    })),
+  };
+}
+
+/** Page-level type (ContactPage, ProfilePage, CollectionPage, Blog) linked to the site and its author. */
+export function pageJsonLd({
+  type,
+  name,
+  path,
+  lang,
+  items,
+}: {
+  type: "ContactPage" | "ProfilePage" | "CollectionPage" | "Blog";
+  name: string;
+  path: string;
+  lang: Locale;
+  items?: { name: string; path: string }[];
+}) {
+  const url = absoluteUrl(localizedPath(path, lang));
+  const person = { "@id": `${siteConfig.url}/#person` };
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    name,
+    url,
+    inLanguage: lang,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    ...(type === "ContactPage" || type === "ProfilePage" ? { mainEntity: person } : {}),
+    ...(type === "Blog"
+      ? {
+          author: person,
+          blogPost: items?.map((item) => ({
+            "@type": "BlogPosting",
+            headline: item.name,
+            url: absoluteUrl(localizedPath(item.path, lang)),
+          })),
+        }
+      : {}),
+    ...(type === "CollectionPage" && items
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: items.map((item, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.name,
+              url: absoluteUrl(localizedPath(item.path, lang)),
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+type PriceBounds = { min: number; max: number };
+
+/** Indicative price ranges of /tarifs, as shown on the page. */
+export function pricingJsonLd(
+  plans: { name: string; description: string; ma: PriceBounds; fr: PriceBounds }[],
+  lang: Locale,
+) {
+  const offer = (range: PriceBounds, priceCurrency: "MAD" | "EUR") => ({
+    "@type": "AggregateOffer",
+    lowPrice: range.min,
+    highPrice: range.max,
+    priceCurrency,
+  });
+  return {
+    "@context": "https://schema.org",
+    "@graph": plans.map((plan) => ({
+      "@type": "Service",
+      name: plan.name,
+      description: plan.description,
+      url: absoluteUrl(localizedPath("/tarifs", lang)),
+      provider: { "@id": `${siteConfig.url}/#person` },
+      offers: [offer(plan.ma, "MAD"), offer(plan.fr, "EUR")],
     })),
   };
 }
@@ -245,6 +327,7 @@ export function articleJsonLd({
   datePublished,
   dateModified,
   inLanguage = "fr",
+  image = "/opengraph-image",
 }: {
   headline: string;
   description: string;
@@ -252,6 +335,7 @@ export function articleJsonLd({
   datePublished: string;
   dateModified: string;
   inLanguage?: string;
+  image?: string;
 }) {
   const url = absoluteUrl(path);
   return {
@@ -261,7 +345,7 @@ export function articleJsonLd({
     description,
     url,
     mainEntityOfPage: url,
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl(image),
     datePublished,
     dateModified,
     inLanguage,

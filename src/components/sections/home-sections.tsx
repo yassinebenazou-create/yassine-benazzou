@@ -4,13 +4,15 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "@/components/localized-link";
 import { useEffect, useState } from "react";
-import { ArrowRight, MessageCircle, ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
 import { Tilt3D } from "@/components/tilt-3d";
 import { ButtonLink, Container } from "@/components/ui";
 import { siteConfig, whatsappUrl } from "@/config/site";
+import { projects } from "@/data/projects";
+import { startingPriceLabel } from "@/lib/pricing";
 
 const HomeBelowFold = dynamic(
   () => import("./home-below-fold").then((mod) => mod.HomeBelowFold),
@@ -32,7 +34,6 @@ export function HomeSections() {
 function HeroSection() {
   const { content } = useLanguage();
   const h = content.hero;
-  const valueIcons = [ShieldCheck, Users, TrendingUp];
 
   return (
     <section id="home" className="hero-section relative overflow-x-clip pt-24 sm:pt-28 lg:pt-32">
@@ -62,11 +63,7 @@ function HeroSection() {
               {h.headlineLead} <span className="text-accent">{h.headlineAccent}</span>
             </h1>
 
-            <p className="mt-5 max-w-[36ch] text-pretty text-xl font-bold leading-snug tracking-[-0.01em] text-[color:var(--foreground)] sm:text-[1.45rem]">
-              {h.supporting}
-            </p>
-
-            <p className="mt-4 max-w-[52ch] text-pretty text-base leading-relaxed text-[color:var(--body)] sm:text-lg">
+            <p className="mt-5 max-w-[46ch] text-pretty text-base leading-relaxed text-[color:var(--body)] sm:text-lg">
               {h.description}
             </p>
 
@@ -86,22 +83,6 @@ function HeroSection() {
               </Link>
             </div>
 
-            <ul className="mt-9 grid w-full gap-4 sm:grid-cols-3 sm:gap-5" aria-label={h.valuesAria}>
-              {h.valueTitles.map((title, index) => {
-                const Icon = valueIcons[index] ?? ShieldCheck;
-                return (
-                  <li key={title} className="hero-value flex items-start gap-3 sm:flex-col sm:gap-2.5">
-                    <span className="glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[color:var(--accent)]" aria-hidden="true">
-                      <Icon className="h-5 w-5" strokeWidth={2.2} />
-                    </span>
-                    <span>
-                      <strong className="block text-[0.98rem] font-bold leading-tight text-[color:var(--foreground)]">{title}</strong>
-                      <span className="mt-1 block text-sm leading-snug text-[color:var(--muted)]">{h.valueTexts[index]}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
         </div>
 
@@ -151,9 +132,9 @@ const statIcons = {
 function StatsBar() {
   const { language, content } = useLanguage();
   const french = language === "fr";
-  // Only facts the site can back: 13 projects are listed in src/data/projects.ts.
+  // Counted from the portfolio, so visitors can check every one of them.
   const stats = [
-    { icon: statIcons.briefcase, value: "13", label: french ? "Sites livrés" : "Websites delivered" },
+    { icon: statIcons.briefcase, value: String(projects.length), label: french ? "Sites livrés, à voir en ligne" : "Websites delivered, live online" },
     { icon: statIcons.check, value: "MA · FR", label: french ? "Maroc, France & international" : "Morocco, France & worldwide" },
     { icon: statIcons.bolt, value: "1:1", label: french ? "Contact direct, sans intermédiaire" : "Direct contact, no middleman" },
   ];
@@ -198,56 +179,46 @@ const serviceIcons = {
 function WhatIDoSection() {
   const { language } = useLanguage();
   const french = language === "fr";
-  const problemLabel = french ? "Le problème" : "The problem";
-  const benefitLabel = french ? "Ce que vous gagnez" : "What you get";
   const cards = [
     {
       icon: serviceIcons.laptop,
       href: "/services/business-website-development",
       title: french ? "Sites Web Professionnels" : "Professional Business Websites",
-      problem: french
-        ? "Votre entreprise est difficile à trouver ou paraît moins professionnelle en ligne qu'en réalité."
-        : "Your business is hard to find, or looks less professional online than it is in real life.",
       benefit: french
         ? "Un site qui renforce votre crédibilité et explique clairement votre valeur."
         : "A website that builds credibility and clearly communicates your value.",
-      cta: french ? "Créer mon site professionnel" : "Get a business website",
+      price: startingPriceLabel("vitrine", language),
+      cta: french ? "Voir ce service" : "See this service",
     },
     {
       icon: serviceIcons.phone,
       href: "/services/landing-page",
       title: french ? "Sites Qui Génèrent des Demandes" : "Lead Generation Websites",
-      problem: french
-        ? "Des visiteurs arrivent sur votre site, puis repartent sans vous contacter."
-        : "Visitors land on your site, look around, and leave without contacting you.",
       benefit: french
         ? "Des pages pensées pour encourager appels, demandes de devis et messages."
         : "Pages designed to encourage calls, quote requests, and messages.",
-      cta: french ? "Recevoir plus de demandes" : "Get more inquiries",
+      price: undefined,
+      cta: french ? "Voir ce service" : "See this service",
     },
     {
       icon: serviceIcons.cart,
       href: "/services/ecommerce",
       title: french ? "Solutions E-commerce" : "E-commerce Solutions",
-      problem: french
-        ? "Vendre par messages et par téléphone prend du temps et limite le nombre de clients servis."
-        : "Selling through messages and phone calls takes time and limits how many customers you can serve.",
       benefit: french
         ? "Une boutique en ligne où vos clients découvrent et commandent facilement."
         : "An online store where customers browse your products and order easily.",
-      cta: french ? "Vendre en ligne" : "Start selling online",
+      price: startingPriceLabel("ecommerce", language),
+      cta: french ? "Voir ce service" : "See this service",
     },
     {
       icon: serviceIcons.card,
       href: "/devis",
       title: french ? "Solutions Sur Mesure & Automatisation" : "Custom Digital Solutions & Automation",
-      problem: french
-        ? "Votre équipe perd du temps sur des tâches répétitives et des demandes qui reviennent."
-        : "Your team loses hours on repetitive tasks and the same requests, again and again.",
       benefit: french
         ? "Des outils et intégrations pratiques qui simplifient votre quotidien."
         : "Practical tools and integrations that simplify your daily workflow.",
-      cta: french ? "Parler d'un outil sur mesure" : "Discuss a custom tool",
+      price: startingPriceLabel("webapp", language),
+      cta: french ? "Estimer mon projet" : "Estimate my project",
     },
   ];
 
@@ -269,8 +240,8 @@ function WhatIDoSection() {
             </h2>
             <p className="mt-4 max-w-[58ch] text-lg leading-snug text-[color:var(--body)]">
               {french
-                ? "Création de site web, génération de demandes, e-commerce ou outils sur mesure : chaque projet part d'un besoin concret de votre activité, pas d'une technologie."
-                : "Every project starts with a business problem, not a technology. Here is how I help businesses like yours."}
+                ? "Choisissez ce dont vous avez besoin. Les prix sont indicatifs, pour le Maroc."
+                : "Pick what you need. Prices are indicative, for Morocco."}
             </p>
           </div>
           <Link
@@ -288,20 +259,22 @@ function WhatIDoSection() {
               <Tilt3D max={10}>
                 <Link
                   href={card.href}
-                  className="service-card glass glass-3d group relative flex h-full flex-col rounded-3xl p-5 pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="service-card glass glass-3d group relative flex h-full items-center gap-4 rounded-3xl p-5 sm:flex-col sm:items-stretch sm:gap-0 sm:pb-6 transition duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 >
                   <span className="service-ill" data-depth style={{ ["--d" as string]: 46 }}>
                     <Image src={card.icon.src} alt="" width={card.icon.width} height={card.icon.height} sizes="160px" className="service-icon-img" />
                   </span>
-                  <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] text-[color:var(--foreground)]">{card.title}</h3>
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--muted)]">{problemLabel}</p>
-                  <p className="mt-1 text-[0.95rem] leading-snug text-[color:var(--body)]">{card.problem}</p>
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--accent)]">{benefitLabel}</p>
-                  <p className="mt-1 text-[0.95rem] font-medium leading-snug text-[color:var(--foreground)]">{card.benefit}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.95rem] font-bold text-[color:var(--accent)]">
+                  <div className="flex min-w-0 flex-1 flex-col">
+                  <h3 className="sm:mt-3 text-lg font-bold leading-snug tracking-[-0.01em] text-[color:var(--foreground)]">{card.title}</h3>
+                  <p className="mt-2 text-base leading-snug text-[color:var(--body)]">{card.benefit}</p>
+                  {card.price ? (
+                    <p className="mt-3 text-base font-bold text-[color:var(--foreground)]">{card.price}</p>
+                  ) : null}
+                  <span className="mt-auto inline-flex items-center gap-2 pt-3 sm:pt-5 text-[0.95rem] font-bold text-[color:var(--accent)]">
                     {card.cta}
                     <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
                   </span>
+                  </div>
                 </Link>
               </Tilt3D>
             </Reveal>
@@ -384,47 +357,44 @@ function TrustBarSection() {
           </a>
         </div>
 
-        <div className="client-marquee-viewport mt-10 sm:mt-12" aria-label={french ? "Logos des projets accompagnés" : "Client project logos"}>
-          <div className="client-marquee-track">
-            {[false, true].map((isDuplicate, setIndex) => (
-              <div key={setIndex} className="client-marquee-group" aria-hidden={isDuplicate}>
-                {clients.map((client) => {
-                  const brand = (
-                    <>
-                      {client.logo ? (
-                        <span className={`flex h-[68px] w-24 items-center justify-center ${client.name === "Lux Time Cars" ? "rounded-md bg-zinc-900 p-1" : ""}`}>
-                          <Image src={client.logo} alt="" width={96} height={68} style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
-                        </span>
-                      ) : (
-                        <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" className="h-16 w-16 text-[#0EA5E9] transition-transform duration-300 group-hover:scale-105">
-                          <circle cx="71" cy="22" r="8" fill="#93C5FD" />
-                          <path d="M8 55 29 29l15 18 12-14 27 31H8Z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
-                          <path d="m20 52 9-11 8 9m16 2 3-4 8 9" stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round" />
-                          <circle cx="30" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
-                          <circle cx="68" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
-                          <path d="m30 69 12-16 14 16H30Zm12-16h13l7 7m-19-7-4-7h-8" stroke="#173652" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      )}
-                      <span className="mt-3 text-center text-sm font-bold text-[#173652] sm:text-base">{client.name}</span>
-                    </>
-                  );
-
-                  const itemClass = "group client-marquee-item flex min-h-32 flex-col items-center justify-center text-center transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-offset-4";
-
-                  return client.href ? (
-                    <Link key={client.name} href={client.href} className={itemClass} tabIndex={isDuplicate ? -1 : undefined}>
-                      {brand}
-                    </Link>
+        <ul
+          className="mt-8 grid grid-cols-4 items-start gap-x-3 gap-y-6 lg:grid-cols-8"
+          aria-label={french ? "Logos des projets accompagnés" : "Client project logos"}
+        >
+          {clients.map((client) => {
+              const brand = (
+                <>
+                  {client.logo ? (
+                    <span className={`flex h-[68px] w-full max-w-24 items-center justify-center ${client.name === "Lux Time Cars" ? "rounded-md bg-zinc-900 p-1" : ""}`}>
+                      <Image src={client.logo} alt="" width={96} height={68} style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
+                    </span>
                   ) : (
-                    <div key={client.name} className={itemClass}>
-                      {brand}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
+                    <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" className="h-16 w-16 text-[#0EA5E9] transition-transform duration-300 group-hover:scale-105">
+                      <circle cx="71" cy="22" r="8" fill="#93C5FD" />
+                      <path d="M8 55 29 29l15 18 12-14 27 31H8Z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
+                      <path d="m20 52 9-11 8 9m16 2 3-4 8 9" stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round" />
+                      <circle cx="30" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
+                      <circle cx="68" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
+                      <path d="m30 69 12-16 14 16H30Zm12-16h13l7 7m-19-7-4-7h-8" stroke="#173652" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                  <span className="mt-2 text-center text-xs font-bold leading-snug text-[#173652] sm:text-sm">{client.name}</span>
+                </>
+              );
+
+            return (
+              <li key={client.name}>
+                {client.href ? (
+                  <Link href={client.href} className="group flex flex-col items-center rounded-lg text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-offset-4">
+                    {brand}
+                  </Link>
+                ) : (
+                  <div className="group flex flex-col items-center text-center">{brand}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );

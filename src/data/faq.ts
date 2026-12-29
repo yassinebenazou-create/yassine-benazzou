@@ -1,9 +1,21 @@
+import { priceRangeLabel } from "@/lib/pricing";
+
 export type FaqItem = {
   question: { en: string; fr: string };
   answer: { en: string; fr: string };
 };
 
 export const faqItems: FaqItem[] = [
+  {
+    question: {
+      en: "How much does a website cost in Morocco?",
+      fr: "Combien coûte un site web au Maroc ?",
+    },
+    answer: {
+      en: `As an indication, a 1 to 5 page business website costs ${priceRangeLabel("vitrine", "ma", "en")}, and an e-commerce store ${priceRangeLabel("ecommerce", "ma", "en")}. The fixed quote depends on your pages, languages, and features.`,
+      fr: `À titre indicatif, un site vitrine de 1 à 5 pages coûte de ${priceRangeLabel("vitrine", "ma", "fr")} et une boutique e-commerce de ${priceRangeLabel("ecommerce", "ma", "fr")}. Le devis ferme dépend de vos pages, langues et fonctionnalités.`,
+    },
+  },
   {
     question: {
       en: "How do I start a website project with a freelance web developer in Morocco?",

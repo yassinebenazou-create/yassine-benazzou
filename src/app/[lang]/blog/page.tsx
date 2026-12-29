@@ -1,7 +1,8 @@
 import { JsonLd } from "@/components/json-ld";
 import { BlogArchiveView } from "@/components/sections/blog-archive-view";
 import { requireFrench } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { blogArticles } from "@/data/articles";
+import { breadcrumbJsonLd, createMetadata, pageJsonLd } from "@/lib/seo";
 
 export const metadata = createMetadata({
   lang: "fr",
@@ -33,6 +34,15 @@ export default async function BlogPage() {
           ],
           "fr",
         )}
+      />
+      <JsonLd
+        data={pageJsonLd({
+          type: "Blog",
+          name: "Guides Web, Prix & SEO",
+          path: "/blog",
+          lang: "fr",
+          items: blogArticles.map((item) => ({ name: item.title, path: `/blog/${item.slug}` })),
+        })}
       />
       <BlogArchiveView />
     </>

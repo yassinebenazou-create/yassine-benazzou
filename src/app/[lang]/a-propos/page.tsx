@@ -5,7 +5,7 @@ import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero, SectionHeader } from "@/components/ui";
 import { verifiedTechnologies, whyWorkWithMeItems, workProcessSteps } from "@/data/content";
 import { getLocale } from "@/i18n/server";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, createMetadata, pageJsonLd } from "@/lib/seo";
 
 const copy = {
   en: {
@@ -92,6 +92,7 @@ export default async function AboutPage() {
           lang,
         )}
       />
+      <JsonLd data={pageJsonLd({ type: "ProfilePage", name: c.crumb, path: "/a-propos", lang })} />
       <PageHero
         eyebrow={c.eyebrow}
         title={c.title}
