@@ -41,6 +41,12 @@ export const questionGroups: QuestionGroup[] = [
         link: { label: "Voir le service maintenance", href: "/services/maintenance-seo" },
       },
       {
+        id: "paiement-en-deux-fois",
+        question: "Peut-on payer son site web en plusieurs fois ?",
+        answer: "Oui, chez moi en deux fois : 50 % pour démarrer le projet, puis 50 % à la livraison du site.",
+        link: { label: "Voir les tarifs", href: "/tarifs" },
+      },
+      {
         id: "prix-france",
         question: "Combien coûte un site web pour une entreprise en France ?",
         answer: `Pour un projet réalisé à distance depuis le Maroc, un site vitrine de 1 à 5 pages coûte de ${price("vitrine", "fr")} et une boutique e-commerce de ${price("ecommerce", "fr")}, à titre indicatif.`,

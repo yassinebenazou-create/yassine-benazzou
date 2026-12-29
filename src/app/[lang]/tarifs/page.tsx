@@ -1,12 +1,14 @@
 import { CheckCircle2 } from "lucide-react";
+import { AnswerList } from "@/components/answer-list";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero } from "@/components/ui";
 import { planPriceRange, pricingPlansByLocale } from "@/data/pricing";
+import { reassuranceItems } from "@/data/reassurance";
 import { getLocale } from "@/i18n/server";
 import { formatPriceRange } from "@/lib/pricing";
-import { breadcrumbJsonLd, createMetadata, pricingJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, createMetadata, faqJsonLd, pricingJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const copy = {
@@ -88,6 +90,7 @@ export default async function PricingPage() {
           lang,
         )}
       />
+      <JsonLd data={faqJsonLd(reassuranceItems[lang])} />
       <PageHero
         eyebrow={c.eyebrow}
         title={c.title}
@@ -165,6 +168,11 @@ export default async function PricingPage() {
               </article>
             ))}
           </div>
+
+          <h2 className="font-display mb-6 mt-16 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            {lang === "fr" ? "Avant de signer, vous vous demandez peut-être" : "Questions you may have before signing"}
+          </h2>
+          <AnswerList items={reassuranceItems[lang]} />
         </Container>
       </section>
 
