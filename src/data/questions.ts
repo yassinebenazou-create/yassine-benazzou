@@ -1,3 +1,4 @@
+import { accountantPrices } from "@/data/article-expert-comptable";
 import { priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
 export type AnsweredQuestion = {
@@ -38,6 +39,12 @@ export const questionGroups: QuestionGroup[] = [
         answer:
           "Deux frais reviennent toujours : le nom de domaine et l'hébergement. La maintenance (mises à jour, sauvegardes, petites modifications) s'ajoute si vous la confiez à un prestataire. Demandez le prix de renouvellement, car il est souvent plus élevé que le prix de la première année.",
         link: { label: "Voir le service maintenance", href: "/services/maintenance-seo" },
+      },
+      {
+        id: "paiement-en-deux-fois",
+        question: "Peut-on payer son site web en plusieurs fois ?",
+        answer: "Oui, chez moi en deux fois : 50 % pour démarrer le projet, puis 50 % à la livraison du site.",
+        link: { label: "Voir les tarifs", href: "/tarifs" },
       },
       {
         id: "prix-france",
@@ -180,8 +187,7 @@ export const quickAnswers: Record<string, string> = {
     "Vérifiez trois choses : des sites déjà en ligne que vous pouvez tester sur votre téléphone, un devis écrit avec un périmètre précis, et un nom de domaine enregistré à votre nom.",
   "creation-site-web-hotel":
     "Un bon site d'hôtel ou de riad montre les chambres en belles photos, s'ouvre vite sur mobile, existe en français et en anglais, et garde un bouton de réservation toujours visible. Il complète Booking et les autres plateformes en apportant des réservations directes.",
-  "creation-site-web-expert-comptable":
-    "Un site de cabinet comptable doit dire à qui vous vous adressez, présenter vos missions, montrer les experts et proposer une prise de rendez-vous simple. Un lien vers votre espace client existant suffit pour le reste.",
+  "creation-site-web-expert-comptable": `Un site internet pour expert-comptable coûte de ${accountantPrices.smallFr} en France (${accountantPrices.smallMa} au Maroc) pour 1 à 5 pages, en 2 à 3 semaines. Il présente vos missions par type de client, votre équipe et un bouton de rendez-vous.`,
   "freelance-ou-agence-web-maroc":
     "Choisissez un freelance pour un site vitrine, une refonte ou une petite boutique, avec un seul interlocuteur. Choisissez une agence si vous avez besoin en même temps de vidéo, de branding et de grandes campagnes publicitaires.",
 };

@@ -206,7 +206,7 @@ export default async function FranceLandingPage() {
                 Voir les réalisations clients
               </ButtonLink>
               <ButtonLink href="/blog/creation-site-web-expert-comptable" variant="secondary" className="w-full shrink-0 sm:w-fit">
-                Guide cabinets comptables
+                Site internet expert-comptable
               </ButtonLink>
               <ButtonLink href="/blog/creation-site-web-hotel" variant="secondary" className="w-full shrink-0 sm:w-fit">
                 Guide sites hôteliers

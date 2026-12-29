@@ -115,6 +115,12 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
               <p className="mt-2 text-lg leading-relaxed text-slate-900">
                 {quickAnswers[article.slug]}
               </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <ButtonLink href="/devis">Estimer mon budget</ButtonLink>
+                <ButtonLink href="/contact" variant="secondary">
+                  Demander un devis
+                </ButtonLink>
+              </div>
             </section>
           ) : null}
 
