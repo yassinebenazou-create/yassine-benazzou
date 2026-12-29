@@ -43,10 +43,11 @@ export function Navbar() {
     { key: "services", href: "/services", label: content.nav.services, match: (p) => p.startsWith("/services") },
     { key: "projects", href: "/realisations", label: content.nav.projects, match: (p) => p.startsWith("/realisations") },
     { key: "pricing", href: "/tarifs", label: french ? "Tarifs" : "Pricing", match: (p) => p.startsWith("/tarifs") },
-    // The question page and the blog are written in French only.
-    french
-      ? { key: "questions", href: "/questions-frequentes", label: "Questions", match: (p) => p.startsWith("/questions-frequentes") }
-      : { key: "blog", href: "/blog", label: content.nav.blog, match: (p) => p.startsWith("/blog") },
+    { key: "blog", href: "/blog", label: content.nav.blog, match: (p) => p.startsWith("/blog") },
+    // The question page is written in French only, so it shows in the French menu only.
+    ...(french
+      ? [{ key: "questions", href: "/questions-frequentes", label: "Questions", match: (p: string) => p.startsWith("/questions-frequentes") }]
+      : []),
     { key: "about", href: "/a-propos", label: content.nav.about, match: (p) => p.startsWith("/a-propos") },
     { key: "contact", href: "/contact", label: "Contact", match: (p) => p.startsWith("/contact") },
   ];
@@ -83,7 +84,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center rounded-full px-5 py-2 text-[0.95rem] font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
+                  "inline-flex items-center whitespace-nowrap rounded-full px-4 py-2 text-[0.95rem] min-[1360px]:px-5 font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
                   active
                     ? "bg-[color:var(--accent)] text-white shadow-[0_8px_18px_-6px_rgba(43,47,240,0.7)]"
                     : "text-[color:var(--foreground)] hover:text-[color:var(--accent)]",
