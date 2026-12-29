@@ -17,7 +17,7 @@ function formatNumber(value: number, lang: Locale) {
   return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
 }
 
-/** `4 500 à 7 500 MAD` / `MAD 4,500 to 7,500`, or the same in euros. */
+/** `5 000 à 10 000 MAD` / `MAD 5,000 to 10,000`, or the same in euros. */
 export function formatPriceRange(range: [number, number], market: "ma" | "fr", lang: Locale) {
   const [min, max] = range.map((value) => formatNumber(value, lang));
   if (lang === "fr") return `${min} à ${max}\u00a0${market === "ma" ? "MAD" : "€"}`;
@@ -28,7 +28,7 @@ export function priceRangeLabel(id: EstimatorProjectType, market: "ma" | "fr", l
   return formatPriceRange(basePrice(id)[market], market, lang);
 }
 
-/** `Dès 4 500 MAD` / `From MAD 4,500`: lowest indicative price in Morocco. */
+/** `Dès 5 000 MAD` / `From MAD 5,000`: lowest indicative price in Morocco. */
 export function startingPriceLabel(id: EstimatorProjectType, lang: Locale) {
   const min = formatNumber(basePrice(id).ma[0], lang);
   return lang === "fr" ? `Dès ${min}\u00a0MAD` : `From MAD ${min}`;
