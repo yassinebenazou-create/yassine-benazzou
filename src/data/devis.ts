@@ -15,6 +15,7 @@ export type PriceRange = {
   weeks: [number, number];
 };
 
+// Moroccan prices (ma) follow the ranges published by Moroccan agencies and freelancers, December 2026.
 export const projectTypeConfigs: {
   id: EstimatorProjectType;
   contactTypeIndex: number;
@@ -30,7 +31,7 @@ export const projectTypeConfigs: {
       fr: "Présentation claire, crédibilité et capture de prospects",
       en: "Clear service positioning, credibility, and lead capture",
     },
-    pricing: { ma: [4500, 7500], fr: [950, 1600], weeks: [2, 3] },
+    pricing: { ma: [5000, 10000], fr: [950, 1600], weeks: [2, 3] },
   },
   {
     id: "ecommerce",
@@ -40,7 +41,7 @@ export const projectTypeConfigs: {
       fr: "Catalogue produits, panier et tunnel de commande mobile",
       en: "Product catalog, cart, and streamlined mobile checkout",
     },
-    pricing: { ma: [8000, 14000], fr: [1800, 3200], weeks: [3, 5] },
+    pricing: { ma: [12000, 25000], fr: [1800, 3200], weeks: [3, 5] },
   },
   {
     id: "webapp",
@@ -50,7 +51,7 @@ export const projectTypeConfigs: {
       fr: "Architecture React/Next.js avancée, espace client ou logique métier",
       en: "Bespoke React/Next.js build, custom flows, or interactive tools",
     },
-    pricing: { ma: [12000, 22000], fr: [2500, 4800], weeks: [4, 7] },
+    pricing: { ma: [20000, 50000], fr: [2500, 4800], weeks: [4, 7] },
   },
   {
     id: "redesign",
@@ -60,7 +61,7 @@ export const projectTypeConfigs: {
       fr: "Modernisation UI/mobile, refonte de structure et préservation SEO",
       en: "Modern UI overhaul, speed upgrade, and SEO URL preservation",
     },
-    pricing: { ma: [4000, 7000], fr: [850, 1500], weeks: [2, 3] },
+    pricing: { ma: [6000, 12000], fr: [850, 1500], weeks: [2, 3] },
   },
 ];
 
@@ -86,7 +87,7 @@ export const scopeConfigs: {
       fr: "Plusieurs pages services, études de cas et pages locales dédiées",
       en: "Multiple service pages, case studies, or regional sections",
     },
-    pricing: { ma: [2000, 3500], fr: [450, 800], weeks: [1, 2] },
+    pricing: { ma: [4000, 8000], fr: [450, 800], weeks: [1, 2] },
   },
   {
     id: "advanced",
@@ -98,7 +99,7 @@ export const scopeConfigs: {
       fr: "Gabarits personnalisés complets avec gestion de contenus éditoriaux",
       en: "Full custom page system with structured editorial content engine",
     },
-    pricing: { ma: [4500, 7500], fr: [1000, 1800], weeks: [2, 3] },
+    pricing: { ma: [8000, 15000], fr: [1000, 1800], weeks: [2, 3] },
   },
 ];
 
