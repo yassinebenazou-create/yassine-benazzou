@@ -58,6 +58,8 @@ export function GET() {
     link("Création de site web au Maroc", "/creation-site-web-maroc"),
     link("Création de site web à El Jadida", "/creation-site-web-el-jadida"),
     link("Création de site web à Casablanca", "/creation-site-web-casablanca"),
+    link("Création de site web à Rabat", "/creation-site-web-rabat"),
+    link("Création de site web à Tanger", "/creation-site-web-tanger"),
     link("Création de site web à Marrakech", "/creation-site-web-marrakech"),
     link("Création de site web à Agadir", "/creation-site-web-agadir"),
     link("Développeur web freelance pour la France", "/creation-site-web-france"),

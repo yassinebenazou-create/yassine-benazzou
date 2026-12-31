@@ -53,7 +53,7 @@ export async function generateMetadata() {
         lang,
         title: "Développeur Next.js & Full-Stack Freelance",
         description:
-          "Yassine Benazzou — développeur Next.js freelance et web designer full-stack au Maroc, créateur de sites rapides et responsives pour les entreprises en croissance.",
+          "Yassine Benazzou, développeur web freelance à El Jadida, au Maroc. Je crée des sites rapides et clairs pour les entreprises, sous Next.js ou WordPress.",
         path: "/a-propos",
         keywords: [
           "Développeur Full Stack freelance",

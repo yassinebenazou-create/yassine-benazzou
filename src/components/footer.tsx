@@ -15,6 +15,8 @@ const areaLinks = [
   { label: "Création site web Maroc", href: "/creation-site-web-maroc" },
   { label: "Création site web El Jadida", href: "/creation-site-web-el-jadida" },
   { label: "Création site web Casablanca", href: "/creation-site-web-casablanca" },
+  { label: "Création site web Rabat", href: "/creation-site-web-rabat" },
+  { label: "Création site web Tanger", href: "/creation-site-web-tanger" },
   { label: "Création site web Marrakech", href: "/creation-site-web-marrakech" },
   { label: "Création site web Agadir", href: "/creation-site-web-agadir" },
   { label: "Développeur web freelance France", href: "/creation-site-web-france" },

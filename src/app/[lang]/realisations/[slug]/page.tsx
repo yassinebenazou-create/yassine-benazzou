@@ -11,6 +11,12 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
+/** Google cuts descriptions around 160 characters: stop at a whole word before that. */
+function shortDescription(text: string) {
+  if (text.length <= 160) return text;
+  return `${text.slice(0, 156).replace(/[\s,;:]+\S*$/, "")}…`;
+}
+
 export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -26,7 +32,7 @@ export async function generateMetadata({ params }: { params: Params }) {
       lang,
       title: `${project.name} | ${project.industry.fr}`,
       absoluteTitle: `${project.name} — Étude de cas | Yassine Benazzou`,
-      description: project.summary.fr,
+      description: shortDescription(project.summary.fr),
       path: `/realisations/${project.slug}`,
       image: project.image,
     });
