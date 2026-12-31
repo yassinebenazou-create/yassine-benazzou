@@ -7,7 +7,7 @@ export const metadata = createMetadata({
   title: "Création site web Maroc",
   absoluteTitle: "Création Site Web Maroc | Développeur Web Freelance",
   description:
-    "Création site web pour entreprise au Maroc avec un développeur web freelance : vitrine Next.js, e-commerce et devis création site web Maroc sur mesure.",
+    "Création de site web au Maroc par un développeur freelance : prix indicatifs en MAD, délais, exemples de sites en ligne et devis pour votre entreprise.",
   path: "/creation-site-web-maroc",
   locale: "fr_MA",
   keywords: [
@@ -26,10 +26,10 @@ export default async function Page() {
       location="Maroc"
       areaServed="Morocco"
       path="/creation-site-web-maroc"
-      title="Création de Site Web au Maroc par un Développeur Freelance"
-      text="Freelance création site web Maroc basé à El Jadida : création de site web pour entreprise au Maroc sous Next.js ou WordPress, avec devis clair et suivi direct."
-      collaborationNote="Accompagnement National · Maroc"
-      approachTitle="Un développeur Full Stack freelance pour vos projets au Maroc"
+      title="Création de site web au Maroc par un développeur freelance"
+      text="Site vitrine, boutique en ligne ou refonte, sous WordPress ou Next.js. Vous parlez directement à la personne qui crée votre site, partout au Maroc."
+      collaborationNote="Partout au Maroc"
+      approachTitle="Un site qui explique votre activité et vous apporte des demandes"
       approachText="Travaillez en direct avec un interlocuteur unique, sans couches commerciales, pour concevoir un site rapide, lisible sur mobile et structuré pour Google."
       highlights={[
         "Développement Next.js, React, TypeScript ou WordPress selon votre autonomie",
@@ -74,7 +74,7 @@ export default async function Page() {
         {
           question: "Le site peut-il fonctionner en français et en anglais ?",
           answer:
-            "Oui. Tous nos projets peuvent intégrer une interface bilingue français / anglais adaptée aux entreprises marocaines et internationales.",
+            "Oui. Chaque langue a ses propres pages, ce qui aide Google et vos clients étrangers à vous trouver.",
         },
       ]}
     />

@@ -152,6 +152,9 @@ export default async function RootLayout({
           <main>{children}</main>
           <Footer />
         </LanguageProvider>
+        {process.env.VERCEL ? (
+          <Script id="vercel-analytics" src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        ) : null}
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"

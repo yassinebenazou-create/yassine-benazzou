@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
-type Faq = { question: string; answer: string };
+type Faq = { question: string; answer: string; link?: { label: string; href: string } };
 type ProjectType = Parameters<typeof priceRangeLabel>[0];
 
 const p = (id: ProjectType, lang: Locale) => priceRangeLabel(id, "ma", lang);
@@ -25,7 +25,7 @@ export const serviceFaqs: Record<string, Record<Locale, Faq[]>> = {
     fr: [
       { question: "Combien coûte une boutique en ligne au Maroc ?", answer: `De ${p("ecommerce", "fr")} pour une boutique de base, à titre indicatif, avec un délai de ${w("ecommerce", "fr")}.` },
       { question: "Quels moyens de paiement peut-on proposer ?", answer: "Le paiement à la livraison et la carte bancaire. Pour la carte, il faut un contrat de paiement en ligne, le plus souvent avec le CMI par l'intermédiaire de votre banque." },
-      { question: "WooCommerce ou boutique sur mesure ?", answer: "WooCommerce convient à la plupart des boutiques, car vous gérez vous-même les produits et les commandes. Le sur mesure se justifie pour un parcours d'achat particulier." },
+      { question: "WooCommerce ou boutique sur mesure ?", answer: "WooCommerce convient à la plupart des boutiques, car vous gérez vous-même les produits et les commandes. Le sur mesure se justifie pour un parcours d'achat particulier.", link: { label: "Comparer Shopify, WooCommerce et sur mesure", href: "/blog/creer-boutique-en-ligne-maroc-shopify-woocommerce" } },
     ],
     en: [
       { question: "How much does an online store cost in Morocco?", answer: `${p("ecommerce", "en")} for a basic store, as an indication, delivered in ${w("ecommerce", "en")}.` },
