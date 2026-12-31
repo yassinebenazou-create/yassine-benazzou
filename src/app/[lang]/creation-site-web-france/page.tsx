@@ -284,11 +284,30 @@ export default async function FranceLandingPage() {
       <section className="border-b border-slate-200 bg-[#ffffff] py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
+            <div>
             <SectionHeader
               eyebrow="FAQ — France"
               title="Questions Fréquentes sur la Collaboration"
               text="Organisation à distance, facturation, refonte sans perte SEO et délais d'exécution."
             />
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {[
+                  { label: "Prix d'un site internet en France", href: "/blog/prix-site-internet-france" },
+                  { label: "Site internet artisan", href: "/blog/creation-site-internet-artisan" },
+                  { label: "Site internet avocat", href: "/blog/creation-site-internet-avocat" },
+                  { label: "Site internet expert-comptable", href: "/blog/creation-site-web-expert-comptable" },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-block rounded-full border border-slate-200 bg-[#ffffff] px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-sky-400/45 hover:text-sky-700"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <FaqAccordion items={franceFaqs} />
           </div>
         </Container>

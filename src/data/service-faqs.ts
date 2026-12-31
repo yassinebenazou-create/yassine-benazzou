@@ -72,7 +72,7 @@ export const serviceFaqs: Record<string, Record<Locale, Faq[]>> = {
   "maintenance-seo": {
     fr: [
       { question: "Que comprend la maintenance d'un site web ?", answer: "Les mises à jour de sécurité, l'ajout de contenus et de pages, l'optimisation de la vitesse et le suivi technique. Le contenu exact est fixé dans le devis." },
-      { question: "Combien de temps pour voir l'effet du SEO ?", answer: "Pour le nom de votre entreprise, cela peut aller vite. Pour une recherche disputée, comptez en général plusieurs mois." },
+      { question: "Combien de temps pour voir l'effet du SEO ?", answer: "Pour le nom de votre entreprise, cela peut aller vite. Pour une recherche disputée, comptez en général plusieurs mois.", link: { label: "Voir les prix et les délais du SEO au Maroc", href: "/referencement-seo-maroc" } },
       { question: "Pouvez-vous garantir la première place sur Google ?", answer: "Non, et personne ne le peut. Je peux garantir un site propre techniquement et des pages qui répondent aux recherches de vos clients." },
     ],
     en: [
