@@ -1,6 +1,8 @@
 import featuredBlogContent from "@/data/featured-blog-content.json";
 import { accountantArticleBody, accountantPrices } from "@/data/article-expert-comptable";
 import { dentalArticleBody, dentalPrices } from "@/data/article-cabinet-dentaire";
+import { franceGuides } from "@/data/article-guides-france";
+import { businessGuides } from "@/data/article-guides-metiers";
 import { fillPriceTokens, priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
 export type BlogSubheading = {
@@ -525,6 +527,8 @@ const baseBlogArticles: BlogArticle[] = [
     secondaryLandingLabel: "Estimer votre budget (/devis)",
     relatedSlugs: ["combien-coute-creation-site-web-maroc", "creation-site-web-expert-comptable"],
   },
+  ...businessGuides,
+  ...franceGuides,
 ];
 
 const updatedBlogSlugs: Record<string, string> = {

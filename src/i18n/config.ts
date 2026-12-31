@@ -24,7 +24,7 @@ export const openGraphLocales: Record<Locale, string> = {
   fr: "fr_FR",
 };
 
-const FRENCH_ONLY_PREFIXES = ["/blog", "/creation-site-web-", "/questions-frequentes"];
+const FRENCH_ONLY_PREFIXES = ["/blog", "/creation-site-web-", "/referencement-seo-", "/questions-frequentes"];
 
 /** Pages written only in French: served at their unprefixed URL, in French. */
 export function isFrenchOnlyPath(path: string): boolean {

@@ -140,6 +140,13 @@ export const questionGroups: QuestionGroup[] = [
         link: { label: "Voir le service e-commerce", href: "/services/ecommerce" },
       },
       {
+        id: "shopify-maroc",
+        question: "Peut-on utiliser Shopify au Maroc ?",
+        answer:
+          "Oui, avec le paiement à la livraison. Pour la carte bancaire, Shopify Payments n'est pas proposé au Maroc : il faut un prestataire externe, et Shopify ajoute ses frais sur ces paiements.",
+        link: { label: "Lire le comparatif", href: "/blog/creer-boutique-en-ligne-maroc-shopify-woocommerce" },
+      },
+      {
         id: "loi-09-08-cndp",
         question: "Faut-il déclarer son site web à la CNDP au Maroc ?",
         answer:
@@ -192,4 +199,11 @@ export const quickAnswers: Record<string, string> = {
   "creation-site-web-cabinet-dentaire-maroc": `Comptez de ${dentalPrices.small} pour un site de 1 à 5 pages, et de ${dentalPrices.medium} pour 6 à 12 pages. Le site doit informer les patients et faciliter le rendez-vous, sans servir de publicité, car la profession l’interdit au Maroc.`,
   "freelance-ou-agence-web-maroc":
     "Choisissez un freelance pour un site vitrine, une refonte ou une petite boutique, avec un seul interlocuteur. Choisissez une agence si vous avez besoin en même temps de vidéo, de branding et de grandes campagnes publicitaires.",
+  "creer-boutique-en-ligne-maroc-shopify-woocommerce": `Choisissez WooCommerce si vous voulez éviter l'abonnement et garder la main sur votre site. Choisissez Shopify pour lancer vite, en sachant que Shopify Payments n'existe pas au Maroc. Une boutique coûte de ${price("ecommerce")} chez moi.`,
+  "creation-site-web-magasin-meubles-decoration": `Un catalogue de meubles avec bouton WhatsApp coûte de ${price("vitrine")}, et une boutique avec commande en ligne de ${price("ecommerce")}. Montrez les dimensions, la matière, le prix de départ et les villes livrées.`,
+  "creation-site-web-location-voiture-maroc": `Un site de location avec la flotte, les conditions et un bouton WhatsApp coûte de ${price("vitrine")}, en ${weeks("vitrine")}. Affichez le prix par jour, la caution et les lieux de livraison dès la première page.`,
+  "creation-site-web-agence-excursions-maroc": `Un site d'excursions avec une page par sortie et la réservation par WhatsApp coûte de ${price("vitrine")}, en ${weeks("vitrine")}. Affichez la durée, le prix, ce qui est inclus et le point de départ.`,
+  "prix-site-internet-france": `En France, un site vitrine coûte 3 500 € en prix médian selon le baromètre 2026 de La Fabrique du Net. Chez moi, comptez de ${priceRangeLabel("vitrine", "fr", "fr")} pour 1 à 5 pages, puis quelques euros par mois pour le domaine et l'hébergement.`,
+  "creation-site-internet-avocat": `Un site d'avocat de 1 à 5 pages coûte de ${priceRangeLabel("vitrine", "fr", "fr")} chez moi. Le nom de domaine doit contenir votre nom ou celui du cabinet, et vous devez informer le conseil de l'Ordre à l'ouverture du site.`,
+  "creation-site-internet-artisan": `Un site d'artisan de 1 à 5 pages coûte de ${priceRangeLabel("vitrine", "fr", "fr")} chez moi, en ${weeks("vitrine")}. Montrez vos chantiers, votre zone et un bouton d'appel sur chaque page.`,
 };

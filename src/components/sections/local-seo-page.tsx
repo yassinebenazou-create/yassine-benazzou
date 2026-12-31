@@ -16,7 +16,9 @@ const regionalLinks = [
   { label: "France", href: "/creation-site-web-france" },
   { label: "El Jadida", href: "/creation-site-web-el-jadida" },
   { label: "Casablanca", href: "/creation-site-web-casablanca" },
+  { label: "Rabat", href: "/creation-site-web-rabat" },
   { label: "Marrakech", href: "/creation-site-web-marrakech" },
+  { label: "Tanger", href: "/creation-site-web-tanger" },
   { label: "Agadir", href: "/creation-site-web-agadir" },
 ];
 
@@ -44,6 +46,7 @@ export function LocalSeoPage({
   localUseCases,
   relatedProject,
   relatedProjects,
+  projectsTitle,
   relatedGuide,
   faqs: pageFaqs,
 }: {
@@ -68,6 +71,8 @@ export function LocalSeoPage({
     slug: string;
     industry: string;
   }[];
+  /** Overrides the project list label when the examples are not from this city. */
+  projectsTitle?: string;
   relatedGuide?: {
     title: string;
     href: string;
@@ -155,7 +160,8 @@ export function LocalSeoPage({
               {relatedProjects && relatedProjects.length > 0 ? (
                 <div className="mt-8 rounded-2xl border border-sky-400/25 bg-sky-600/[0.05] p-5">
                   <p className="text-xs font-medium text-sky-700">
-                    {isCountry ? "Études de cas livrées au Maroc" : `Sites réalisés pour ${location}`}
+                    {projectsTitle ??
+                      (isCountry ? "Études de cas livrées au Maroc" : `Sites réalisés pour ${location}`)}
                   </p>
                   <ul className="mt-3 space-y-2.5 text-sm">
                     {relatedProjects.map((proj) => (

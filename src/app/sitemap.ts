@@ -55,6 +55,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/creation-site-web-agadir",
     "/creation-site-web-marrakech",
     "/creation-site-web-cabinet-medical",
+    "/creation-site-web-rabat",
+    "/creation-site-web-tanger",
+    "/referencement-seo-maroc",
+    "/referencement-seo-casablanca",
+    "/referencement-seo-marrakech",
   ];
 
   const routes: Route[] = [

@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { priceRangeLabel, weeksLabel } from "@/lib/pricing";
 
-type Faq = { question: string; answer: string };
+type Faq = { question: string; answer: string; link?: { label: string; href: string } };
 type ProjectType = Parameters<typeof priceRangeLabel>[0];
 
 const p = (id: ProjectType, lang: Locale) => priceRangeLabel(id, "ma", lang);
@@ -25,7 +25,7 @@ export const serviceFaqs: Record<string, Record<Locale, Faq[]>> = {
     fr: [
       { question: "Combien coûte une boutique en ligne au Maroc ?", answer: `De ${p("ecommerce", "fr")} pour une boutique de base, à titre indicatif, avec un délai de ${w("ecommerce", "fr")}.` },
       { question: "Quels moyens de paiement peut-on proposer ?", answer: "Le paiement à la livraison et la carte bancaire. Pour la carte, il faut un contrat de paiement en ligne, le plus souvent avec le CMI par l'intermédiaire de votre banque." },
-      { question: "WooCommerce ou boutique sur mesure ?", answer: "WooCommerce convient à la plupart des boutiques, car vous gérez vous-même les produits et les commandes. Le sur mesure se justifie pour un parcours d'achat particulier." },
+      { question: "WooCommerce ou boutique sur mesure ?", answer: "WooCommerce convient à la plupart des boutiques, car vous gérez vous-même les produits et les commandes. Le sur mesure se justifie pour un parcours d'achat particulier.", link: { label: "Comparer Shopify, WooCommerce et sur mesure", href: "/blog/creer-boutique-en-ligne-maroc-shopify-woocommerce" } },
     ],
     en: [
       { question: "How much does an online store cost in Morocco?", answer: `${p("ecommerce", "en")} for a basic store, as an indication, delivered in ${w("ecommerce", "en")}.` },
@@ -72,7 +72,7 @@ export const serviceFaqs: Record<string, Record<Locale, Faq[]>> = {
   "maintenance-seo": {
     fr: [
       { question: "Que comprend la maintenance d'un site web ?", answer: "Les mises à jour de sécurité, l'ajout de contenus et de pages, l'optimisation de la vitesse et le suivi technique. Le contenu exact est fixé dans le devis." },
-      { question: "Combien de temps pour voir l'effet du SEO ?", answer: "Pour le nom de votre entreprise, cela peut aller vite. Pour une recherche disputée, comptez en général plusieurs mois." },
+      { question: "Combien de temps pour voir l'effet du SEO ?", answer: "Pour le nom de votre entreprise, cela peut aller vite. Pour une recherche disputée, comptez en général plusieurs mois.", link: { label: "Voir les prix et les délais du SEO au Maroc", href: "/referencement-seo-maroc" } },
       { question: "Pouvez-vous garantir la première place sur Google ?", answer: "Non, et personne ne le peut. Je peux garantir un site propre techniquement et des pages qui répondent aux recherches de vos clients." },
     ],
     en: [
