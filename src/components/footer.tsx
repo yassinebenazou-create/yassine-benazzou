@@ -19,6 +19,9 @@ const areaLinks = [
   { label: "Création site web Tanger", href: "/creation-site-web-tanger" },
   { label: "Création site web Marrakech", href: "/creation-site-web-marrakech" },
   { label: "Création site web Agadir", href: "/creation-site-web-agadir" },
+  { label: "SEO Maroc", href: "/referencement-seo-maroc" },
+  { label: "SEO Casablanca", href: "/referencement-seo-casablanca" },
+  { label: "SEO Marrakech", href: "/referencement-seo-marrakech" },
   { label: "Développeur web freelance France", href: "/creation-site-web-france" },
 ];
 
