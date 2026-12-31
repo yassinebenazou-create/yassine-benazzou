@@ -76,6 +76,11 @@ export default async function Page() {
           answer:
             "Oui. Chaque langue a ses propres pages, ce qui aide Google et vos clients étrangers à vous trouver.",
         },
+        {
+          question: "Dans quelles villes du Maroc travaillez-vous ?",
+          answer:
+            "Je suis basé à El Jadida et j'ai déjà livré des sites pour des entreprises à Casablanca, Marrakech et Agadir. Je travaille à distance partout au Maroc, avec des rendez-vous sur place quand c'est possible.",
+        },
       ]}
     />
   );
