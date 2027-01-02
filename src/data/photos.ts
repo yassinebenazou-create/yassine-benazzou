@@ -12,8 +12,6 @@ export type Photo = {
   caption?: { fr: string; en?: string };
 };
 
-export const photoWidths = [640, 1080, 1600] as const;
-
 /** Main photo of a page, by path. */
 export const pagePhotos: Record<string, Photo> = {
   "/blog/creation-site-web-cabinet-dentaire-maroc": { name: "site-web-cabinet-dentaire-maroc", id: "photo-1629909613654-28e377c37b09", author: "Benyamin Bohlouli", alt: { fr: "Salle de soins lumineuse d'un cabinet dentaire moderne" } },

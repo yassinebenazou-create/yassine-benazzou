@@ -5,6 +5,8 @@ import { AdBudgetCalculator } from "@/components/ad-budget-calculator";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BlogMarkdown } from "@/components/blog-markdown";
 import { ArticleShot, PagePhoto } from "@/components/page-photo";
+import { pagePhotos } from "@/data/photos";
+import { photoUrl } from "@/lib/photo-url";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
@@ -21,6 +23,12 @@ export function generateStaticParams() {
   return blogArticles.map((article) => ({ slug: article.slug }));
 }
 
+/** The photo shown at the top of the guide, also used for sharing and search engines. */
+function articleImage(slug: string) {
+  const photo = pagePhotos[`/blog/${slug}`];
+  return photo ? photoUrl(photo.name, 1600) : undefined;
+}
+
 export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const article = getBlogArticle(slug);
@@ -35,7 +43,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     absoluteTitle: article.metaTitle,
     description: article.seoDescription,
     path: `/blog/${article.slug}`,
-    image: article.coverImage,
+    image: articleImage(article.slug),
     keywords: article.primaryKeyword
       ? [article.primaryKeyword, ...(article.secondaryKeywords ?? [])]
       : undefined,
@@ -79,7 +87,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           datePublished: article.publishedAt,
           dateModified: article.updatedAt,
           inLanguage: "fr",
-          image: article.coverImage,
+          image: articleImage(article.slug),
         })}
       />
       {article.faqs && article.faqs.length > 0 ? (

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "@/components/localized-link";
 import type { Locale } from "@/i18n/config";
-import { articleShots, pagePhotos, photoWidths } from "@/data/photos";
+import { articleShots, pagePhotos } from "@/data/photos";
+import { photoUrl, photoWidths } from "@/lib/photo-url";
 import { cn } from "@/lib/utils";
-
-const photoUrl = (name: string, width: number) => `/photos/${name}-${width}.jpg`;
 
 /** Main photo of a page, with a readable file name, alt text and photographer credit. */
 export function PagePhoto({ path, lang = "fr", className }: { path: string; lang?: Locale; className?: string }) {

@@ -1,4 +1,5 @@
 import { blogArticles } from "@/data/articles";
+import { pagePhotos } from "@/data/photos";
 import { BlogArchiveClient, type BlogCardItem } from "@/components/sections/blog-archive-client";
 
 export function BlogArchiveView() {
@@ -8,8 +9,8 @@ export function BlogArchiveView() {
     category: article.category,
     intro: article.intro,
     cardDescription: article.cardDescription,
-    coverImage: article.coverImage,
-    coverAlt: article.coverAlt,
+    photo: pagePhotos[`/blog/${article.slug}`]?.name,
+    photoAlt: pagePhotos[`/blog/${article.slug}`]?.alt.fr,
   }));
 
   return <BlogArchiveClient articles={articles} />;
