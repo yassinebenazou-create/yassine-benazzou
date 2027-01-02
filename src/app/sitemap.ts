@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { blogArticles } from "@/data/articles";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
-import { localizedPath, pageLocales } from "@/i18n/config";
+import { defaultLocale, localizedPath, pageLocales } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
 
 type Route = { path: string; priority: number; lastModified?: Date };
@@ -24,7 +24,7 @@ function entriesFor({ path, priority, lastModified }: Route): MetadataRoute.Site
           ...Object.fromEntries(
             available.map((locale) => [locale, url(localizedPath(path, locale))]),
           ),
-          "x-default": url(localizedPath(path, "en")),
+          "x-default": url(localizedPath(path, defaultLocale)),
         }
       : undefined;
 

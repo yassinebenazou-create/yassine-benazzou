@@ -279,7 +279,7 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 /**
- * The language comes from the URL (`/fr/...` or a French-only page), decided on the server.
+ * The language comes from the URL (`/en/...` is English, everything else French), decided on the server.
  * French strings are passed in by the server layout only on French pages, so English pages
  * do not ship them and French pages are fully rendered in French on the server.
  */

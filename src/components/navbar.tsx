@@ -35,7 +35,7 @@ export function Navbar() {
   const [panel, setPanel] = useState<string | null>(null);
   const [section, setSection] = useState<string | null>(null);
   const closeTimer = useRef<number | undefined>(undefined);
-  // Locale-free path (`/fr/services` and `/services` both give `/services`).
+  // Locale-free path (`/en/services` and `/services` both give `/services`).
   const pathname = splitLocale(usePathname() ?? "/").path;
   const { language, content } = useLanguage();
   const french = language === "fr";

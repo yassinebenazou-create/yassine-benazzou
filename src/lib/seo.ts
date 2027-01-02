@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { verifiedTechnologies } from "@/data/content";
 import { projectTypeConfigs } from "@/data/devis";
 import {
+  defaultLocale,
   localizedPath,
   locales,
   openGraphLocales,
@@ -15,7 +16,7 @@ type SeoInput = {
   description: string;
   /** Language of the page being rendered. */
   lang: Locale;
-  /** Locale-free route, e.g. `/services` (the French URL `/fr/services` is derived from it). */
+  /** Locale-free route, e.g. `/services` (the English URL `/en/services` is derived from it). */
   path?: string;
   image?: string;
   keywords?: string[];
@@ -33,7 +34,7 @@ export function absoluteUrl(path = "") {
 
 /**
  * Canonical URL and hreflang alternates for a page. Bilingual pages point to each other
- * (English is x-default); French-only pages are self-canonical with no alternates.
+ * (French is x-default); French-only pages are self-canonical with no alternates.
  */
 export function localeAlternates(path: string, lang: Locale) {
   const available = pageLocales(path);
@@ -45,7 +46,7 @@ export function localeAlternates(path: string, lang: Locale) {
   for (const locale of available) {
     languages[locale] = absoluteUrl(localizedPath(path, locale));
   }
-  languages["x-default"] = absoluteUrl(localizedPath(path, "en"));
+  languages["x-default"] = absoluteUrl(localizedPath(path, defaultLocale));
   return { canonical, languages };
 }
 
@@ -165,7 +166,7 @@ export function organizationJsonLd() {
         image: absoluteUrl("/opengraph-image"),
         logo: absoluteUrl("/brand/logo-yassine-benazzou.png"),
         publisher: { "@id": `${siteConfig.url}/#person` },
-        inLanguage: ["en", "fr"],
+        inLanguage: ["fr", "en"],
       },
     ],
   };

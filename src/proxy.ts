@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { isFrenchOnlyPath, splitLocale } from "@/i18n/config";
+import { defaultLocale, isFrenchOnlyPath, splitLocale } from "@/i18n/config";
 
 // Paths served by route handlers or metadata files at the app root (not under app/[lang]).
 function isRootRoute(pathname: string) {
@@ -49,27 +49,21 @@ export function proxy(request: NextRequest) {
 
   const { locale, path } = splitLocale(pathname);
 
-  // English is served without a prefix: /en/... permanently redirects to the unprefixed URL.
-  if (locale === "en") {
+  // French is served without a prefix, and French-only pages have no English twin:
+  // /fr/... and /en/blog... permanently redirect to the unprefixed URL.
+  if (locale === defaultLocale || (locale && isFrenchOnlyPath(path))) {
     const destination = request.nextUrl.clone();
     destination.pathname = path;
     return NextResponse.redirect(destination, 301);
   }
 
-  if (locale === "fr") {
-    // French-only pages keep their original unprefixed URL.
-    if (isFrenchOnlyPath(path)) {
-      const destination = request.nextUrl.clone();
-      destination.pathname = path;
-      return NextResponse.redirect(destination, 301);
-    }
+  if (locale) {
     return NextResponse.next();
   }
 
-  // Unprefixed URL: render the English page, or the French page for French-only content.
+  // Unprefixed URL: render the French page.
   const destination = request.nextUrl.clone();
-  const internalLocale = isFrenchOnlyPath(path) ? "fr" : "en";
-  destination.pathname = path === "/" ? `/${internalLocale}` : `/${internalLocale}${path}`;
+  destination.pathname = path === "/" ? `/${defaultLocale}` : `/${defaultLocale}${path}`;
   return NextResponse.rewrite(destination);
 }
 
