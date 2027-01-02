@@ -156,7 +156,7 @@ export const questionGroups: QuestionGroup[] = [
   },
   {
     id: "google",
-    title: "Être trouvé sur Google",
+    title: "Être trouvé sur Google et les réseaux",
     items: [
       {
         id: "apparaitre-sur-google",
@@ -170,6 +170,13 @@ export const questionGroups: QuestionGroup[] = [
         question: "Combien de temps faut-il pour être bien placé sur Google ?",
         answer:
           "Pour le nom de votre entreprise, cela peut aller vite. Pour une recherche disputée comme « dentiste Casablanca », comptez en général plusieurs mois. Personne ne peut garantir la première place : méfiez-vous de ceux qui la promettent.",
+      },
+      {
+        id: "publicite-facebook-instagram",
+        question: "Publicité Facebook et Instagram : quel budget prévoir ?",
+        answer:
+          "Vous fixez vous-même le budget versé à Meta, et vous pouvez l'arrêter à tout moment. Commencez petit avec plusieurs annonces, gardez celle qui apporte le plus de messages, puis augmentez. La gestion des campagnes se paie à part, sur devis.",
+        link: { label: "Voir le service publicité", href: "/services/publicite-facebook-instagram" },
       },
       {
         id: "refonte-sans-perdre-seo",

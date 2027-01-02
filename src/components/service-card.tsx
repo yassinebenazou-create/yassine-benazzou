@@ -2,6 +2,7 @@
 
 import Link from "@/components/localized-link";
 import {
+  Megaphone,
   MonitorSmartphone,
   RefreshCw,
   Rocket,
@@ -19,6 +20,7 @@ const icons: Record<ServiceIconKey, typeof MonitorSmartphone> = {
   refresh: RefreshCw,
   smartphone: Smartphone,
   shield: ShieldCheck,
+  megaphone: Megaphone,
 };
 
 export function ServiceCard({

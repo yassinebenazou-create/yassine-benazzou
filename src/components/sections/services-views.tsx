@@ -32,9 +32,11 @@ export function ServicesArchiveView() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             {services.map((service, index) => {
               const spanClass =
-                index === 0 || index === 3 || index === 4
-                  ? "md:col-span-7"
-                  : "md:col-span-5";
+                index === services.length - 1 && index % 2 === 0
+                  ? "md:col-span-12"
+                  : index === 0 || index === 3 || index === 4
+                    ? "md:col-span-7"
+                    : "md:col-span-5";
 
               return (
                 <Reveal key={service.slug} delay={index * 0.04} className={spanClass}>
@@ -128,10 +130,12 @@ export function ServiceDetailView({ service }: { service: Service }) {
         title={service.title[language]}
         text={service.description[language]}
       >
-        <ButtonLink href="/devis">
-          {language === "fr" ? "Estimer mon projet" : "Estimate My Project"}
-        </ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">
+        {service.quoteOnly ? null : (
+          <ButtonLink href="/devis">
+            {language === "fr" ? "Estimer mon projet" : "Estimate My Project"}
+          </ButtonLink>
+        )}
+        <ButtonLink href="/contact" variant={service.quoteOnly ? "primary" : "secondary"}>
           {content.services.inquire}
         </ButtonLink>
       </PageHero>
@@ -200,7 +204,9 @@ export function ServiceDetailView({ service }: { service: Service }) {
 
           <div className="mt-16 border-t border-slate-200 pt-14">
             <p className="text-xs font-medium text-sky-600">
-              {language === "fr" ? "Études de cas associées" : "Related Case Studies"}
+              {service.quoteOnly
+                ? language === "fr" ? "Des sites que j'ai réalisés" : "Websites I have built"
+                : language === "fr" ? "Études de cas associées" : "Related Case Studies"}
             </p>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               {displayProjects.map((project) => (

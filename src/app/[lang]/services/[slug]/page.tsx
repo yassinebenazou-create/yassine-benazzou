@@ -28,7 +28,9 @@ export async function generateMetadata({ params }: { params: Params }) {
     title:
       lang === "fr" && service.slug === "maintenance-seo"
         ? "Référencement SEO Maroc & Maintenance"
-        : service.title[lang],
+        : lang === "fr" && service.slug === "publicite-facebook-instagram"
+          ? "Publicité Facebook & Instagram Maroc"
+          : service.title[lang],
     description: service.seoDescription[lang],
     path: `/services/${service.slug}`,
   });
