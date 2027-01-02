@@ -6,7 +6,8 @@ export type ServiceIconKey =
   | "rocket"
   | "refresh"
   | "smartphone"
-  | "shield";
+  | "shield"
+  | "megaphone";
 
 export type Service = {
   slug: string;
@@ -24,6 +25,8 @@ export type Service = {
   benefits: { en: string[]; fr: string[] };
   features: { en: string[]; fr: string[] };
   icon: ServiceIconKey;
+  /** Not in the quote estimator: the page sends visitors to the contact form instead. */
+  quoteOnly?: boolean;
 };
 
 export const services: Service[] = [
@@ -334,6 +337,73 @@ export const services: Service[] = [
       ],
     },
     icon: "shield",
+  },
+  {
+    slug: "publicite-facebook-instagram",
+    legacySlugs: ["facebook-instagram-ads", "meta-ads"],
+    number: "07",
+    title: {
+      en: "Facebook & Instagram Ads",
+      fr: "Publicité Facebook & Instagram",
+    },
+    eyebrow: {
+      en: "Paid Reach",
+      fr: "Meta Ads & Demandes",
+    },
+    description: {
+      en: "Ad campaigns set up and followed in Meta Ads Manager, to bring messages, calls, or orders to your business.",
+      fr: "Des campagnes créées et suivies dans le gestionnaire de publicités Meta, pour recevoir des messages, des appels ou des commandes.",
+    },
+    seoDescription: {
+      en: "Facebook and Instagram Ads management in Morocco: audience, ad creatives, WhatsApp or website campaigns, Meta Pixel setup, and clear reporting.",
+      fr: "Publicité Facebook et Instagram au Maroc : ciblage, visuels, campagnes WhatsApp ou site web, pixel Meta et suivi clair de vos résultats.",
+    },
+    pageSpecificContent: {
+      heading: {
+        en: "An ad works better with the right page behind it",
+        fr: "Une bonne publicité a besoin d'une bonne page",
+      },
+      body: {
+        en: "An ad brings a visitor for a few seconds. If the page is slow or the price is hard to find, that visit is lost. I work on both sides: the campaign, and the page or WhatsApp message people land on.",
+        fr: "Une publicité vous amène un visiteur pour quelques secondes. Si la page est lente ou si le prix est introuvable, la visite est perdue. Je travaille des deux côtés : la campagne, et la page ou le message WhatsApp qui accueille le client.",
+      },
+      checkpoints: {
+        en: [
+          "One clear goal per campaign: messages, leads, sales, or visits",
+          "Several ads tested, then the budget moves to the best one",
+          "Ad account, page, and pixel kept in your name",
+        ],
+        fr: [
+          "Un seul objectif par campagne : messages, demandes, ventes ou visites",
+          "Plusieurs annonces testées, puis le budget va vers la meilleure",
+          "Compte publicitaire, page et pixel gardés à votre nom",
+        ],
+      },
+    },
+    benefits: {
+      en: ["You set the budget", "Target by city and interest", "Results you can read"],
+      fr: ["Vous fixez le budget", "Ciblage par ville et intérêt", "Des résultats lisibles"],
+    },
+    features: {
+      en: [
+        "Campaign goal and audience",
+        "Ad text, images, and short videos",
+        "WhatsApp, form, or website campaigns",
+        "Meta Pixel setup on your site",
+        "Follow-up and budget adjustments",
+        "Simple report: spend, messages, cost per lead",
+      ],
+      fr: [
+        "Objectif de campagne et audience",
+        "Textes, visuels et vidéos courtes",
+        "Campagnes vers WhatsApp, formulaire ou site",
+        "Installation du pixel Meta sur votre site",
+        "Suivi et réglage du budget",
+        "Compte rendu simple : dépenses, messages, coût par demande",
+      ],
+    },
+    icon: "megaphone",
+    quoteOnly: true,
   },
 ];
 

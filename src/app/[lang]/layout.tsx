@@ -131,6 +131,7 @@ export default async function RootLayout({
       lang={lang}
       className={`${bricolageDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${caveatScript.variable} h-full antialiased`}
       data-theme="light"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

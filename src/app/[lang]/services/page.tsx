@@ -12,7 +12,7 @@ export async function generateMetadata() {
         title: "Services Site Vitrine, E-commerce & Refonte",
         absoluteTitle: "Création Site Vitrine & E-commerce | Yassine Benazzou",
         description:
-          "Services de création site vitrine, création site e-commerce Maroc & France, refonte site internet et SEO Next.js avec un développeur web freelance.",
+          "Création de site vitrine et e-commerce, refonte, référencement SEO et publicité Facebook et Instagram, avec un développeur web freelance au Maroc.",
         path: "/services",
         keywords: [
           "création site vitrine",
