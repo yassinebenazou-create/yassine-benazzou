@@ -1,5 +1,6 @@
 import Link from "@/components/localized-link";
 import { CheckCircle2, Globe2, MessageCircle } from "lucide-react";
+import { PagePhoto } from "@/components/page-photo";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
@@ -125,6 +126,7 @@ export default async function FranceLandingPage() {
       <section className="border-b border-slate-200 bg-[#f8fafc] py-20 sm:py-24">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
+          <PagePhoto path="/creation-site-web-france" className="mb-14" />
           <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr]">
             <div>
               <SectionHeader

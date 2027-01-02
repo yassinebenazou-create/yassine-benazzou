@@ -1,5 +1,5 @@
 import Link from "@/components/localized-link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 function inlineContent(text: string, key: string): ReactNode[] {
   const parts: ReactNode[] = [];
@@ -39,8 +39,10 @@ function isTableBlock(block: string) {
   return block.startsWith("|") && block.includes("\n|");
 }
 
-export function BlogMarkdown({ content }: { content: string }) {
+export function BlogMarkdown({ content, figure }: { content: string; figure?: ReactNode }) {
   const blocks = content.trim().split(/\n\s*\n/).filter(Boolean);
+  // The figure goes just before the third section, where a long text needs a break.
+  const figureIndex = blocks.flatMap((block, index) => (block.startsWith("## ") ? [index] : []))[2];
 
   return (
     <div className="space-y-6 text-base leading-8 text-slate-700 sm:text-[1.0625rem]">
@@ -54,9 +56,12 @@ export function BlogMarkdown({ content }: { content: string }) {
         }
         if (block.startsWith("## ")) {
           return (
-            <h2 key={index} className="font-display pt-5 text-2xl font-bold leading-tight tracking-tight text-[#173652] sm:text-3xl">
-              {block.slice(3)}
-            </h2>
+            <Fragment key={index}>
+              {index === figureIndex ? figure : null}
+              <h2 className="font-display pt-5 text-2xl font-bold leading-tight tracking-tight text-[#173652] sm:text-3xl">
+                {block.slice(3)}
+              </h2>
+            </Fragment>
           );
         }
         if (isListBlock(block)) {

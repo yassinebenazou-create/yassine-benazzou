@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { AdBudgetCalculator } from "@/components/ad-budget-calculator";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BlogMarkdown } from "@/components/blog-markdown";
+import { ArticleShot, PagePhoto } from "@/components/page-photo";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
@@ -118,7 +119,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                 {quickAnswers[article.slug]}
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                {article.slug === adPriceSlug ? (
+                <PagePhoto path={`/blog/${article.slug}`} className="mb-10" />
+
+          {article.slug === adPriceSlug ? (
                   <ButtonLink href="#calculateur">Calculer mon budget</ButtonLink>
                 ) : (
                   <ButtonLink href="/devis">Estimer mon budget</ButtonLink>
@@ -133,7 +136,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           {article.slug === adPriceSlug ? <AdBudgetCalculator /> : null}
 
           {article.bodyMarkdown ? (
-            <BlogMarkdown content={article.bodyMarkdown} />
+            <BlogMarkdown content={article.bodyMarkdown} figure={<ArticleShot slug={article.slug} />} />
           ) : (
             <div className="space-y-10">
               {article.sections.map((section) => (
