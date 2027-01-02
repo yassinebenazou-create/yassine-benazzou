@@ -87,7 +87,7 @@ function AboutSection() {
             <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-[#ffffff] p-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
                 <Image
-                  src="/profile/coveragence.webp"
+                  src="/profile/yassine-benazzou-developpeur-web-freelance.webp"
                   alt="Yassine Benazzou — Independent Web Developer & Designer"
                   fill
                   loading="lazy"
