@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
-import { pagePhotos, photoWidths } from "./src/data/photos";
+import { pagePhotos } from "./src/data/photos";
+import { photoWidths } from "./src/lib/photo-url";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
