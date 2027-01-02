@@ -1,6 +1,7 @@
 import Link from "@/components/localized-link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { AdBudgetCalculator } from "@/components/ad-budget-calculator";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BlogMarkdown } from "@/components/blog-markdown";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -8,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/sections/home-sections";
 import { ButtonLink, Container, PageHero } from "@/components/ui";
 import { blogArticles, getBlogArticle } from "@/data/articles";
+import { adPriceSlug } from "@/data/article-publicite";
 import { quickAnswers } from "@/data/questions";
 import { requireFrench } from "@/i18n/server";
 import { articleJsonLd, breadcrumbJsonLd, createMetadata, faqJsonLd } from "@/lib/seo";
@@ -116,13 +118,19 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
                 {quickAnswers[article.slug]}
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <ButtonLink href="/devis">Estimer mon budget</ButtonLink>
+                {article.slug === adPriceSlug ? (
+                  <ButtonLink href="#calculateur">Calculer mon budget</ButtonLink>
+                ) : (
+                  <ButtonLink href="/devis">Estimer mon budget</ButtonLink>
+                )}
                 <ButtonLink href="/contact" variant="secondary">
                   Demander un devis
                 </ButtonLink>
               </div>
             </section>
           ) : null}
+
+          {article.slug === adPriceSlug ? <AdBudgetCalculator /> : null}
 
           {article.bodyMarkdown ? (
             <BlogMarkdown content={article.bodyMarkdown} />

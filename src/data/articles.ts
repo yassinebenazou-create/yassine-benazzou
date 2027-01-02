@@ -1,6 +1,7 @@
 import featuredBlogContent from "@/data/featured-blog-content.json";
 import { accountantArticleBody, accountantPrices } from "@/data/article-expert-comptable";
 import { dentalArticleBody, dentalPrices } from "@/data/article-cabinet-dentaire";
+import { adGuides } from "@/data/article-publicite";
 import { franceGuides } from "@/data/article-guides-france";
 import { businessGuides } from "@/data/article-guides-metiers";
 import { fillPriceTokens, priceRangeLabel, weeksLabel } from "@/lib/pricing";
@@ -529,6 +530,7 @@ const baseBlogArticles: BlogArticle[] = [
   },
   ...businessGuides,
   ...franceGuides,
+  ...adGuides,
 ];
 
 const updatedBlogSlugs: Record<string, string> = {

@@ -48,6 +48,7 @@ const frenchMenu: MenuEntry[] = [
         title: "Publicité",
         links: [
           { label: "Facebook et Instagram Ads", href: "/services/publicite-facebook-instagram", icon: "megaphone" },
+          { label: "Calculer un budget publicitaire", href: "/blog/prix-publicite-facebook-instagram-maroc", icon: "calc" },
         ],
       },
     ],
