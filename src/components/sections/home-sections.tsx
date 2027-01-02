@@ -372,7 +372,7 @@ function TrustBarSection() {
                       <>
                         {client.logo ? (
                           <span className={`flex h-[68px] w-full max-w-24 items-center justify-center ${client.name === "Lux Time Cars" ? "rounded-md bg-zinc-900 p-1" : ""}`}>
-                            <Image src={client.logo} alt="" width={96} height={68} style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
+                            <Image src={client.logo} alt="" width={96} height={68} loading="eager" fetchPriority="low" style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
                           </span>
                         ) : (
                           <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" className="h-16 w-16 text-[#0EA5E9] transition-transform duration-300 group-hover:scale-105">
