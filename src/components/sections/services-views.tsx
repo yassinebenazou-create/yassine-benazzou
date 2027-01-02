@@ -3,6 +3,7 @@
 import Link from "@/components/localized-link";
 import { CheckCircle2 } from "lucide-react";
 import { AnswerList } from "@/components/answer-list";
+import { PagePhoto } from "@/components/page-photo";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
@@ -147,6 +148,7 @@ export function ServiceDetailView({ service }: { service: Service }) {
               {language === "fr" ? "L'essentiel en trois réponses" : "Three quick answers"}
             </h2>
             <AnswerList items={serviceFaqs[service.slug][language]} />
+            <PagePhoto path={`/services/${service.slug}`} lang={language} className="mt-10" />
           </Container>
         </section>
       ) : null}

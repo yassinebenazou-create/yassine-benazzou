@@ -1,5 +1,6 @@
 import Link from "@/components/localized-link";
 import { CheckCircle2, MessageCircle } from "lucide-react";
+import { PagePhoto } from "@/components/page-photo";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
@@ -83,6 +84,7 @@ export function SeoServicePage({
             <p className="text-sm font-semibold text-sky-700">{answerTitle}</p>
             <p className="mt-3 max-w-4xl text-base leading-relaxed text-slate-800 sm:text-lg">{answer}</p>
           </div>
+          <PagePhoto path={path} className="mt-10" />
 
           <div className="mt-14">
             <SectionHeader eyebrow="Le travail" title={blocksTitle} text={blocksText} />

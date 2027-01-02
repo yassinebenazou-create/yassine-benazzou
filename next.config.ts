@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { pagePhotos, photoWidths } from "./src/data/photos";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -8,6 +9,13 @@ const nextConfig: NextConfig = {
       { source: "/fr/realisations/:slug(dentalclinick|decoazan)", destination: "/fr/realisations", permanent: true },
       { source: "/realisations/:slug(dentalclinick|decoazan)", destination: "/realisations", permanent: true },
     ];
+  },
+  // Photos keep a readable address on this domain and are resized by Unsplash.
+  async rewrites() {
+    return Object.values(pagePhotos).map((photo) => ({
+      source: `/photos/${photo.name}-:width(${photoWidths.join("|")}).jpg`,
+      destination: `https://images.unsplash.com/${photo.id}?w=:width&ar=16:9&fit=crop&crop=entropy&q=70&auto=format`,
+    }));
   },
   images: {
     formats: ["image/avif", "image/webp"],
