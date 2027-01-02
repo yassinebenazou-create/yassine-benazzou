@@ -357,44 +357,53 @@ function TrustBarSection() {
           </a>
         </div>
 
-        <ul
-          className="mt-8 grid grid-cols-4 items-start gap-x-3 gap-y-6 lg:grid-cols-8"
-          aria-label={french ? "Logos des projets accompagnés" : "Client project logos"}
-        >
-          {clients.map((client) => {
-              const brand = (
-                <>
-                  {client.logo ? (
-                    <span className={`flex h-[68px] w-full max-w-24 items-center justify-center ${client.name === "Lux Time Cars" ? "rounded-md bg-zinc-900 p-1" : ""}`}>
-                      <Image src={client.logo} alt="" width={96} height={68} style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
-                    </span>
-                  ) : (
-                    <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" className="h-16 w-16 text-[#0EA5E9] transition-transform duration-300 group-hover:scale-105">
-                      <circle cx="71" cy="22" r="8" fill="#93C5FD" />
-                      <path d="M8 55 29 29l15 18 12-14 27 31H8Z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
-                      <path d="m20 52 9-11 8 9m16 2 3-4 8 9" stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round" />
-                      <circle cx="30" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
-                      <circle cx="68" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
-                      <path d="m30 69 12-16 14 16H30Zm12-16h13l7 7m-19-7-4-7h-8" stroke="#173652" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
-                  <span className="mt-2 text-center text-xs font-bold leading-snug text-[#173652] sm:text-sm">{client.name}</span>
-                </>
-              );
+        <div className="client-marquee-viewport mt-8">
+          <div className="client-marquee-track">
+            {/* The second list is a visual copy that makes the loop seamless. */}
+            {[false, true].map((isCopy) => (
+              <ul
+                key={String(isCopy)}
+                className="client-marquee-group"
+                aria-hidden={isCopy || undefined}
+                aria-label={french ? "Logos des projets accompagnés" : "Client project logos"}
+              >
+                {clients.map((client) => {
+                    const brand = (
+                      <>
+                        {client.logo ? (
+                          <span className={`flex h-[68px] w-full max-w-24 items-center justify-center ${client.name === "Lux Time Cars" ? "rounded-md bg-zinc-900 p-1" : ""}`}>
+                            <Image src={client.logo} alt="" width={96} height={68} style={{ width: "auto", height: "auto" }} className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
+                          </span>
+                        ) : (
+                          <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" className="h-16 w-16 text-[#0EA5E9] transition-transform duration-300 group-hover:scale-105">
+                            <circle cx="71" cy="22" r="8" fill="#93C5FD" />
+                            <path d="M8 55 29 29l15 18 12-14 27 31H8Z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
+                            <path d="m20 52 9-11 8 9m16 2 3-4 8 9" stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round" />
+                            <circle cx="30" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
+                            <circle cx="68" cy="69" r="8" stroke="#173652" strokeWidth="3.5" />
+                            <path d="m30 69 12-16 14 16H30Zm12-16h13l7 7m-19-7-4-7h-8" stroke="#173652" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        )}
+                        <span className="mt-2 text-center text-xs font-bold leading-snug text-[#173652] sm:text-sm">{client.name}</span>
+                      </>
+                    );
 
-            return (
-              <li key={client.name}>
-                {client.href ? (
-                  <Link href={client.href} className="group flex flex-col items-center rounded-lg text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-offset-4">
-                    {brand}
-                  </Link>
-                ) : (
-                  <div className="group flex flex-col items-center text-center">{brand}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                  return (
+                    <li key={client.name} className="client-marquee-item">
+                      {client.href ? (
+                        <Link href={client.href} tabIndex={isCopy ? -1 : undefined} className="group flex flex-col items-center rounded-lg text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-offset-4">
+                          {brand}
+                        </Link>
+                      ) : (
+                        <div className="group flex flex-col items-center text-center">{brand}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
   );
