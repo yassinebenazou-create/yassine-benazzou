@@ -40,7 +40,7 @@ export function HeroVisual() {
 
       <div className="hero-portrait hero-layer" style={{ ["--depth" as string]: 16 }}>
         <Image
-          src="/profile/yassine-benazzou-hero.webp"
+          src="/profile/yassine-benazzou-developpeur-web-hero.webp"
           alt={
             isFrench
               ? "Portrait de Yassine Benazzou, développeur web freelance, entouré de formes 3D bleues"
