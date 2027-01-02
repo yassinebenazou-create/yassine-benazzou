@@ -83,12 +83,12 @@ export const serviceFaqs: Record<string, Record<Locale, Faq[]>> = {
   },
   "publicite-facebook-instagram": {
     fr: [
-      { question: "Combien coûte une publicité Facebook ou Instagram ?", answer: "Il y a deux budgets. Le budget publicitaire va à Meta, et c'est vous qui le fixez. La création et le suivi des campagnes sont indiqués à part dans le devis, selon le nombre d'annonces et de visuels." },
+      { question: "Combien coûte une publicité Facebook ou Instagram ?", answer: "Il y a deux budgets. Le budget publicitaire va à Meta, et c'est vous qui le fixez. La création et le suivi des campagnes sont indiqués à part dans le devis, selon le nombre d'annonces et de visuels. Depuis octobre 2026, Meta ajoute aussi 20 % de TVA aux comptes marocains sans identifiant fiscal.", link: { label: "Calculer votre budget publicitaire", href: "/blog/prix-publicite-facebook-instagram-maroc" } },
       { question: "Faut-il un site web pour faire de la publicité ?", answer: "Non. Une annonce peut ouvrir une conversation WhatsApp ou un formulaire. Une page dédiée aide quand le client a besoin de voir les prix, les photos ou les conditions avant d'écrire.", link: { label: "Voir le service landing page", href: "/services/landing-page" } },
       { question: "Publicité Meta ou SEO : par quoi commencer ?", answer: "La publicité apporte des visites tout de suite et s'arrête avec le budget. Le SEO est plus lent, mais les pages restent. Aucune des deux ne garantit un nombre de ventes.", link: { label: "Comprendre le SEO au Maroc", href: "/referencement-seo-maroc" } },
     ],
     en: [
-      { question: "How much do Facebook or Instagram ads cost?", answer: "There are two budgets. The ad budget goes to Meta, and you set it. Creating and following the campaigns is quoted separately, based on the number of ads and visuals." },
+      { question: "How much do Facebook or Instagram ads cost?", answer: "There are two budgets. The ad budget goes to Meta, and you set it. Creating and following the campaigns is quoted separately, based on the number of ads and visuals. Since October 2026, Meta also adds 20% VAT to Moroccan ad accounts without a tax ID." },
       { question: "Do I need a website to run ads?", answer: "No. An ad can open a WhatsApp chat or a form. A dedicated page helps when people need to see prices, photos, or conditions before writing to you.", link: { label: "See the landing page service", href: "/services/landing-page" } },
       { question: "Meta Ads or SEO: where should I start?", answer: "Ads bring visits right away and stop with the budget. SEO is slower, but the pages stay. Neither can guarantee a number of sales." },
     ],

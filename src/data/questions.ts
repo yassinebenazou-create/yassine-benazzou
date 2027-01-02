@@ -176,7 +176,7 @@ export const questionGroups: QuestionGroup[] = [
         question: "Publicité Facebook et Instagram : quel budget prévoir ?",
         answer:
           "Vous fixez vous-même le budget versé à Meta, et vous pouvez l'arrêter à tout moment. Commencez petit avec plusieurs annonces, gardez celle qui apporte le plus de messages, puis augmentez. La gestion des campagnes se paie à part, sur devis.",
-        link: { label: "Voir le service publicité", href: "/services/publicite-facebook-instagram" },
+        link: { label: "Calculer votre budget, TVA comprise", href: "/blog/prix-publicite-facebook-instagram-maroc" },
       },
       {
         id: "refonte-sans-perdre-seo",
@@ -213,4 +213,6 @@ export const quickAnswers: Record<string, string> = {
   "prix-site-internet-france": `En France, un site vitrine coûte 3 500 € en prix médian selon le baromètre 2026 de La Fabrique du Net. Chez moi, comptez de ${priceRangeLabel("vitrine", "fr", "fr")} pour 1 à 5 pages, puis quelques euros par mois pour le domaine et l'hébergement.`,
   "creation-site-internet-avocat": `Un site d'avocat de 1 à 5 pages coûte de ${priceRangeLabel("vitrine", "fr", "fr")} chez moi. Le nom de domaine doit contenir votre nom ou celui du cabinet, et vous devez informer le conseil de l'Ordre à l'ouverture du site.`,
   "creation-site-internet-artisan": `Un site d'artisan de 1 à 5 pages coûte de ${priceRangeLabel("vitrine", "fr", "fr")} chez moi, en ${weeks("vitrine")}. Montrez vos chantiers, votre zone et un bouton d'appel sur chaque page.`,
+  "prix-publicite-facebook-instagram-maroc":
+    "Au Maroc, un clic coûte en général entre 0,80 et 4 DH sur Facebook et Instagram, selon les fourchettes publiées par des agences. Depuis le 1er octobre 2026, Meta ajoute 20 % de TVA si votre compte publicitaire n'a pas d'identifiant fiscal. Vous fixez le budget et vous pouvez l'arrêter à tout moment.",
 };
