@@ -4,6 +4,7 @@ import { projectTypeConfigs } from "@/data/devis";
 import { allQuestions } from "@/data/questions";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { localizedPath } from "@/i18n/config";
 import { priceRangeLabel, weeksLabel } from "@/lib/pricing";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -12,7 +13,7 @@ export const dynamic = "force-static";
 /** Plain-text summary of the site for AI assistants (https://llmstxt.org), built from the site data. */
 export function GET() {
   const link = (title: string, path: string, note?: string) =>
-    `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ""}`;
+    `- [${title}](${absoluteUrl(localizedPath(path, "en"))})${note ? `: ${note}` : ""}`;
 
   const body = [
     `# ${siteConfig.fullBrand}`,
@@ -47,7 +48,7 @@ export function GET() {
     link("Process", "/process"),
     link("Contact", "/contact"),
     link("Questions and answers (in French)", "/questions-frequentes"),
-    link("Site en français", "/fr"),
+    `- [Site en français](${absoluteUrl("/")})`,
     "",
     "## Services",
     "",

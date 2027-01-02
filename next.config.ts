@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   // Concept studies removed from the portfolio: send their old URLs to the project list.
   async redirects() {
     return [
-      { source: "/fr/realisations/:slug(dentalclinick|decoazan)", destination: "/fr/realisations", permanent: true },
+      { source: "/fr/realisations/:slug(dentalclinick|decoazan)", destination: "/realisations", permanent: true },
+      { source: "/en/realisations/:slug(dentalclinick|decoazan)", destination: "/en/realisations", permanent: true },
       { source: "/realisations/:slug(dentalclinick|decoazan)", destination: "/realisations", permanent: true },
     ];
   },
