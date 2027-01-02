@@ -24,3 +24,21 @@
   .animate-soft-float, .animate-scroll-bounce { animation: none !important; }
   .project-card-lift:hover { transform: none !important; }
 }
+
+/* Scrolling strip of client logos on the home page. */
+@keyframes clientLogoMarquee { to { transform: translateX(-50%); } }
+.client-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.client-marquee-track { display: flex; width: max-content; min-width: 200%; animation: clientLogoMarquee 32s linear infinite; }
+.client-marquee-group { display: flex; flex: 1 0 auto; justify-content: space-around; padding-block: .5rem; }
+.client-marquee-item { flex: 0 0 auto; width: clamp(8rem, 13vw, 10.5rem); }
+.client-marquee-viewport:is(:hover, :focus-within) .client-marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-viewport { -webkit-mask-image: none; mask-image: none; }
+  .client-marquee-track { width: 100%; min-width: 0; animation: none !important; }
+  .client-marquee-group { flex-wrap: wrap; justify-content: center; }
+  .client-marquee-group[aria-hidden="true"] { display: none; }
+}
